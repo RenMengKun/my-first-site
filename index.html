@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>RenMengKun · 个人学术工作站</title>
-<meta name="description" content="RenMengKun 的个人学术工作站。检索文献，使用研究工具，查看数据分析和工作日志。">
+<meta name="description" content="RenMengKun 的个人学术工作站。使用研究工具，查看数据分析和工作日志。">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--paper:#f8f8f3;--ink:#132f34;--dim:#52696b;--rule:#d5ddda;--accent:#12695f;--mesh:#20756e;--pop:#bf512e;--panel:#fff;--wash:#e7efeb;--pattern:#839d91}
 :root[data-theme=dark]{color-scheme:dark;--paper:#112325;--ink:#e7f1ea;--dim:#a2b9b5;--rule:#344e50;--accent:#8bd8c9;--mesh:#78c2ba;--pop:#ffa47c;--panel:#192e31;--wash:#243d3c;--pattern:#7ca59e}
-body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+html{background:var(--paper)}
+body{min-height:100vh;margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 header,main,footer{width:min(1140px,88%);margin:auto}
-header,nav,.brand,.line,footer,.links,.search,.category,.quick{display:flex;align-items:center}
+header,nav,.brand,.line,footer,.links,.category,.quick{display:flex;align-items:center}
 header,footer,.line,.category{justify-content:space-between}
-a{text-decoration:none;color:inherit}a:hover{color:var(--accent)}button,input,select{background:none;font:inherit;color:inherit;border:0}button,select{cursor:pointer}
+a{text-decoration:none;color:inherit}a:hover{color:var(--accent)}button{background:none;font:inherit;color:inherit;border:0}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--pop);outline-offset:4px}
 header{height:83px;border-bottom:1px solid var(--rule)}
 .brand{font:600 21px Georgia,serif;letter-spacing:-.6px;gap:12px}
@@ -27,54 +28,46 @@ nav a:hover,.links a:hover,footer a:hover{text-decoration:underline;text-underli
 #theme{display:grid;place-items:center;height:35px;width:35px;border-radius:50%;border:1px solid var(--rule)}
 #theme:hover{background:var(--wash)}
 #theme svg{width:17px;height:17px}
-.hero{display:flex;align-items:center;position:relative;min-height:356px;padding:56px 0 53px}
+.hero{display:flex;align-items:center;position:relative;min-height:304px;padding:42px 0}
 .intro{width:54%;position:relative;z-index:1}
 .mono,time,.category,.eyebrow{font:12px/1.5 ui-monospace,"SFMono-Regular",Menlo,monospace;letter-spacing:.08em}
 .eyebrow{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:12px;letter-spacing:.16em}
 .eyebrow:before{content:"";background:var(--pop);height:2px;width:25px}
 h1,h2,h3,p{margin:0}
-h1{font:700 clamp(46px,5vw,68px)/1.32 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.035em;margin:13px 0 29px}
+h1{font:700 clamp(46px,5vw,68px)/1.32 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.035em;margin:13px 0 22px}
 h1 span{color:var(--pop)}
-.search{background:var(--panel);border-radius:10px;border:1px solid var(--rule);box-shadow:0 4px 12px #173e3607;padding:6px;width:min(535px,100%);gap:11px}
-.search:focus-within{border-color:var(--accent)}
-.search input{width:100%;min-width:0;outline:none;padding:4px 0;font-size:15px}
-.search input::placeholder{color:var(--dim)}
-.search select{font-size:14px;max-width:144px;background-color:var(--panel)}
-.scope{padding:0 12px 0 6px;border-right:1px solid var(--rule);display:flex}
-.search button{height:41px;width:48px;flex:none;display:grid;place-items:center;border-radius:7px;background:var(--accent);color:var(--paper)}
-.search button:hover{filter:brightness(1.15)}
 .quick{font-size:13px;gap:15px;margin-top:14px;color:var(--dim);flex-wrap:wrap}
 .quick a{border-bottom:1px solid transparent}
 .quick a:hover{border-color:currentColor}
-#art{position:absolute;width:48%;height:auto;right:-1%;top:50%;transform:translateY(-50%);pointer-events:none}
+#art{position:absolute;width:40%;height:auto;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
 .line{border-top:1px solid var(--rule);padding:24px 0 20px}
 h2{font-size:20px;letter-spacing:.05em;font-weight:600}
 time{color:var(--dim);font-size:13px}
 .entries{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.entry{display:flex;flex-direction:column;min-width:0;padding:24px;border:1px solid var(--rule);border-radius:13px;background:var(--panel);transition:border-color .18s,transform .18s}
+.entry{display:flex;flex-direction:column;min-width:0;padding:18px 20px;border:1px solid var(--rule);border-radius:13px;background:var(--panel);transition:border-color .18s,transform .18s}
 .entry:hover{border-color:var(--accent);transform:translateY(-3px)}
 .category{color:var(--dim);letter-spacing:.12em;font-size:11px}
-.icon{color:var(--accent);height:30px;width:30px}
-.entry h3{font-size:21px;letter-spacing:.015em;margin:20px 0 6px;font-weight:600}
-.entry p{font-size:14px;line-height:1.8;color:var(--dim);margin-bottom:24px}
+.icon{color:var(--accent);height:20px;width:20px}
+.entry h3{font-size:19px;letter-spacing:.015em;margin:12px 0 4px;font-weight:600}
+.entry p{font-size:14px;line-height:1.65;color:var(--dim);margin-bottom:14px}
 .go{margin-top:auto;color:var(--accent);font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px}
 .go svg{width:18px;height:18px}
 footer{margin:42px auto 0;border-top:1px solid var(--rule);padding:23px 0 29px;color:var(--dim);font-size:13px;gap:12px;flex-wrap:wrap}
 .links{gap:22px}
-@media(max-width:980px){header,main,footer{width:91%}.entry{padding:18px}.entry h3{font-size:19px}.entries{gap:11px}.hero{min-height:320px}.quick{gap:10px}.intro{width:57%}#art{width:43%}}
+@media(max-width:980px){header,main,footer{width:91%}.entry{padding:18px}.entry h3{font-size:19px}.entries{gap:11px}.hero{min-height:260px}.quick{gap:10px}.intro{width:57%}#art{width:43%}}
 @media(max-width:780px){
 header{height:70px}nav{gap:16px}.brand{font-size:19px;gap:8px}.brand svg{width:28px}nav .extra{display:none}
 .hero{padding:38px 0 28px;min-height:auto}.intro{width:100%}
-#art{top:12px;transform:none;width:36%;opacity:.75;right:0}
-h1{font-size:clamp(34px,7vw,46px);margin:9px 0 25px}.eyebrow{font-size:10px;gap:7px}.search{width:100%}
-.entries{grid-template-columns:1fr}.entry{display:grid;grid-template-columns:36px 1fr auto;gap:4px 12px;align-items:center;padding:19px 17px}
-.category{grid-column:1;grid-row:1/3;align-self:start;padding-top:2px}.category span{display:none}.icon{width:26px}
+#art{top:50%;width:32%;opacity:.75;right:0}
+h1{font-size:clamp(34px,7vw,46px);margin:9px 0 25px}.eyebrow{font-size:10px;gap:7px}
+.entries{grid-template-columns:1fr}.entry{display:grid;grid-template-columns:22px 1fr auto;gap:4px 10px;align-items:center;padding:15px 16px}
+.category{grid-column:1;grid-row:1/3;align-self:start;padding-top:5px}.category span{display:none}.icon{width:18px;height:18px}
 .entry h3{grid-column:2;margin:0;font-size:18px}.entry p{grid-row:2;grid-column:2/-1;margin:0;font-size:14px}
 .go{grid-row:1;grid-column:3;font-size:13px;gap:4px;margin:auto 0}.go svg{width:16px}
 .line{padding:20px 0 14px}h2{font-size:18px}footer{margin-top:26px}
 }
-@media(max-width:510px){.brand{font-size:17px}nav{gap:13px;font-size:13px}.scope{padding:0 6px 0 0}.search select{max-width:105px;font-size:13px}.search{gap:8px}.search input{font-size:14px}.quick{font-size:12px;gap:12px}.quick span{display:none}#art{top:32px;width:35%}.go{font-size:0}.entry{grid-template-columns:29px 1fr 20px;gap:3px 8px}.entry p{font-size:13px}.entry h3{font-size:17px}.eyebrow{letter-spacing:.1em}.mono,time{font-size:11px}}
-@media(max-width:365px){nav a:first-child{display:none}#art{width:29%}.quick{gap:9px}h1{font-size:31px}}
+@media(max-width:510px){.brand{font-size:17px}nav{gap:13px;font-size:13px}.quick{font-size:12px;gap:12px}.quick span{display:none}#art{top:46px;transform:none;width:34%}.go{font-size:0}.entry{grid-template-columns:21px 1fr 20px;gap:3px 8px}.entry p{font-size:13px}.entry h3{font-size:17px}.eyebrow{letter-spacing:.1em}.mono,time{font-size:11px}}
+@media(max-width:365px){nav a:first-child{display:none}#art{width:27%}.quick{gap:9px}h1{font-size:31px}}
 @media(prefers-reduced-motion:reduce){.entry{transition:none}.entry:hover{transform:none}}
 </style>
 </head>
@@ -95,20 +88,10 @@ h1{font-size:clamp(34px,7vw,46px);margin:9px 0 25px}.eyebrow{font-size:10px;gap:
 </nav>
 </header>
 <main>
-<section class="hero" aria-label="学术检索">
+<section class="hero" aria-label="学术工作站">
 <div class="intro">
 <div class="eyebrow" lang="en">RESEARCH DESK</div>
 <h1>学术工作站<span>.</span></h1>
-<form class="search" role="search" method="get" action="https://scholar.google.com/scholar" target="_blank" rel="noopener noreferrer">
-<div class="scope"><select id="engine" aria-label="选择检索平台">
-<option value="https://scholar.google.com/scholar">Google 学术</option>
-<option value="https://pubmed.ncbi.nlm.nih.gov/" data-param="term">PubMed</option>
-<option value="https://www.semanticscholar.org/search">Semantic Scholar</option>
-<option value="https://search.crossref.org/">Crossref</option>
-</select></div>
-<input type="search" id="query" name="q" maxlength="600" autocomplete="off" placeholder="检索论文、作者或 DOI" required aria-label="文献检索">
-<button type="submit" aria-label="在新标签页检索" title="在新标签页检索"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
-</form>
 <div class="quick"><span>常用资源</span><a href="https://arxiv.org/">arXiv</a><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a><a href="https://www.zotero.org/">Zotero</a><a href="https://www.overleaf.com/">Overleaf</a></div>
 </div>
 <svg id="art" aria-hidden="true" viewBox="0 0 520 310" fill="none">
@@ -149,9 +132,6 @@ root.dataset.theme=theme;
 $('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('desk-theme',root.dataset.theme)}catch{}};
 function date(){const d=new Date();$('date').textContent=d.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})}
 date();document.addEventListener('visibilitychange',date);
-const form=document.querySelector('form');
-const sync=()=>{let opt=$('engine').selectedOptions[0];form.action=opt.value;$('query').name=opt.dataset.param||'q'};
-$('engine').onchange=sync;form.onsubmit=()=>{sync();return !!$('query').value.trim()};
 const n=44,m=36;
 function point(i,j){
  const u=i/n,v=j/m;
