@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>珠镜手记 · 磁珠与液滴标注工作日志</title>
+<meta name="description" content="记录荧光编码磁珠与液滴的标注方法和文件管理。第一篇介绍 .beads 预标注包的用途、打开方法与进度备份。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f4;color:#203939;font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main,nav,footer{width:min(92%,840px);margin:auto}
+nav,footer,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{font-size:14px;padding:20px 0}
+nav{border-bottom:1px solid #cbd9d1}
+a{color:#00685e;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#994800}
+header{display:flex;align-items:center;justify-content:space-between;padding:40px 5%}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font:700 clamp(38px,6vw,58px)/1.35 "Songti SC",serif;letter-spacing:.1em}
+header p{color:#496760;letter-spacing:.08em;font-size:15px;margin-top:6px}
+svg{width:24%;max-width:160px}
+article{background:#fff;border:1px solid #d9e2da;border-radius:15px;padding:clamp(20px,6vw,54px)}
+.meta{color:#42675e;font-size:14px;letter-spacing:.04em}
+h2{font-size:clamp(23px,4vw,32px);line-height:1.45;margin:18px 0 14px;text-wrap:balance}
+h3{font-size:20px;margin:28px 0 6px}
+p+p{margin-top:12px}
+code{font: .94em ui-monospace,monospace;color:#00685e}
+aside{padding:14px 18px;margin:22px 0;background:#eef8f4;border-left:3px solid #007467}
+dl{border-top:1px solid #dce6e2}
+dl div{display:grid;grid-template-columns:78px 1fr;padding:12px 0;border-bottom:1px solid #dce6e2}
+dt{font-weight:600}
+footer{color:#516760}
+@media(max-width:540px){body{font-size:16px}header{padding:28px 2%}header p{font-size:13px}dl div{grid-template-columns:1fr}nav,footer{font-size:13px}}
+</style>
+</head>
+<body>
+<nav aria-label="站点导航"><a href="/">← 个人主页</a><a href="/bead-annotation/">打开珠镜标注工具 ↗</a></nav>
+<main>
+<header>
+<div><h1>珠镜手记</h1><p>荧光编码磁珠与液滴标注工作日志</p></div>
+<svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="#157368" stroke-width="1.6">
+<circle cx="56" cy="50" r="43"/><circle cx="119" cy="24" r="19"/><circle cx="131" cy="73" r="25"/>
+<circle cx="48" cy="56" r="13" fill="#0d7167"/><circle cx="48" cy="56" r="21" stroke-dasharray="3 4"/><circle cx="135" cy="69" r="7" fill="#de9e42" stroke="none"/>
+</svg>
+</header>
+<article id="beads-format">
+<div class="meta"><time datetime="2026-12-15">2026 年 12 月 15 日</time><span>第 01 篇 · 文件管理</span></div>
+<h2>为什么把预标注存成 <code>.beads</code>？</h2>
+<p>第一次在 Mac 上看到 <code>.beads</code> 文件，图标上可能有个问号。这个后缀取自英文 <i lang="en">beads</i>（珠子），是珠镜为标注项目自定义的格式。问号通常表示系统没有关联的打开程序，单凭图标无法判断文件是否损坏。</p>
+<aside><strong>打开方法</strong>　进入<a href="/bead-annotation/">珠镜标注工具</a>，点击「打开预标注包」，选择本机的 <code>.beads</code> 文件。无需改后缀，也无需把实验图像上传到 GitHub。</aside>
+<h3>把同一视野的图像和标记放在一起</h3>
+<p>这次采集有 44 个视野，每个视野包含 4 个通道，共 176 张 TIFF。逐张导入时，既要对准明场和荧光通道，还要找到对应的珠心与轮廓。打包后，只需选择一次文件，切换视野就能看到对应的图像和预标注。</p>
+<p>包内保存四个通道的原始像素、磁珠中心、磁珠与液滴轮廓、荧光测量值和模型分群建议，还记录了像素标定与校验信息。模型建议留给人工复核。</p>
+<h3>为什么按视野压缩？</h3>
+<p>每个视野的像素独立使用 GZIP 无损压缩。打开某个视野时，浏览器只需解压并校验这一组像素，既保留测量所需的原始灰度值，也减少一次性载入整批图像的内存开销。</p>
+<h3>人工审核后，哪些文件要留？</h3>
+<p>珠镜将人工修订保存在当前浏览器的本机存储中，原来的 <code>.beads</code> 文件不会随审核更新。每完成一个视野，建议点击「导出」里的「完整备份 JSON」。</p>
+<dl>
+<div><dt><code>.tif</code></dt><dd>长期保留原始采集文件，便于追溯仪器元数据和重新分析。</dd></div>
+<div><dt><code>.beads</code></dt><dd>保留开始标注时使用的那一版预标注包。通用看图软件通常无法直接读取。</dd></div>
+<div><dt><code>.json</code></dt><dd>备份人工判断、修订后的轮廓和操作历史，与对应的预标注包一起保存。</dd></div>
+<div><dt><code>.csv</code></dt><dd>用于筛选、统计和制表。恢复完整审核进度需要 JSON 备份。</dd></div>
+</dl>
+<h3>换电脑后怎样继续？</h3>
+<p>把原来的 <code>.beads</code> 包和最新的 <code>.json</code> 备份一起带到新电脑。先打开预标注包，再点击「恢复备份」。工具会核对项目指纹。恢复会替换当前进度，如果本机也有新修改，请先单独导出一份备份。</p>
+</article>
+</main>
+<footer><span>珠镜手记 · 标注工作日志</span><a href="#beads-format">回到本篇开头 ↑</a></footer>
+</body>
+</html>
