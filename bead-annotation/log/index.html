@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>珠镜手记 · 磁珠与液滴标注工作日志</title>
-<meta name="description" content="记录荧光编码磁珠与液滴的标注方法和文件管理。第一篇介绍 .beads 预标注包的用途、打开方法与进度备份。">
+<meta name="description" content="珠镜工作记录，汇总六重磁珠与液滴的预标注进度、审核规则、版本变化及后续任务。">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f8f4;color:#203939;font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -43,6 +43,28 @@ footer{color:#516760}
 <circle cx="48" cy="56" r="13" fill="#0d7167"/><circle cx="48" cy="56" r="21" stroke-dasharray="3 4"/><circle cx="135" cy="69" r="7" fill="#de9e42" stroke="none"/>
 </svg>
 </header>
+<article id="worklog-20261215" style="margin-bottom:28px">
+<div class="meta"><time datetime="2026-12-15">2026 年 12 月 15 日</time><span>第 03 篇 · 工作记录</span></div>
+<h2>珠镜 2 · 六重磁珠与液滴标注进度</h2>
+<p><strong>范围</strong>　仅处理 20261215 批次 Region 1 的 44 个视野（s000–s043）。目标是建立可追溯的标准数据集。</p>
+<aside><strong>当前进度</strong>　已完成自动预标注和荧光测量核验。人工审核进度以本机项目或最新完整 JSON 备份为准。初始 CSV 只记录预标注时的状态。</aside>
+<h3>已完成</h3>
+<p>沿用区分度分析得到的珠心、质控标记和分群建议。8,967 次观测中有 831 次跨视野重复，去重后保留 8,136 个磁珠候选。原筛选未通过的对象仍可复核。</p>
+<p>分别建立可编辑的磁珠和液滴轮廓，按珠心所在的唯一液滴确定归属。珠镜 2 重新检测滴壁，得到 45,197 个液滴候选，其中 37,222 个未关联珠心。液滴按视野计数，跨视野未去重。未关联珠心的液滴还需检查是否漏检磁珠。</p>
+<p>已用原始像素复算全部观测的双通道全珠均值、最亮 20% 均值和饱和标记。两种均值与原表的最大差异均小于 10<sup>−12</sup>，饱和标记一致。检出率、轮廓精度和真实编码准确率仍待独立验证。</p>
+<h3>已定标注规则</h3>
+<dl>
+<div><dt>几何</dt><dd>按 ch03 明场可见边缘修正轮廓。ch00 和 ch01 另用直径 6 μm 的固定圆测量。移动珠心后重算强度，原分群建议失效。</dd></div>
+<div><dt>形态</dt><dd>单珠、聚集、误检或待定。弱荧光本身不足以判定误检。</dd></div>
+<div><dt>分群</dt><dd>单珠由模型建议、人工确认 A–F 或拒判。饱和或测量圆截断时拒判。真实编码映射仍需同批单类对照确认。</dd></div>
+<div><dt>ch02</dt><dd>本批未做产物检测，统一记录为“不适用”，不计入阴性。</dd></div>
+</dl>
+<h3>下次继续</h3>
+<p>在<a href="/bead-annotation/">珠镜</a>打开本机 <code>20261215-v2.beads</code>，先核对已有修订。若从初版迁移，先备份旧项目。仅向尚无修订的新版项目迁移磁珠记录，旧液滴修订保留在旧项目及其备份中。</p>
+<p>先用整图和图册检查新增液滴、无珠和多珠候选，再逐珠核对珠心及滴壁。新版优先复核清单共 886 个磁珠候选，涵盖分群疑难、归属不清、靠壁、珠界证据弱及可能重复的对象。最后用散点图对比人工判断和自动建议。</p>
+<p>每完成一个视野，导出完整 JSON，与对应版本的预标注包一起保存在本机。下次记录已审视野、剩余疑点及版本变化。</p>
+<p><a href="#review-20261215">液滴补检记录</a>　·　<a href="#beads-format">数据包与备份说明</a></p>
+</article>
 <article id="review-20261215" style="margin-bottom:28px">
 <div class="meta"><time datetime="2026-12-15">2026 年 12 月 15 日</time><span>第 02 篇 · 标注记录</span></div>
 <h2>珠镜 2：补上漏检的小液滴</h2>
@@ -72,6 +94,6 @@ footer{color:#516760}
 <p>把原来的 <code>.beads</code> 包和最新的 <code>.json</code> 备份一起带到新电脑。先打开预标注包，再点击「恢复备份」。工具会核对项目指纹。恢复会替换当前进度，如果本机也有新修改，请先单独导出一份备份。</p>
 </article>
 </main>
-<footer><span>珠镜手记 · 标注工作日志</span><a href="#review-20261215">回到最新一篇 ↑</a></footer>
+<footer><span>珠镜手记 · 标注工作日志</span><a href="#worklog-20261215">回到最新一篇 ↑</a></footer>
 </body>
 </html>
