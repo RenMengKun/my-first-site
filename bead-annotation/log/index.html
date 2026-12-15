@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>珠镜手记 · 磁珠与液滴标注工作日志</title>
-<meta name="description" content="珠镜工作记录，汇总六重磁珠与液滴的预标注进度、审核规则、版本变化及后续任务。">
+<title>科研工作日志 · RenMengKun</title>
+<meta name="description" content="简要记录研究中遇到的问题、方法选择、主要结果和下一步计划。">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f7f8f4;color:#203939;font:17px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -16,7 +16,7 @@ a{color:#00685e;text-decoration-thickness:1px;text-underline-offset:4px}
 a:hover{color:#994800}
 header{display:flex;align-items:center;justify-content:space-between;padding:40px 5%}
 h1,h2,h3,p,dl,dd{margin:0}
-h1{font:700 clamp(38px,6vw,58px)/1.35 "Songti SC",serif;letter-spacing:.1em}
+h1{font:700 clamp(26px,6vw,52px)/1.35 "Songti SC",serif;letter-spacing:.04em}
 header p{color:#496760;letter-spacing:.08em;font-size:15px;margin-top:6px}
 svg{width:24%;max-width:160px}
 article{background:#fff;border:1px solid #d9e2da;border-radius:15px;padding:clamp(20px,6vw,54px)}
@@ -30,6 +30,8 @@ dl{border-top:1px solid #dce6e2}
 dl div{display:grid;grid-template-columns:78px 1fr;padding:12px 0;border-bottom:1px solid #dce6e2}
 dt{font-weight:600}
 footer{color:#516760}
+article{scroll-margin-top:18px}
+@media(max-width:370px){header svg{display:none}}
 @media(max-width:540px){body{font-size:16px}header{padding:28px 2%}header p{font-size:13px}dl div{grid-template-columns:1fr}nav,footer{font-size:13px}}
 </style>
 </head>
@@ -37,7 +39,7 @@ footer{color:#516760}
 <nav aria-label="站点导航"><a href="/">← 个人主页</a><a href="/bead-annotation/">打开珠镜标注工具 ↗</a></nav>
 <main>
 <header>
-<div><h1>珠镜手记</h1><p>荧光编码磁珠与液滴标注工作日志</p></div>
+<div><h1>科研工作日志</h1><p>记录问题、方法、结果与下一步</p></div>
 <svg viewBox="0 0 160 100" aria-hidden="true" fill="none" stroke="#157368" stroke-width="1.6">
 <circle cx="56" cy="50" r="43"/><circle cx="119" cy="24" r="19"/><circle cx="131" cy="73" r="25"/>
 <circle cx="48" cy="56" r="13" fill="#0d7167"/><circle cx="48" cy="56" r="21" stroke-dasharray="3 4"/><circle cx="135" cy="69" r="7" fill="#de9e42" stroke="none"/>
@@ -46,28 +48,12 @@ footer{color:#516760}
 <article id="worklog-20261215" style="margin-bottom:28px">
 <div class="meta"><time datetime="2026-12-15">2026 年 12 月 15 日</time><span>第 03 篇 · 工作记录</span></div>
 <h2>珠镜 2 · 六重磁珠与液滴标注进度</h2>
-<p><strong>范围</strong>　仅处理 20261215 批次 Region 1 的 44 个视野（s000–s043）。目标是建立可追溯的标准数据集。</p>
-<aside><strong>当前进度</strong>　已完成自动预标注和荧光测量核验。人工审核进度以本机项目或最新完整 JSON 备份为准。初始 CSV 只记录预标注时的状态。</aside>
-<h3>已完成</h3>
-<p>沿用区分度分析得到的珠心、质控标记和分群建议。8,967 次观测中有 831 次跨视野重复，去重后保留 8,136 个磁珠候选。原筛选未通过的对象仍可复核。</p>
-<p>分别建立可编辑的磁珠和液滴轮廓，按珠心所在的唯一液滴确定归属。珠镜 2 重新检测滴壁，得到 45,197 个液滴候选，其中 37,222 个未关联珠心。液滴按视野计数，跨视野未去重。未关联珠心的液滴还需检查是否漏检磁珠。</p>
-<p>已用原始像素复算全部观测的双通道全珠均值、最亮 20% 均值和饱和标记。两种均值与原表的最大差异均小于 10<sup>−12</sup>，饱和标记一致。检出率、轮廓精度和真实编码准确率仍待独立验证。</p>
-<h3>已定标注规则</h3>
-<dl>
-<div><dt>几何</dt><dd>按 ch03 明场可见边缘修正轮廓。ch00 和 ch01 另用直径 6 μm 的固定圆测量。移动珠心后重算强度，原分群建议失效。</dd></div>
-<div><dt>形态</dt><dd>单珠、聚集、误检或待定。弱荧光本身不足以判定误检。</dd></div>
-<div><dt>分群</dt><dd>单珠由模型建议、人工确认 A–F 或拒判。饱和或测量圆截断时拒判。真实编码映射仍需同批单类对照确认。</dd></div>
-<div><dt>ch02</dt><dd>本批未做产物检测，统一记录为“不适用”，不计入阴性。</dd></div>
-</dl>
-<h3>下次继续</h3>
-<p>在<a href="/bead-annotation/">珠镜</a>打开本机 <code>20261215-v2.beads</code>，先核对已有修订。若从初版迁移，先备份旧项目。仅向尚无修订的新版项目迁移磁珠记录，旧液滴修订保留在旧项目及其备份中。</p>
-<p>先用整图和图册检查新增液滴、无珠和多珠候选，再逐珠核对珠心及滴壁。新版优先复核清单共 886 个磁珠候选，涵盖分群疑难、归属不清、靠壁、珠界证据弱及可能重复的对象。最后用散点图对比人工判断和自动建议。</p>
-<p>每完成一个视野，导出完整 JSON，与对应版本的预标注包一起保存在本机。下次记录已审视野、剩余疑点及版本变化。</p>
-<p><a href="#review-20261215">液滴补检记录</a>　·　<a href="#beads-format">数据包与备份说明</a></p>
+<p>完成了 12 月 15 日六重磁珠样品的 44 个视野预标注。跨视野去重后保留 8,136 个磁珠候选。液滴按视野计数，共 45,197 个候选，尚未跨视野去重。</p>
+<p>用原始像素复算双通道荧光均值，结果与原表一致。下一步先复核新增液滴和靠近滴壁的磁珠，检查未关联珠心的液滴中是否有漏检。A–F 暂作分群标记，真实编码仍需同批单类对照确认。</p>
 </article>
 <article id="review-20261215" style="margin-bottom:28px">
 <div class="meta"><time datetime="2026-12-15">2026 年 12 月 15 日</time><span>第 02 篇 · 标注记录</span></div>
-<h2>珠镜 2：补上漏检的小液滴</h2>
+<h2>珠镜 2 · 补上漏检的小液滴</h2>
 <p>复核明场图时，发现一些小液滴的滴壁清晰完整，却没有被圈出。这次调整了识别范围，排除被原图边缘截断的液滴，保留其中完整的磁珠。</p>
 <p>重新处理 44 个视野后，未匹配到液滴的磁珠候选从 584 个降至 347 个。新增的液滴候选仍需人工复核。</p>
 <p>新版还增加了明场与荧光合并图（Merge），散点图可对照自动分群和人工判断。灰色空心圆在自动模式下表示“未自动分群”。</p>
@@ -75,25 +61,10 @@ footer{color:#516760}
 <article id="beads-format">
 <div class="meta"><time datetime="2026-12-15">2026 年 12 月 15 日</time><span>第 01 篇 · 文件管理</span></div>
 <h2>为什么把预标注存成 <code>.beads</code>？</h2>
-<p>第一次在 Mac 上看到 <code>.beads</code> 文件，图标上可能有个问号。这个后缀取自英文 <i lang="en">beads</i>（珠子），是珠镜为标注项目自定义的格式。问号通常表示系统没有关联的打开程序，单凭图标无法判断文件是否损坏。</p>
-<aside><strong>打开方法</strong>　进入<a href="/bead-annotation/">珠镜标注工具</a>，点击「打开预标注包」，选择本机的 <code>.beads</code> 文件。无需改后缀，也无需把实验图像上传到 GitHub。</aside>
-<h3>把同一视野的图像和标记放在一起</h3>
-<p>这次采集有 44 个视野，每个视野包含 4 个通道，共 176 张 TIFF。逐张导入时，既要对准明场和荧光通道，还要找到对应的珠心与轮廓。打包后，只需选择一次文件，切换视野就能看到对应的图像和预标注。</p>
-<p>包内保存四个通道的原始像素、磁珠中心、磁珠与液滴轮廓、荧光测量值和模型分群建议，还记录了像素标定与校验信息。模型建议留给人工复核。</p>
-<h3>为什么按视野压缩？</h3>
-<p>每个视野的像素独立使用 GZIP 无损压缩。打开某个视野时，浏览器只需解压并校验这一组像素，既保留测量所需的原始灰度值，也减少一次性载入整批图像的内存开销。</p>
-<h3>人工审核后，哪些文件要留？</h3>
-<p>珠镜将人工修订保存在当前浏览器的本机存储中，原来的 <code>.beads</code> 文件不会随审核更新。每完成一个视野，建议点击「导出」里的「完整备份 JSON」。</p>
-<dl>
-<div><dt><code>.tif</code></dt><dd>长期保留原始采集文件，便于追溯仪器元数据和重新分析。</dd></div>
-<div><dt><code>.beads</code></dt><dd>保留开始标注时使用的那一版预标注包。通用看图软件通常无法直接读取。</dd></div>
-<div><dt><code>.json</code></dt><dd>备份人工判断、修订后的轮廓和操作历史，与对应的预标注包一起保存。</dd></div>
-<div><dt><code>.csv</code></dt><dd>用于筛选、统计和制表。恢复完整审核进度需要 JSON 备份。</dd></div>
-</dl>
-<h3>换电脑后怎样继续？</h3>
-<p>把原来的 <code>.beads</code> 包和最新的 <code>.json</code> 备份一起带到新电脑。先打开预标注包，再点击「恢复备份」。工具会核对项目指纹。恢复会替换当前进度，如果本机也有新修改，请先单独导出一份备份。</p>
+<p>这批样品有 44 个视野、176 张 TIFF。为避免逐张导入时错配通道，<a href="/bead-annotation/">珠镜</a>把原始像素、珠心、轮廓和分群建议放进同一份 <code>.beads</code> 预标注包，按视野无损压缩。打开后只需解压当前视野。</p>
+<p>人工修订保存在当前浏览器中，原包不会随审核更新。每完成一个视野，导出完整 JSON 备份。换电脑时先打开同一版预标注包，再恢复备份。CSV 用于统计，无法恢复完整进度。</p>
 </article>
 </main>
-<footer><span>珠镜手记 · 标注工作日志</span><a href="#worklog-20261215">回到最新一篇 ↑</a></footer>
+<footer><span>科研工作日志</span><a href="#worklog-20261215">回到最新一篇 ↑</a></footer>
 </body>
 </html>

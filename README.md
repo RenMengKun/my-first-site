@@ -2,7 +2,7 @@
 
 ## [▶ 打开标注网站，开始或继续审核](https://renmengkun.github.io/bead-annotation/)
 
-[珠镜手记 · 工作日志](https://renmengkun.github.io/bead-annotation/log/)　·　[六重磁珠交互散点图 · 44 个视野](https://renmengkun.github.io/beads-20261215/)　·　[个人主页](https://renmengkun.github.io/)
+[科研工作日志](https://renmengkun.github.io/bead-annotation/log/)　·　[六重磁珠交互散点图 · 44 个视野](https://renmengkun.github.io/beads-20261215/)　·　[个人主页](https://renmengkun.github.io/)
 
 **继续上次工作**　使用上次的浏览器和用户配置，点击「打开预标注包」，选择同一份 `.beads` 文件。确认已恢复本机修订后，在「审核队列」筛选「未审核」，继续处理当前视野。
 
@@ -31,4 +31,4 @@
 
 - **恢复进度**　先打开对应版本的 `.beads`，再点击「恢复备份」选择 `.json`。恢复会替换当前项目的本机进度，如有新修改，请先备份。
 - **统计分析**　通过「导出」分别下载磁珠或液滴 CSV。恢复审核记录需要完整 JSON。
-- **文件说明**　参阅[《珠镜手记》第一篇 · 为什么把预标注存成 .beads？](https://renmengkun.github.io/bead-annotation/log/#beads-format)。
+- **文件说明**　参阅[《科研工作日志》第一篇 · 为什么把预标注存成 .beads？](https://renmengkun.github.io/bead-annotation/log/#beads-format)。
