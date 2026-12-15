@@ -1,0 +1,585 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>珠镜 · 荧光磁珠标注</title><style>
+*{box-sizing:border-box}body{margin:0;color:#192f40;background:#f4f7fa;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--teal:#006d68;--line:#dce4ea;--muted:#526b7e}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #cad6de;border-radius:7px;padding:6px 10px;max-width:100%}button,select,label{cursor:pointer}button:hover,button.on{background:#e1f5ef;color:#005c58;border-color:#42a69e}button.on{box-shadow:inset 0 0 0 1px #19877e;font-weight:600}button:disabled{opacity:.48;cursor:default}button.primary{background:var(--teal);border-color:transparent;color:white;font-weight:600}button.primary:hover{background:#005651}input[type=checkbox],input[type=range]{accent-color:var(--teal);vertical-align:middle;margin:0 5px 0 0}h1,h2,h3,p{margin:0}h1{font-size:19px;letter-spacing:.3px}h2{font-size:16px}small,.muted{font-size:12px;color:var(--muted)}.row,header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}header{padding:12px 20px;background:white;border-bottom:1px solid var(--line);gap:12px}header svg{width:33px;height:33px}.grow{flex:1}#batch{padding:4px 9px;background:#fff3d7;color:#80510c;border-radius:6px;font-size:13px}#saved{font-size:12px;color:var(--teal)}#app{height:100dvh;display:flex;flex-direction:column}main{display:grid;grid-template-columns:202px minmax(0,1fr) 308px;flex:1;min-height:0;gap:12px;padding:12px}aside,article{background:white;border:1px solid var(--line);border-radius:12px;min-height:0;overflow:auto}aside{padding:15px}article{display:flex;flex-direction:column}section+section{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}section>*+*{margin-top:9px}#left{display:flex;flex-direction:column}#left select,#query,#reviewer,#note{width:100%}progress{width:100%;height:7px;accent-color:var(--teal)}#list{overflow:auto;min-height:100px;margin-top:8px}#list button{width:100%;border:0;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:7px 6px;font:13px/1.6 ui-monospace,monospace}#list span{font:12px sans-serif}#list button.on{box-shadow:none}.risk{color:#9b5000}.good{color:#006d68}.mono,#stats{font-variant-numeric:tabular-nums}nav{gap:3px;padding:9px 12px;border-bottom:1px solid var(--line)}nav button{border-color:transparent;padding:6px 12px}.tools{padding:9px 12px;font-size:13px;gap:6px}.tools button,.tools select{padding:5px 8px}#stage{position:relative;background:#0c1721;flex:1;min-height:270px;overflow:hidden}canvas{display:block}#screen,#grid{position:absolute;width:100%;height:100%;touch-action:none}#screen{cursor:crosshair}#grid{overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px;align-content:start;touch-action:pan-y}#grid button{padding:4px;background:#1d303e;border-color:#40515e;color:white;font-size:12px}#grid button.on{border:2px solid #65edd6}#grid canvas{width:100%;margin-bottom:4px}footer{padding:9px 14px;font-size:12px;color:var(--muted)}#zoom{margin-left:auto}#chips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center;font-size:11px;color:#526b7e}#chips canvas{width:100%;border-radius:5px;margin-bottom:3px}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:13px}#stats b{font-size:17px;font-weight:600}#flags{font-size:12px;background:#f0f5f8;padding:8px 10px;border-radius:7px;overflow-wrap:anywhere}#flags.risk{background:#fff4df}#decide button{flex:1;padding:6px 3px;font-size:13px}#codes{gap:4px}#codes button{flex:1;padding:5px 1px;white-space:nowrap}#codes button:last-child{flex:1.55}#right .primary{width:100%}#right h2{overflow-wrap:anywhere}#tip{font-size:12px;color:#466476}#toast{position:fixed;bottom:65px;left:50%;transform:translateX(-50%);background:#152e40;color:white;padding:11px 20px;border-radius:9px;pointer-events:none;z-index:3;box-shadow:0 3px 18px #0003}dialog{border:0;border-radius:14px;width:min(575px,94vw);padding:25px;color:#192f40}dialog::backdrop{background:#10223277}dialog p{margin:11px 0}dialog h2{font-size:20px}dialog button{margin-top:10px}#veil{position:fixed;inset:0;background:#142734ab;color:white;display:grid;place-items:center;z-index:5;font-size:18px}[hidden]{display:none!important}
+@media(max-width:1150px){main{grid-template-columns:164px minmax(0,1fr) 273px;gap:7px;padding:7px}aside{padding:11px}header{gap:7px;padding:8px 12px}h1{font-size:16px}nav button{padding:5px 8px}}
+@media(max-width:900px){#app{height:auto}main{display:flex;flex-direction:column}article{order:-1;height:69dvh}#left{display:grid;grid-template-columns:1fr 1fr;gap:10px}#list{max-height:140px;grid-column:1/-1}#left section{border:0;padding:0;margin:0}#chips{max-width:340px}#right{order:0}#left{order:1}header{font-size:12px}}
+</style>
+<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
+<button id="help">操作指南</button><button id="resume">恢复备份</button><button id="export">导出</button><button class="primary" id="open">打开预标注包</button>
+<input type="file" hidden id="file" accept=".beads"><input type="file" hidden id="restore" accept=".json"></header>
+<main><aside id="left"><section><div class="row spread"><h2>视野</h2><small id="num"></small></div><select id="fields" aria-label="选择视野"></select><div class="row spread"><button id="prevF">上一个</button><button id="nextF">下一个</button></div>
+<div class="muted" id="counts"></div><progress id="progress" value="0" max="1"></progress><p id="done" class="muted"></p></section>
+<section><div class="row spread"><h2>审核队列</h2><small id="length"></small></div><select id="kind"><option value="points">磁珠</option><option value="drops">液滴</option></select><select id="filter"></select><input id="query" placeholder="编号，回车跨视野找" aria-label="搜索编号"><button id="priority" style="width:100%">定位下一疑难珠</button></section><div id="list"></div></aside>
+<article><nav id="modes"><button>整图</button><button>逐珠</button><button>图册</button><button>散点图</button><span class="grow"></span><button id="undo">↶ 撤销</button><button id="redo">↷ 重做</button></nav>
+<div class="row tools" id="tools"><select id="channel" aria-label="显示通道"><option value="3">明场 ch03</option><option value="0">编码 ch00</option><option value="1">编码 ch01</option><option value="4">双荧光叠加</option><option value="2">ch02 · 不适用</option></select><label>增益 <input type="range" min="0" max="7" value="2" step=".5" id="gain" style="width:61px"></label><span class="grow"></span><button id="fit">适配</button><button id="minus">−</button><button id="plus">＋</button></div>
+<div id="edits" class="row tools" style="padding-top:0"><select id="tool"><option value="view">选择 / 平移</option><option value="edit">调整轮廓与中心</option><option value="points">＋ 补磁珠</option><option value="drops">＋ 补液滴</option></select>
+<label><input type="checkbox" id="bshow" checked>珠界</label><label><input type="checkbox" id="dshow" checked>滴界</label><label><input type="checkbox" id="roi" checked>6 μm</label><label><input type="checkbox" id="blind">隐藏建议</label></div>
+<div id="stage"><canvas id="screen"></canvas><div hidden id="grid"></div></div><footer><span id="hint"></span><span id="zoom"></span></footer></article>
+<aside id="right"><section><div class="row spread"><h2 id="title"></h2><span id="state" class="muted"></span></div><div id="pos" class="muted"></div><div id="chips"></div><div id="stats"></div><div id="flags"></div><div id="related" class="row"></div></section>
+<section id="review"><div class="row spread"><h2 id="decision">形态审核</h2><small id="reviewInfo"></small></div><div class="row" id="decide"></div>
+<div id="coding"><div class="row spread"><b>人工分群</b><small id="suggest"></small></div><div class="row" id="codes" style="margin:8px 0"></div><small>暂定群与真实编码分开记录</small></div>
+<input id="note" placeholder="备注或拒判依据" maxlength="240"><input id="reviewer" placeholder="审核人代号（必填）" maxlength="32"><button id="commit" class="primary">保存并下一项　↵</button><div class="row spread"><button id="back">← 上一项</button><button id="forward">下一项 →</button></div><p id="tip">快捷键 1–4 选形态，A–F 选群，R 拒判。修改后按回车保存。</p></section>
+<section><small>ch02 产物检测　不适用<br>虚线为测量圆，实线为明场轮廓。<br>原图与标注仅在本机处理，请定期备份。</small></section></aside></main></div>
+<div id="toast" hidden role="status"></div><div id="veil" hidden></div>
+<dialog id="guide"><h2>从核对珠心开始</h2>
+<p>当前练习使用合成图像。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
+<p><b>① 整图查漏</b>　滚轮缩放，拖动平移，双击定位。绿色实线标珠界，蓝线标滴界，黄色虚线为 6 μm 测量圆。补点后切到调整模式，拖中心移动对象，拖顶点贴合明场外缘，方向键微调 0.1 px。修改几何后需重新审核。</p>
+<p><b>② 逐项审核</b>　左列可切换磁珠和液滴。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。逐项检查可用 1–4、A–F、R 和回车。空滴也要检查。误检保留记录，可重新判定。</p>
+<p><b>③ 处理歧义</b>　先核对液滴边界，再核对其内磁珠。自动归属取珠心所在的唯一滴，触壁或多重归属需复核。无证据时选待定或拒判。饱和与截断的目标不能确认分群。重叠副本保留追溯，汇总时排除。</p>
+<p><b>④ 保留进度</b>　在同一浏览器重新打开同一预标注包即可恢复。定期下载 JSON 备份，换设备时先打开对应包，再恢复。不要在多个标签页同时标注同一项目。</p>
+<button class="primary" id="close">开始使用</button></dialog>
+<dialog id="downloads"><h2>导出到本机</h2><p>JSON 包含整批轮廓、珠心、测量、关联、原图指纹与修订记录，可配合相同预标注包恢复。CSV 用于筛选和统计。均保留未审核、误检与副本。</p><button class="primary" id="json">完整备份 JSON</button> <button id="beads">磁珠 CSV</button> <button id="droplets">液滴 CSV</button> <button id="cancel">关闭</button></dialog>
+<script>
+'use strict';
+const tau=Math.PI*2, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const circle=(x,y,r,n)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(i*tau/n),y+r*Math.sin(i*tau/n)]);
+const bounds=o=>{const x=o.poly.map(p=>p[0]),y=o.poly.map(p=>p[1]);return [Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]};
+function inside({x,y},poly){
+ let hit=false;
+ for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+  const [a,b]=poly[i],[c,d]=poly[j];
+  if((b>y)!=(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit;
+ }
+ return hit;
+}
+function edgeDist(p,poly){
+ let min=Infinity;
+ for(let i=0;i<poly.length;i++){
+  let [x,y]=poly[i],[u,v]=poly[(i+1)%poly.length],a=u-x,b=v-y,t=clamp(((p.x-x)*a+(p.y-y)*b)/(a*a+b*b||1),0,1);
+  min=Math.min(min,Math.hypot(x+a*t-p.x,y+b*t-p.y));
+ }
+ return min;
+}
+function valid(o,f){
+ if(!o.poly.every(([x,y])=>x>=0&&y>=0&&x<f.w&&y<f.h)||!inside(o,o.poly))return false;
+ const p=o.poly,n=p.length,cross=([x,y],[u,v],[a,b])=>(u-x)*(b-y)-(v-y)*(a-x);
+ for(let i=0;i<n;i++)for(let j=i+2;j<n;j++){
+  if(!i&&j===n-1)continue;
+  let a=p[i],b=p[(i+1)%n],c=p[j],d=p[(j+1)%n];
+  if(cross(a,b,c)*cross(a,b,d)<=0&&cross(c,d,a)*cross(c,d,b)<=0&&[0,1].every(k=>Math.max(a[k],b[k])>=Math.min(c[k],d[k])&&Math.max(c[k],d[k])>=Math.min(a[k],b[k])))return false;
+ }
+ return true;
+}
+function measure(f,p,raw){
+ const r=3/f.px,rr=r*r,size=f.w*f.h;
+ let area=0,total=0,sat=[0,0],sum=[0,0],vals=[[],[]];
+ for(let y=Math.floor(p.y-r-.5);y<=p.y+r+.5;y++)for(let x=Math.floor(p.x-r-.5);x<=p.x+r+.5;x++){
+  let w=0;
+  for(let j=-7;j<=7;j+=2)for(let i=-7;i<=7;i+=2)if((x+i/16-p.x)**2+(y+j/16-p.y)**2<=rr)w++;
+  if(!w)continue;
+  total+=w;
+  if(x<0||y<0||x>=f.w||y>=f.h)continue;
+  area+=w;
+  for(let c=0;c<2;c++){
+   let v=raw[y*f.w+x+c*size];sum[c]+=v*w;
+   if(v>=f.max&&w>32)sat[c]++;
+   vals[c].push([v,w]);
+  }
+ }
+ const top=vals.map(list=>{
+  let left=area*.2,s=0;
+  for(let [v,w] of list.sort((a,b)=>b[0]-a[0])){let take=Math.min(left,w);s+=v*take;left-=take;if(!left)break}
+  return s/(area*.2);
+ });
+ return {mean:sum.map(v=>v/area),top,sat,area:area/64,truncated:total!==area};
+}
+function associate(f){
+ const ds=f.drops.filter(d=>d.state!=='误检').map(d=>[d,...bounds(d)]),members=new Map(f.drops.map(d=>[d.id,[]])),assign=new Map();
+ for(let p of f.points){
+  if(p.state==='误检')continue;
+  const hits=ds.filter(([d,x,y,u,v])=>x<=p.x&&y<=p.y&&u>=p.x&&v>=p.y&&inside(p,d.poly));
+  let id='',risk='';
+  if(hits.length===1){
+   const d=hits[0][0];id=d.id;members.get(id).push(p.id);
+   if(edgeDist(p,d.poly)<=3/f.px||p.poly.some(([x,y])=>!inside({x,y},d.poly)))risk='靠近滴壁';
+  }else risk=hits.length?'多个液滴相交':'未匹配液滴';
+  assign.set(p.id,{id,risk});
+ }
+ return {members,assign};
+}
+const decoder=new TextDecoder();
+async function sha(b){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function unpack(file){
+ const prefix=await file.slice(0,12).arrayBuffer(),n=new DataView(prefix).getUint32(8,true);
+ if(decoder.decode(prefix.slice(0,8))!=='BEADv002'||n>8e7)throw Error('请打开 .beads 预标注包');
+ let header=await file.slice(12,12+n).arrayBuffer(),project=JSON.parse(decoder.decode(header));
+ if(project.format!=='beads-2'||!project.fields.length||project.fields.some(f=>f.bits!==8||!f.drops||f.w*f.h>1.7e7||f.px<.05||f.px>4))throw Error('包格式或像素标定不匹配');
+ project.key=await sha(header);
+ project.read=async f=>{
+  const pos=12+n+f.offset,stream=file.slice(pos,pos+f.length).stream().pipeThrough(new DecompressionStream('gzip'));
+  const raw=new Uint8Array(await new Response(stream).arrayBuffer());
+  if(raw.length!==4*f.w*f.h||await sha(raw)!==f.digest)throw Error(f.id+' 像素校验失败，已停止加载');
+  return raw;
+ };
+ return project;
+}
+
+const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v,btn=(t,fn)=>{let b=document.createElement('button');b.textContent=t;b.onclick=fn;return b};
+const screenEl=$('screen'),ctx=screenEl.getContext('2d'),grid=$('grid'),groups=[...'ABCDEF','拒判'];
+let project,f,raw,idx=0,kind='points',sel=null,queue=[],mode=0,links,metrics,log=[],undos=[],redos=[],draft={},timer,db,dirty=false,busy=false;
+const types=['points','drops'],isBead=()=>kind==='points',labels=()=>isBead()?['单珠','聚集','误检','待定']:['完整','不完整','误检','待定'];
+function toast(msg){txt('toast',msg);$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3300)}
+async function task(fn){
+ if(busy)return;busy=true;$('veil').hidden=false;txt('veil','正在核对本机数据…');
+ try{await fn()}catch(e){console.error(e);toast(e.message)}finally{busy=false;$('veil').hidden=true}
+}
+function demo(){
+ const w=720,h=560,n=w*h,data=new Uint8Array(4*n),points=[],drops=[];
+ let seed=92,rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ for(let i=0;i<n;i++)data[3*n+i]=129+rand()*7;
+ for(let j=0;j<7;j++)for(let i=0;i<9;i++){
+  const x=40+i*79+rand()*8-4,y=40+j*79+rand()*8-4,r=30+rand()*4,k=drops.length;
+  drops.push({id:'D'+(k+1),x,y,poly:circle(x,y,r,32)});
+  for(let b=Math.floor(y-r-3);b<y+r+3;b++)for(let a=Math.floor(x-r-3);a<x+r+3;a++){
+   const d=Math.hypot(a-x,b-y);data[n*3+b*w+a]=133+rand()*5-74*Math.exp(-(((d-r)/2.2)**2))+(d<r?(b-y)*.54:0)
+  }
+  if(k%3===2)continue;
+  const u=x+rand()*22-11,v=y+rand()*22-11,m=points.length%6,amp=[[3,1],[1,8],[2,63],[82,6],[36,94],[155,169]][m];
+  for(let b=Math.floor(v)-9;b<v+10;b++)for(let a=Math.floor(u)-9;a<u+10;a++){
+   let d=Math.hypot(a-u,b-v);data[n*3+b*w+a]=142-98*Math.exp(-(((d-4)/1.8)**2));
+   for(let c=0;c<2;c++)data[n*c+b*w+a]=Math.min(255,amp[c]*Math.exp(-((d/5)**2))*(.83+rand()*.35));
+  }
+  points.push({id:'B'+String(points.length+1).padStart(3,'0'),x:u,y:v,poly:circle(u,v,5.8,16),group:groups[m],source:'synthetic',flag:k===3,status:'合成练习'});
+ }
+ return {batch:'合成练习',key:'practice-3',fields:[{id:'练习 01',w,h,px:.56,max:255,points,drops}],read:async()=>data};
+}
+function openDB(){
+ return new Promise((ok,no)=>{
+ let r=indexedDB.open('bead-workbench-v1',1);
+ r.onupgradeneeded=()=>r.result.createObjectStore('history');
+ r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>no(r.error);
+ });
+}
+function storeLog(key,value,replace=false){
+ return new Promise((ok,no)=>{
+  if(!db)return no(Error('浏览器存储不可用'));
+  const t=db.transaction('history',value?'readwrite':'readonly'),s=t.objectStore('history');
+  const r=s.get(key),range=IDBKeyRange.bound([key,0],[key,Number.MAX_SAFE_INTEGER]);
+  let result,conflict=false;
+  const count=value?.length,last=value?.at(-1);
+  r.onsuccess=()=>{
+   const length=r.result||0;
+   if(!value){
+    const all=s.getAll(range);all.onsuccess=()=>{result=all.result;if(result.length!==length)t.abort()};return;
+   }
+   if(replace){
+    s.delete(range);value.forEach((e,i)=>s.put(e,[key,i]));
+   }else{
+    if(length!==count-1){conflict=true;t.abort();return}
+    s.put(last,[key,length]);
+   }
+   s.put(count,key);
+  };
+  t.oncomplete=()=>ok(result);t.onabort=()=>no(conflict?Error('进度冲突，请先导出 JSON'):t.error);
+ });
+}
+let saving=0,unsaved=false;
+function persist(replace=false){
+ const rev=++saving;unsaved=true;txt('saved','正在保存…');
+ storeLog(project.key,replace?log.slice():log,replace).then(()=>{if(rev===saving){unsaved=false;txt('saved','已存本机 · '+log.length+' 次修订')}}).catch(err=>{if(rev===saving){txt('saved','保存失败，请导出备份');toast(err?.message||'存储不可用，请立即下载 JSON')}});
+}
+function apply(obj,e){
+ let a=obj.fields[e.field][e.kind],i=a.findIndex(o=>o.id===e.id);
+ if(e.after){if(i<0)a.push(e.after);else a[i]=e.after}else if(i>=0)a.splice(i,1);
+}
+async function load(proj){
+ let events=db?(await storeLog(proj.key)||[]):[];
+ for(let e of events)apply(proj,e);
+ const i=events.at(-1)?.field||0,pixels=await proj.read(proj.fields[i]);
+ project=proj;log=events;undos=[];redos=[];unsaved=false;saving++;dirty=false;
+ txt('batch',proj.batch+' · '+proj.fields.length+' 视野');txt('saved',db?'仅本机 · '+log.length+' 次修订':'无本机缓存，请备份');
+ $('reviewer').value=events.at(-1)?.by||(project.key.startsWith('practice')?'练习':'');
+ $('fields').replaceChildren(...project.fields.map((a,j)=>new Option(a.id,j)));
+ await field(i,pixels);
+}
+async function field(i,pixels,target,k='points'){
+ const next=project.fields[i];if(!next)return;
+ let data=pixels||await project.read(next);raw=data;f=next;idx=i;$('fields').value=i;txt('num',(i+1)+' / '+project.fields.length);
+ $('prevF').disabled=!i;$('nextF').disabled=i===project.fields.length-1;
+ $('query').value='';$('tool').value='view';cache.clear();gridKey='';kind=k;setFilters();if(target?.duplicate)$('filter').value='全部观测';refresh();fit();choose(target||queue[0],!!target);
+}
+function setFilters(){
+ $('kind').value=kind;
+ $('filter').replaceChildren(...(isBead()?['去重候选','未审核','疑难珠','饱和','滴归属风险','初筛风险','待定','已审核','重叠副本','全部观测']:['全部液滴','未审核','无珠候选','多珠候选','待定','已审核']).map(t=>new Option(t,t)));
+ if(!isBead()&&mode===3)mode=0;
+}
+function refresh(){
+ links=associate(f);metrics=new Map(f.points.map(p=>[p.id,measure(f,p,raw)]));filterList();gridKey='';
+}
+function filterList(){
+ const s=$('filter').value,q=$('query').value.trim().toLowerCase();
+ queue=f[kind].filter(p=>{
+  if(!p.id.toLowerCase().includes(q))return false;
+  if(p.duplicate&&!['全部观测','重叠副本'].includes(s))return false;
+  switch(s){
+   case '未审核':return !p.state;case '已审核':return p.state&&p.state!=='待定';case '待定':return p.state==='待定';
+   case '重叠副本':return !!p.duplicate;case '疑难珠':return p.flag&&p.status==='主分析';
+   case '饱和':return metrics.get(p.id).sat.some(Boolean);case '滴归属风险':return !!links.assign.get(p.id)?.risk;
+   case '初筛风险':return p.status?.includes('未通过');
+   case '无珠候选':return p.state!=='误检'&&!links.members.get(p.id).length;case '多珠候选':return links.members.get(p.id).length>1;
+   default:return true;
+  }
+ });
+}
+function choose(o,center=false){
+ sel=o||null;dirty=false;draft={state:sel?.state||'',code:sel?.code||''};$('note').value=sel?.note||'';
+ if(center&&sel){cx=sel.x;cy=sel.y;if(mode===0)scale=Math.max(scale,4)}
+ panel();render();
+}
+function okLeave(){return !dirty||confirm('本次判断尚未保存，放弃并切换？')}
+function jump(o,k=kind,center=true){
+ if(!okLeave())return;
+ if(kind!==k||!queue.includes(o)){
+  kind=k;setFilters();$('query').value='';if(o.duplicate)$('filter').value='全部观测';filterList();gridKey='';
+ }
+ choose(o,center);
+}
+function step(d){
+ if(!queue.length||!okLeave())return;
+ choose(queue[(queue.indexOf(sel)+d+queue.length)%queue.length],true);
+}
+function record(after,action,before=sel){
+ const by=$('reviewer').value.trim();if(!by){toast('请先填写审核人代号');$('reviewer').focus();return false}
+ const e={field:idx,kind,id:after.id,before,after,action,by,at:new Date().toISOString()};
+ apply(project,e);log.push(e);undos.push(e);redos=[];persist();refresh();choose(after);return true;
+}
+function undo(reverse){
+ if(!okLeave())return;
+ const a=reverse?redos:undos,e=a.at(-1);if(!e)return;
+ if(!$('reviewer').value.trim())return toast('请填写审核人代号');
+ task(async()=>{
+  const pixels=idx===e.field?raw:await project.read(project.fields[e.field]);
+  a.pop();(reverse?undos:redos).push(e);
+  const v={...e,after:reverse?e.after:e.before,before:reverse?e.before:e.after,by:$('reviewer').value.trim(),action:reverse?'重做':'撤销',at:new Date().toISOString()};
+  apply(project,v);log.push(v);persist();await field(v.field,pixels,v.after,v.kind);
+ });
+}
+function commit(){
+ if(!sel||!draft.state)return toast('请先选择审核结果');
+ const single=isBead()&&draft.state==='单珠',m=metrics.get(sel.id);
+ if(single&&!draft.code)return toast('请选择人工群或拒判');
+ if(single&&(m.truncated||m.sat.some(Boolean))&&draft.code!=='拒判')return toast('测量饱和或截断，请选择拒判');
+ const next=queue[(queue.indexOf(sel)+1)%queue.length],previous=sel;
+ let after={...sel,state:draft.state,code:single?draft.code:'',note:$('note').value.trim(),by:$('reviewer').value.trim(),at:new Date().toISOString()};
+ if(record(after,'审核')&&next&&next!==previous&&queue.includes(next))choose(next,true);
+}
+
+let cx=0,cy=0,scale=1,W,H,drag,gridKey='',plots=[],tiles=[];
+const cache=new Map(),channel=()=>+$('channel').value,blind=()=>$('blind').checked;
+function layer(ch){
+ if(cache.has(ch))return cache.get(ch);
+ const c=document.createElement('canvas');c.width=f.w;c.height=f.h;
+ const g=c.getContext('2d'),a=g.createImageData(f.w,f.h),n=f.w*f.h,gain=2**+$('gain').value;
+ for(let i=0,j=0;i<n;i++,j+=4){
+  if(ch===4){
+   let x=raw[i]*gain,y=raw[n+i]*gain;
+   a.data[j]=y;a.data[j+1]=x+.56*y;a.data[j+2]=x+.15*y;
+  }else{
+   let v=raw[ch*n+i];
+   a.data[j]=a.data[j+1]=a.data[j+2]=ch===3?(v-130)*Math.pow(gain,.25)+130:v*gain;
+  }
+  a.data[j+3]=255;
+ }
+ g.putImageData(a,0,0);cache.set(ch,c);return c;
+}
+function chip(o,ch,size=120){
+ let c=document.createElement('canvas');c.width=c.height=size;
+ let s=isBead()?29:85,g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(layer(ch),o.x+.5-s/2,o.y+.5-s/2,s,s,0,0,size,size);return c;
+}
+function choices(){
+ $('decide').replaceChildren(...labels().map(t=>{let b=btn(t,()=>{draft.state=t;dirty=true;choices()});b.classList.toggle('on',t===draft.state);return b}));
+ $('codes').replaceChildren(...groups.map(t=>{let b=btn(t,()=>{draft.code=t;dirty=true;choices()});b.classList.toggle('on',t===draft.code);return b}));
+ txt('reviewInfo',dirty?'尚未保存':'');
+}
+function panel(){
+ let pool=f[kind].filter(o=>!o.duplicate),done=pool.filter(o=>o.state&&o.state!=='待定').length;
+ txt('counts',f.points.filter(o=>!o.duplicate).length+' 候选珠 · '+f.drops.length+' 候选滴');txt('length',queue.length+' 项');
+ txt('done','本视野'+(isBead()?'磁珠':'液滴')+'已审 '+done+' / '+pool.length);
+ $('progress').max=pool.length||1;$('progress').value=done;
+ $('undo').disabled=!undos.length;$('redo').disabled=!redos.length;
+ let l=$('list'),active;
+ l.replaceChildren(...queue.map(o=>{
+  const b=btn(o.id.replace(/^R1_/,''),()=>jump(o)),s=document.createElement('span');
+  s.textContent=o.state||(o.duplicate?'副本':o.flag?'疑难':isBead()&&metrics.get(o.id).sat.some(Boolean)?'饱和':'未审');
+  s.className=o.state&&o.state!=='待定'?'good':s.textContent==='未审'?'muted':'risk';b.append(s);
+  if(sel===o){active=b;b.className='on'}return b;
+ }));
+ if(active){const y=active.getBoundingClientRect().top-l.getBoundingClientRect().top;if(y<0||y>l.clientHeight-38)l.scrollTop+=y-l.clientHeight/2}
+ txt('title',sel?.id||'没有匹配项');txt('state',sel?.state||'未审核');
+ $('review').hidden=!sel;
+ for(let id of ['pos','chips','stats','flags','related'])$(id).replaceChildren();
+ if(!sel)return;
+ txt('pos','X '+sel.x.toFixed(2)+'　Y '+sel.y.toFixed(2)+' px　·　'+f.px.toFixed(4)+' μm/px');
+ [3,0,1,4].forEach((ch,i)=>{let a=document.createElement('div');a.append(chip(sel,ch),['明场','ch00','ch01','合并'][i]);$('chips').append(a)});
+ let flags=[],risk=false;
+ function rel(o,k,title){if(o)$('related').append(btn(title,()=>jump(o,k)))}
+ if(isBead()){
+  const m=metrics.get(sel.id),l=links.assign.get(sel.id);
+  for(let v of ['原始均值','ch00','ch01','全珠',...m.mean.map(x=>x.toFixed(3)),'亮 20%',...m.top.map(x=>x.toFixed(3))]){
+   const el=document.createElement('span');el.textContent=v;$('stats').append(el)
+  }
+  if(m.sat.some(Boolean))flags.push('饱和 '+m.sat.map((n,i)=>n?'ch0'+i:'').filter(Boolean).join('、'));
+  if(m.truncated)flags.push('测量圆截断');
+  if(l?.risk)flags.push(l.risk);
+  if(sel.duplicate)flags.push('重叠副本 → '+sel.duplicate);
+  if(sel.links?.length)flags.push('可能重复 '+sel.links.join('、'));
+  if(sel.flag&&!blind())flags.push('模型疑难');
+  if(sel.shape)flags.push('初筛提示 '+sel.shape);
+  if(sel.status?.includes('未通过'))flags.push(sel.status);
+  if(sel.prob!=null&&sel.flag&&!blind()&&!sel.moved)flags.push('原模型最高归属概率 '+sel.prob.toFixed(3));
+  if(sel.moved)flags.push('珠心已修改，原建议失效');
+  risk=!!flags.length;
+  if(l?.id)rel(f.drops.find(o=>o.id===l.id),'drops','所属液滴 '+l.id+' ↗');
+  txt('suggest',blind()?'已隐藏':sel.group&&!sel.moved?'模型建议 '+sel.group:'无建议');
+ }else{
+  let ids=links.members.get(sel.id);
+  flags.push('关联 '+ids.length+' 个候选 · ch02 不适用');
+  for(let id of ids)rel(f.points.find(o=>o.id===id),'points',id+' ↗');
+ }
+ if(sel.support<.8){flags.push('明场轮廓支持弱');risk=true}
+ txt('flags',flags.join(' · ')||'请核对边界、珠心和聚集情况');$('flags').className=risk?'risk':'';
+ txt('decision',isBead()?'磁珠形态':'液滴边界');$('coding').hidden=!isBead();choices();
+}
+function fit(){cx=(f.w-1)/2;cy=(f.h-1)/2;scale=Math.min(($('stage').clientWidth-20)/f.w,($('stage').clientHeight-20)/f.h)}
+function render(){
+ if(!f)return;
+ [...$('modes').children].slice(0,4).forEach((b,i)=>b.classList.toggle('on',mode===i));
+ $('tools').hidden=mode===3;$('edits').hidden=mode>1;grid.hidden=mode!==2;screenEl.hidden=mode===2;
+ for(let id of ['plus','minus','fit'])$(id).hidden=mode!==0;
+ $('channel').hidden=mode===1;
+ txt('hint',['滚轮缩放 · 拖动画布 · 双击放大','四窗同步 · 可在任意一窗调整轮廓','单击审核 · 双击返回原图','当前视野 · asinh 坐标 · 双击返回原图'][mode]);
+ txt('zoom','');
+ if(mode===2){
+  const key=[idx,kind,$('filter').value,$('query').value,channel(),$('gain').value].join('/');
+  if(key!==gridKey){
+   gridKey=key;
+   grid.replaceChildren(...queue.map(o=>{
+    let b=btn('',()=>jump(o,kind,false));b.append(chip(o,channel()),o.id.replace('R1_','')+' '+(o.state||''));
+    b.ondblclick=()=>focusOn(o);return b;
+   }));
+  }
+  [...grid.children].forEach((b,i)=>b.classList.toggle('on',queue[i]===sel));return;
+ }
+ const dpr=window.devicePixelRatio||1;W=screenEl.clientWidth;H=screenEl.clientHeight;
+ screenEl.width=W*dpr;screenEl.height=H*dpr;ctx.scale(dpr,dpr);
+ if(mode===3)return scatter();
+ tiles=[];
+ if(mode===0){
+  tile(0,0,W,H,channel(),cx,cy,scale);
+  txt('zoom',Math.round(100*scale)+'% · '+f.w+' × '+f.h);
+ }else if(sel){
+  [3,0,1,4].forEach((ch,i)=>tile((i%2)*W/2,(i>>1)*H/2,W/2,H/2,ch,sel.x,sel.y,Math.min(W,H)/(isBead()?66:187),['明场 ch03','ch00','ch01','ch00 + ch01'][i]));
+ }
+}
+function tile(x,y,w,h,ch,u,v,z,label){
+ let dx=x+w/2-u*z,dy=y+h/2-v*z;
+ tiles.push({x,y,w,h,dx,dy,z});
+ ctx.save();ctx.beginPath();ctx.rect(x+1,y+1,w-2,h-2);ctx.clip();ctx.imageSmoothingEnabled=z<2;
+ ctx.drawImage(layer(ch),dx-z/2,dy-z/2,f.w*z,f.h*z);
+ function outline(o,bead,active){
+  let a=dx+o.x*z,b=dy+o.y*z,r=(bead?14:45)*z;
+  if(a<x-r||a>x+w+r||b<y-r||b>y+h+r)return;
+  ctx.save();ctx.translate(a,b);
+  if((bead?$('bshow'):$('dshow')).checked||active&&$('tool').value==='edit'){
+   ctx.strokeStyle=active?'#ffcf50':o.state==='误检'?'#ff8899':bead?'#4fffd7':'#63c5ff';
+   ctx.lineWidth=active?2:bead?1.45:.95;ctx.globalAlpha=active?1:bead?.96:.69;
+   ctx.beginPath();for(let [xx,yy] of o.poly)ctx.lineTo((xx-o.x)*z,(yy-o.y)*z);ctx.closePath();ctx.stroke();
+   if(active&&$('tool').value==='edit'){
+    ctx.fillStyle='#fff';ctx.strokeStyle='#103445';ctx.lineWidth=1;
+    for(let [xx,yy] of [...o.poly,[o.x,o.y]]){ctx.beginPath();ctx.arc((xx-o.x)*z,(yy-o.y)*z,3.4,0,tau);ctx.fill();ctx.stroke()}
+   }
+  }
+  if(bead&&$('roi').checked&&(active||z>1.2)){ctx.strokeStyle='#fff190';ctx.lineWidth=1.4;ctx.beginPath();ctx.setLineDash([4,3]);ctx.arc(0,0,3*z/f.px,0,tau);ctx.stroke()}
+  if(active&&z<2){ctx.strokeStyle='#ffbe25';ctx.setLineDash([]);ctx.lineWidth=2;ctx.strokeRect(-r-5,-r-5,2*r+10,2*r+10)}
+  ctx.restore();
+ }
+ for(let k of ['drops','points'])for(let o of f[k])if(o!==sel&&o.state!=='误检')outline(o,k==='points',false);
+ if(sel)outline(drag?.preview||sel,isBead(),true);
+ ctx.font='12px sans-serif';ctx.fillStyle='#0d1d2dcc';
+ if(label){ctx.fillRect(x+9,y+9,115,24);ctx.fillStyle='#fff';ctx.fillText(label,x+18,y+25)}
+ let um=[1,2,5,10,20,50,100,200].filter(a=>a*z/f.px<w*.22).at(-1)||1,len=um*z/f.px;
+ ctx.fillStyle='#0d1d2dcc';ctx.fillRect(x+9,y+h-39,len+68,29);ctx.fillStyle='white';ctx.fillRect(x+16,y+h-26,len,2);ctx.fillText(um+' μm',x+24+len,y+h-21);ctx.restore();
+}
+function focusOn(o){if(!o)return;mode=0;cx=o.x;cy=o.y;scale=isBead()?12:5;render()}
+function scatter(){
+ let palette=['#ffc45e','#61dbbf','#63baff','#ff956b','#e7a6da','#b6baff','#9caebb'];
+ const X=x=>55+(W-82)*Math.asinh(x)/6.35,Y=y=>H-53-(H-113)*Math.asinh(y)/6.35;
+ ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillStyle='#d1dfeb';ctx.fillText('ch00 · 原始均值 (a.u.)',W/2,H-10);ctx.fillText('ch01 (a.u.)',56,24);
+ for(let t of [0,1,3,10,30,100,255]){
+  ctx.strokeStyle='#253846';ctx.beginPath();ctx.moveTo(X(t),53);ctx.lineTo(X(t),Y(0));ctx.lineTo(X(0),Y(0));ctx.moveTo(X(0),Y(t));ctx.lineTo(W-19,Y(t));ctx.stroke();
+  ctx.fillText(t,X(t),H-33);ctx.fillText(t,32,Y(t)+4);
+ }
+ function dot(x,y,i){
+  ctx.fillStyle=ctx.strokeStyle=palette[i];ctx.beginPath();
+  if(i===0)ctx.arc(x,y,4,0,tau);
+  else if(i===6){ctx.arc(x,y,3,0,tau);ctx.stroke();return}
+  else if(i===5){ctx.moveTo(x-4,y);ctx.lineTo(x+4,y);ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);ctx.stroke();return}
+  else{let n=i===1||i===4?3:4;for(let j=0;j<n;j++){let t=j*tau/n+[0,-1.57,.785,0,1.57][i];ctx.lineTo(x+5*Math.cos(t),y+5*Math.sin(t))}ctx.closePath()}
+  ctx.fill();
+ }
+ plots=queue.map(p=>{
+  const [a,b]=metrics.get(p.id).mean,x=X(a),y=Y(b),g=blind()||p.moved||!p.group?6:groups.indexOf(p.group);
+  dot(x,y,g);return {p,x,y};
+ });
+ if(!blind())for(let i=0;i<7;i++){let x=114+i*(W-145)/7;dot(x,20,i);ctx.fillText(i===6?'无':groups[i],x+13,24)}
+ const s=plots.find(a=>a.p===sel);if(s){ctx.strokeStyle='white';ctx.lineWidth=2;ctx.beginPath();ctx.arc(s.x,s.y,9,0,tau);ctx.stroke()}
+}
+
+function position(e){return {x:e.offsetX,y:e.offsetY}}
+function world(p,t){return {x:(p.x-t.dx)/t.z,y:(p.y-t.dy)/t.z}}
+function zoom(x,y,ratio){
+ const z=clamp(scale*ratio,.04,65);cx+=(x-W/2)*(1/scale-1/z);cy+=(y-H/2)*(1/scale-1/z);scale=z;render()
+}
+screenEl.onwheel=e=>{if(mode===0){e.preventDefault();zoom(e.offsetX,e.offsetY,Math.exp(-e.deltaY*.0025))}};
+function move(o,x,y){
+ return {...o,x:o.x+x,y:o.y+y,poly:o.poly.map(([a,b])=>[a+x,b+y]),moved:true}
+}
+function geometry(o){
+ if(!valid(o,f))return toast('轮廓不能自交、超出图像或排除中心点');
+ if(!okLeave())return;
+ record({...o,state:'',code:'',at:'',by:''},'调整几何');
+}
+screenEl.onpointerdown=e=>{
+ if(e.button!==0)return;
+ const start=position(e);
+ if(mode===3){
+  let a=plots.filter(v=>dist(start,v)<11).sort((a,b)=>dist(start,a)-dist(start,b))[0];
+  if(a)jump(a.p,kind,false);return;
+ }
+ const t=tiles.find(t=>start.x>=t.x&&start.y>=t.y&&start.x<t.x+t.w&&start.y<t.y+t.h);
+ if(!t)return;
+ const p=world(start,t),tool=$('tool').value;
+ if(types.includes(tool)){
+  if(!okLeave())return;
+  if(!$('reviewer').value.trim())return toast('请先填写审核人代号');
+  const b=tool==='points',o={id:(b?'B':'D')+'-'+crypto.randomUUID().slice(0,12),...p,poly:circle(p.x,p.y,(b?3:16.5)/f.px,b?16:32),source:'manual'};
+  if(!valid(o,f))return toast('轮廓超出视野，请在图内补点');
+  kind=tool;setFilters();$('query').value='';$('tool').value='edit';record(o,'补点',null);return;
+ }
+ let handle=-2;
+ if(sel&&tool==='edit'){
+  let ds=[...sel.poly,[sel.x,sel.y]].map(([x,y])=>Math.hypot(p.x-x,p.y-y)*t.z),best=Math.min(...ds);
+  if(best<9)handle=ds.indexOf(best)===sel.poly.length?-1:ds.indexOf(best);
+ }
+ drag={t,start,p,cx,cy,handle};screenEl.setPointerCapture(e.pointerId);
+};
+screenEl.onpointermove=e=>{
+ if(!drag)return;
+ let q=position(e),p=world(q,drag.t);
+ if(dist(q,drag.start)<2&&!drag.moved)return;
+ drag.moved=true;
+ if(drag.handle===-2){
+  if(mode===0){cx=drag.cx-(q.x-drag.start.x)/scale;cy=drag.cy-(q.y-drag.start.y)/scale}
+ }else if(drag.handle===-1)drag.preview=move(sel,p.x-drag.p.x,p.y-drag.p.y);
+ else{drag.preview=structuredClone(sel);drag.preview.poly[drag.handle]=[p.x,p.y]}
+ render();
+};
+screenEl.onpointercancel=()=>{drag=null;render()};
+screenEl.onpointerup=e=>{
+ if(!drag)return;
+ const {p,t,moved,preview}=drag;drag=null;
+ if(preview){geometry(preview);render();return}
+ if(moved||mode!==0)return;
+ let b=f.points.filter(a=>a.state!=='误检'&&dist(a,p)<Math.max(7,6/t.z)).sort((a,b)=>dist(a,p)-dist(b,p))[0];
+ let d=f.drops.find(a=>a.state!=='误检'&&inside(p,a.poly));
+ if(d&&(!b||!isBead()))jump(d,'drops',false);else if(b)jump(b,'points',false);
+};
+screenEl.ondblclick=e=>{if(mode===3)focusOn(sel);else if(mode===0)zoom(e.offsetX,e.offsetY,2.5)};
+$('plus').onclick=()=>zoom(W/2,H/2,1.6);$('minus').onclick=()=>zoom(W/2,H/2,1/1.6);$('fit').onclick=()=>{fit();render()};
+$('channel').onchange=render;$('gain').oninput=()=>{cache.clear();panel();render()};
+for(let id of ['bshow','dshow','roi','tool','blind'])$(id).onchange=()=>{panel();render()};
+[...$('modes').children].slice(0,4).forEach((b,i)=>b.onclick=()=>{
+ if(i===3&&!isBead()){if(!okLeave())return;kind='points';$('query').value='';setFilters();filterList();choose(queue[0])}
+ mode=i;render();
+});
+function go(i,o,k){if(okLeave())task(async()=>{await field(i,null,o,k);if(o)focusOn(o)});else $('fields').value=idx}
+$('fields').onchange=()=>go(+$('fields').value);$('prevF').onclick=()=>go(idx-1);$('nextF').onclick=()=>go(idx+1);
+$('kind').onchange=()=>{if(!okLeave()){$('kind').value=kind;return}kind=$('kind').value;setFilters();$('query').value='';filterList();choose(queue[0])};
+$('filter').onchange=()=>{filterList();if(!dirty)choose(queue[0]);else{panel();render()}};
+$('query').oninput=()=>{filterList();panel();render()};
+$('query').onkeydown=e=>{
+ if(e.key!=='Enter')return;e.target.blur();
+ const q=e.target.value.trim().toLowerCase();
+ if(!q)return;
+ for(let j=0;j<project.fields.length;j++){
+  let i=(idx+j)%project.fields.length,o=project.fields[i][kind].find(a=>a.id.toLowerCase().endsWith(q));
+  if(o){go(i,o,kind);return}
+ }
+ if(queue.length)jump(queue[0]);else toast('没有找到该编号');
+};
+$('priority').onclick=()=>{
+ const a=project.fields.flatMap((g,i)=>g.points.filter(p=>p.flag&&p.status==='主分析'&&!p.state).map(p=>({p,i})));
+ if(!a.length)return toast('没有未审核的主分析疑难珠');
+ const hit=a[(a.findIndex(o=>o.p===sel)+1)%a.length];go(hit.i,hit.p,'points');
+};
+$('note').oninput=()=>{dirty=true;choices()};$('commit').onclick=commit;$('forward').onclick=()=>step(1);$('back').onclick=()=>step(-1);
+$('undo').onclick=()=>undo(false);$('redo').onclick=()=>undo(true);
+document.onkeydown=e=>{
+ if(busy||document.querySelector('dialog[open]')||!sel||e.isComposing)return;
+ if(/INPUT|SELECT/.test(e.target.tagName)){if(e.key==='Enter'&&['reviewer','note'].includes(e.target.id))commit();return}
+ let k=e.key.toUpperCase();
+ if(e.ctrlKey||e.metaKey){if(k==='Z'){e.preventDefault();undo(e.shiftKey)}return}
+ if(k==='ENTER'){if(e.target.tagName==='BUTTON'&&!e.target.closest('#decide,#codes'))return;e.preventDefault();commit()}
+ else if('1234'.includes(k))$('decide').children[+k-1]?.click();
+ else if('ABCDEFR'.includes(k)&&isBead())$('codes').children['ABCDEFR'.indexOf(k)]?.click();
+ else if(k.startsWith('ARROW')){
+  e.preventDefault();
+  if($('tool').value==='edit'&&mode<=1)geometry(move(sel,k==='ARROWRIGHT'?.1:k==='ARROWLEFT'?-.1:0,k==='ARROWUP'?-.1:k==='ARROWDOWN'?.1:0));
+  else step(['ARROWLEFT','ARROWUP'].includes(k)?-1:1);
+ }
+};
+$('help').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close();
+$('open').onclick=()=>{if(unsaved)return toast('请先导出备份，或等本机保存完成');if(okLeave())$('file').click()};
+let source;
+$('file').onchange=e=>{let file=e.target.files[0];e.target.value='';if(file)task(async()=>{
+ const p=await unpack(file);mode=0;await load(p);source=file;toast('已载入，所有标注仅保存在本机')
+})};
+$('export').onclick=()=>{if(dirty)return toast('请先保存当前判断');$('downloads').showModal()};$('cancel').onclick=()=>$('downloads').close();
+const quote=v=>{let s=String(v??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+async function output(type){
+ $('downloads').close();
+ const result={format:'bead-review-1',batch:project.batch,key:project.key,created:new Date().toISOString(),coordinate:'zero-based pixel centers, x right, y down',method:'diameter 6um; 8x8 area weights; raw; saturation at max with weight >0.5',ch02:'不适用',true_code_map:null,events:log,fields:[]};
+ let lines=[];
+ for(let i=0;i<project.fields.length;i++){
+  txt('veil','核对并导出 '+(i+1)+' / '+project.fields.length);
+  const g=project.fields[i],pixels=await project.read(g),a=associate(g),row={...g,points:[],drops:[]};
+  for(let k of types){
+   if(type!=='json'&&k!==type)continue;
+   for(let o of g[k]){
+    let b=k==='points',m=b?measure(g,o,pixels):null,l=a.assign.get(o.id),ids=a.members.get(o.id)||[];
+    let v={batch:project.batch,field:g.id,id:o.id,x:o.x,y:o.y,review:o.state||'未审核',reviewer:o.by,time:o.at,note:o.note,ch02:'不适用',source:o.source||'brightfield_ring',pixel_um:g.px};
+    if(b)Object.assign(v,{duplicate_of:o.duplicate,suggestion:o.moved?'':o.group,human_group:o.code||'',true_code:'',droplet_id:l?.id,link_risk:l?.risk,ch00:m.mean[0],ch01:m.mean[1],top00:m.top[0],top01:m.top[1],sat00:m.sat[0],sat01:m.sat[1],roi_truncated:m.truncated,roi_um:6,original_qc:o.qc,original_status:o.status,original_flag:o.flag,possible_duplicates:o.links?.join('|')});
+    else Object.assign(v,{bead_candidates:ids.join('|'),candidate_count:ids.length});
+    if(type==='json')row[k].push({...o,derived:v});
+    else{if(!lines.length)lines.push(Object.keys(v).join(','));lines.push(Object.values(v).map(quote).join(','))}
+   }
+  }
+  if(type==='json')result.fields.push(row);
+ }
+ const blob=type==='json'?new Blob([JSON.stringify(result)],{type:'application/json'}):new Blob(['\ufeff',lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.download=project.batch+'-'+type+'-'+Date.now()+(type==='json'?'.json':'.csv');a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+for(let [id,k] of [['json','json'],['beads','points'],['droplets','drops']])$(id).onclick=()=>task(()=>output(k));
+$('resume').onclick=()=>{if(okLeave())$('restore').click()};
+$('restore').onchange=e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ task(async()=>{
+  const r=JSON.parse(await file.text());if(r.format!=='bead-review-1'||r.key!==project.key||!Array.isArray(r.events))throw Error('备份指纹不匹配，请先打开相同预标注包');
+  const p=source?await unpack(source):demo();
+  for(let e of r.events){
+   let g=p.fields[e.field];
+   if(!g||!types.includes(e.kind)||e.after&&(e.after.id!==e.id||!valid(e.after,g)))throw Error('备份中存在无效记录');
+   if(JSON.stringify(g[e.kind].find(o=>o.id===e.id)||null)!==JSON.stringify(e.before))throw Error('备份修订链不完整');
+   apply(p,e);
+  }
+  if(!confirm('用备份中的 '+r.events.length+' 次修订替换当前项目进度？建议先导出当前进度。'))return;
+  let i=r.events.at(-1)?.field||0,data=await p.read(p.fields[i]);
+  project=p;log=r.events;undos=[];redos=[];persist(true);await field(i,data);toast('已从修订记录恢复');
+ });
+};
+window.onbeforeunload=e=>{if(dirty||unsaved){e.preventDefault();e.returnValue=''}};
+new ResizeObserver(()=>{if(f)render()}).observe($('stage'));
+task(async()=>{try{await openDB()}catch{toast('无法使用本机存储，请及时导出备份')}await load(demo())});
+
+</script></html>
