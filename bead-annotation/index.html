@@ -4,32 +4,39 @@
 *{box-sizing:border-box}body{margin:0;color:#192f40;background:#f4f7fa;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--teal:#006d68;--line:#dce4ea;--muted:#526b7e}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #cad6de;border-radius:7px;padding:6px 10px;max-width:100%}button,select,label{cursor:pointer}button:hover,button.on{background:#e1f5ef;color:#005c58;border-color:#42a69e}button.on{box-shadow:inset 0 0 0 1px #19877e;font-weight:600}button:disabled{opacity:.48;cursor:default}button.primary{background:var(--teal);border-color:transparent;color:white;font-weight:600}button.primary:hover{background:#005651}input[type=checkbox],input[type=range]{accent-color:var(--teal);vertical-align:middle;margin:0 5px 0 0}h1,h2,h3,p{margin:0}h1{font-size:19px;letter-spacing:.3px}h2{font-size:16px}small,.muted{font-size:12px;color:var(--muted)}.row,header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}header{padding:12px 20px;background:white;border-bottom:1px solid var(--line);gap:12px}header svg{width:33px;height:33px}.grow{flex:1}#batch{padding:4px 9px;background:#fff3d7;color:#80510c;border-radius:6px;font-size:13px}#saved{font-size:12px;color:var(--teal)}#app{height:100dvh;display:flex;flex-direction:column}main{display:grid;grid-template-columns:202px minmax(0,1fr) 308px;flex:1;min-height:0;gap:12px;padding:12px}aside,article{background:white;border:1px solid var(--line);border-radius:12px;min-height:0;overflow:auto}aside{padding:15px}article{display:flex;flex-direction:column}section+section{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}section>*+*{margin-top:9px}#left{display:flex;flex-direction:column}#left select,#query,#reviewer,#note{width:100%}progress{width:100%;height:7px;accent-color:var(--teal)}#list{overflow:auto;min-height:100px;margin-top:8px}#list button{width:100%;border:0;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:7px 6px;font:13px/1.6 ui-monospace,monospace}#list span{font:12px sans-serif}#list button.on{box-shadow:none}.risk{color:#9b5000}.good{color:#006d68}.mono,#stats{font-variant-numeric:tabular-nums}nav{gap:3px;padding:9px 12px;border-bottom:1px solid var(--line)}nav button{border-color:transparent;padding:6px 12px}.tools{padding:9px 12px;font-size:13px;gap:6px}.tools button,.tools select{padding:5px 8px}#stage{position:relative;background:#0c1721;flex:1;min-height:270px;overflow:hidden}canvas{display:block}#screen,#grid{position:absolute;width:100%;height:100%;touch-action:none}#screen{cursor:crosshair}#grid{overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:9px;align-content:start;touch-action:pan-y}#grid button{padding:4px;background:#1d303e;border-color:#40515e;color:white;font-size:12px}#grid button.on{border:2px solid #65edd6}#grid canvas{width:100%;margin-bottom:4px}footer{padding:9px 14px;font-size:12px;color:var(--muted)}#zoom{margin-left:auto}#chips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center;font-size:11px;color:#526b7e}#chips canvas{width:100%;border-radius:5px;margin-bottom:3px}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:13px}#stats b{font-size:17px;font-weight:600}#flags{font-size:12px;background:#f0f5f8;padding:8px 10px;border-radius:7px;overflow-wrap:anywhere}#flags.risk{background:#fff4df}#decide button{flex:1;padding:6px 3px;font-size:13px}#codes{gap:4px}#codes button{flex:1;padding:5px 1px;white-space:nowrap}#codes button:last-child{flex:1.55}#right .primary{width:100%}#right h2{overflow-wrap:anywhere}#tip{font-size:12px;color:#466476}#toast{position:fixed;bottom:65px;left:50%;transform:translateX(-50%);background:#152e40;color:white;padding:11px 20px;border-radius:9px;pointer-events:none;z-index:3;box-shadow:0 3px 18px #0003}dialog{border:0;border-radius:14px;width:min(575px,94vw);padding:25px;color:#192f40}dialog::backdrop{background:#10223277}dialog p{margin:11px 0}dialog h2{font-size:20px}dialog button{margin-top:10px}#veil{position:fixed;inset:0;background:#142734ab;color:white;display:grid;place-items:center;z-index:5;font-size:18px}[hidden]{display:none!important}
 @media(max-width:1150px){main{grid-template-columns:164px minmax(0,1fr) 273px;gap:7px;padding:7px}aside{padding:11px}header{gap:7px;padding:8px 12px}h1{font-size:16px}nav button{padding:5px 8px}}
 @media(max-width:900px){#app{height:auto}main{display:flex;flex-direction:column}article{order:-1;height:69dvh}#left{display:grid;grid-template-columns:1fr 1fr;gap:10px}#list{max-height:140px;grid-column:1/-1}#left section{border:0;padding:0;margin:0}#chips{max-width:340px}#right{order:0}#left{order:1}header{font-size:12px}}
+
+.layerRow{display:grid;gap:12px;grid-template-columns:78px 40px 1fr 1fr;align-items:center;border-bottom:1px solid #dde6eb;padding:10px 0}.layerRow input[type=color]{width:38px;height:32px;padding:2px}.layerRow input[type=range]{display:block;width:100%}output{font-variant-numeric:tabular-nums;color:var(--teal)}.bar{display:grid;grid-template-columns:75px 1fr 58px;align-items:center;gap:10px;padding:4px 0;font-size:13px}.bar>div{background:#e8eef1}.bar>div>div{height:13px;background:#11776c}.bar b{text-align:right}#plotKey{font-size:12px;color:#415867;padding:0 13px 7px;line-height:1.8}#plotKey span{white-space:nowrap;margin-right:12px}#counts{line-height:1.8}#modes{padding:7px 9px}#modes button{padding:5px 8px}#edits{font-size:12px}#mixDialog input[type=range]{accent-color:#006d68}#gain{width:58px}
+@media(max-width:550px){.layerRow{grid-template-columns:1fr 1fr}}
 </style>
-<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
+<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 2 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
 <button id="help">操作指南</button><button id="resume">恢复备份</button><button id="export">导出</button><button class="primary" id="open">打开预标注包</button>
 <input type="file" hidden id="file" accept=".beads"><input type="file" hidden id="restore" accept=".json"></header>
 <main><aside id="left"><section><div class="row spread"><h2>视野</h2><small id="num"></small></div><select id="fields" aria-label="选择视野"></select><div class="row spread"><button id="prevF">上一个</button><button id="nextF">下一个</button></div>
-<div class="muted" id="counts"></div><progress id="progress" value="0" max="1"></progress><p id="done" class="muted"></p></section>
+<div class="muted" id="counts"></div><progress id="progress" value="0" max="1"></progress><p id="done" class="muted"></p><button id="diameters" style="width:100%">液滴直径分布</button></section>
 <section><div class="row spread"><h2>审核队列</h2><small id="length"></small></div><select id="kind"><option value="points">磁珠</option><option value="drops">液滴</option></select><select id="filter"></select><input id="query" placeholder="编号，回车跨视野找" aria-label="搜索编号"><button id="priority" style="width:100%">定位下一疑难珠</button></section><div id="list"></div></aside>
 <article><nav id="modes"><button>整图</button><button>逐珠</button><button>图册</button><button>散点图</button><span class="grow"></span><button id="undo">↶ 撤销</button><button id="redo">↷ 重做</button></nav>
-<div class="row tools" id="tools"><select id="channel" aria-label="显示通道"><option value="3">明场 ch03</option><option value="0">编码 ch00</option><option value="1">编码 ch01</option><option value="4">双荧光叠加</option><option value="2">ch02 · 不适用</option></select><label>增益 <input type="range" min="0" max="7" value="2" step=".5" id="gain" style="width:61px"></label><span class="grow"></span><button id="fit">适配</button><button id="minus">−</button><button id="plus">＋</button></div>
+<div class="row tools" id="tools"><select id="channel" aria-label="显示通道"><option value="3">明场 ch03</option><option value="0">编码 ch00</option><option value="1">编码 ch01</option><option value="5">Merge · 明场＋双荧光</option><option value="4">双荧光合并</option><option value="6">自定义合并</option><option value="2">ch02 · 不适用</option></select><select id="fourth" aria-label="逐珠第四窗"><option value="5">第四窗 · Merge</option><option value="4">第四窗 · 双荧光</option><option value="6">第四窗 · 自定义</option></select><button id="configure">通道设置</button><label>荧光增益 <input type="range" min="-2" max="7" value="0" step=".5" id="gain"><output id="gainVal">1×</output></label><span class="grow"></span><button id="fit">适配</button><button id="minus">−</button><button id="plus">＋</button></div>
 <div id="edits" class="row tools" style="padding-top:0"><select id="tool"><option value="view">选择 / 平移</option><option value="edit">调整轮廓与中心</option><option value="points">＋ 补磁珠</option><option value="drops">＋ 补液滴</option></select>
-<label><input type="checkbox" id="bshow" checked>珠界</label><label><input type="checkbox" id="dshow" checked>滴界</label><label><input type="checkbox" id="roi" checked>6 μm</label><label><input type="checkbox" id="blind">隐藏建议</label></div>
-<div id="stage"><canvas id="screen"></canvas><div hidden id="grid"></div></div><footer><span id="hint"></span><span id="zoom"></span></footer></article>
+<button id="marks" aria-pressed="false">隐藏标注</button><label><input type="checkbox" id="bshow" checked>珠界</label><label><input type="checkbox" id="dshow" checked>滴界</label><label><input type="checkbox" id="roi" checked>6 μm</label><label><input type="checkbox" id="blind">隐藏建议</label></div>
+<div class="row tools" id="plotTools" hidden><select id="plotType" aria-label="散点图显示"><option value="auto">自动分群</option><option value="human">人工标注</option><option value="compare">对比模式</option></select><label><input type="checkbox" id="plotBlind">隐藏建议</label><small id="plotCount"></small></div><div id="plotKey" hidden></div><div id="stage"><canvas id="screen"></canvas><div hidden id="grid"></div></div><footer><span id="hint"></span><span id="zoom"></span></footer></article>
 <aside id="right"><section><div class="row spread"><h2 id="title"></h2><span id="state" class="muted"></span></div><div id="pos" class="muted"></div><div id="chips"></div><div id="stats"></div><div id="flags"></div><div id="related" class="row"></div></section>
 <section id="review"><div class="row spread"><h2 id="decision">形态审核</h2><small id="reviewInfo"></small></div><div class="row" id="decide"></div>
 <div id="coding"><div class="row spread"><b>人工分群</b><small id="suggest"></small></div><div class="row" id="codes" style="margin:8px 0"></div><small>暂定群与真实编码分开记录</small></div>
 <input id="note" placeholder="备注或拒判依据" maxlength="240"><input id="reviewer" placeholder="审核人代号（必填）" maxlength="32"><button id="commit" class="primary">保存并下一项　↵</button><div class="row spread"><button id="back">← 上一项</button><button id="forward">下一项 →</button></div><p id="tip">快捷键 1–4 选形态，A–F 选群，R 拒判。修改后按回车保存。</p></section>
 <section><small>ch02 产物检测　不适用<br>虚线为测量圆，实线为明场轮廓。<br>原图与标注仅在本机处理，请定期备份。</small></section></aside></main></div>
 <div id="toast" hidden role="status"></div><div id="veil" hidden></div>
+<dialog id="mixDialog"><div class="row spread"><h2>通道设置</h2><select id="preset"><option>Leica</option><option>青色＋洋红</option><option disabled value="custom">自选颜色</option></select></div>
+<p>勾选自定义合并使用的通道，点击色块更换伪彩色。亮度和对比度也应用到单通道灰度图。原始测量不变。</p>
+<div id="layers"></div><p><label>合并图明场不透明度　<input id="opacity" type="range" min="0" max="100"><output id="alpha"></output></label></p><small>Leica 配色按本批 LUT 设置。ch02 仅供查看，产物检测不适用。</small><div class="risk" id="mixMsg"></div><div class="row spread"><button id="resetMix">重置</button><button id="applyMix" class="primary">显示自定义合并</button></div></dialog>
+<dialog id="distribution"><div class="row spread"><h2>液滴等效直径（μm）</h2><select id="scope"><option value="field">当前视野</option><option value="all">全部视野</option></select></div><p id="diamInfo"></p><div id="hist"></div><p class="muted">按轮廓面积换算。各区间含下限、不含上限。排除误检和已标记的不完整滴，含未审候选。跨视野未去重。</p><button class="primary" id="histClose">关闭</button></dialog>
 <dialog id="guide"><h2>从核对珠心开始</h2>
-<p>当前练习使用合成图像。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
-<p><b>① 整图查漏</b>　滚轮缩放，拖动平移，双击定位。绿色实线标珠界，蓝线标滴界，黄色虚线为 6 μm 测量圆。补点后切到调整模式，拖中心移动对象，拖顶点贴合明场外缘，方向键微调 0.1 px。修改几何后需重新审核。</p>
-<p><b>② 逐项审核</b>　左列可切换磁珠和液滴。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。逐项检查可用 1–4、A–F、R 和回车。空滴也要检查。误检保留记录，可重新判定。</p>
+<p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
+<p><b>① 整图查漏</b>　滚轮缩放，拖动平移，双击定位。按 H 隐藏或恢复标注。绿色实线标珠界，蓝线标滴界，黄色虚线为 6 μm 测量圆。补点后切到调整模式，拖中心移动对象，拖顶点贴合明场外缘，方向键微调 0.1 px。修改几何后需重新审核。</p>
+<p><b>② 逐项审核</b>　左列可切换磁珠和液滴。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。磁珠按 1–4，液滴按 1–3。A–F 选群，R 拒判，回车保存。原图截断的液滴不纳入，保留其内完整磁珠。空滴也要检查。误检保留记录，可重新判定。</p>
 <p><b>③ 处理歧义</b>　先核对液滴边界，再核对其内磁珠。自动归属取珠心所在的唯一滴，触壁或多重归属需复核。无证据时选待定或拒判。饱和与截断的目标不能确认分群。重叠副本保留追溯，汇总时排除。</p>
-<p><b>④ 保留进度</b>　在同一浏览器重新打开同一预标注包即可恢复。定期下载 JSON 备份，换设备时先打开对应包，再恢复。不要在多个标签页同时标注同一项目。</p>
+<p><b>④ 查看分群</b>　自动模式展示原建议，人工模式展示已存判断。对比模式以人工结果为主，未审核时展示原建议。紫色方框表示两者分群不一致。</p><p><b>⑤ 保留进度</b>　在同一浏览器重新打开同一预标注包即可恢复。定期下载 JSON 备份，换设备时先打开对应包，再恢复。旧版 JSON 可在空白 v2 项目中迁入磁珠修订。滴界已重算，旧版液滴审核留在旧包。请避免同时打开多个标注页。</p>
 <button class="primary" id="close">开始使用</button></dialog>
-<dialog id="downloads"><h2>导出到本机</h2><p>JSON 包含整批轮廓、珠心、测量、关联、原图指纹与修订记录，可配合相同预标注包恢复。CSV 用于筛选和统计。均保留未审核、误检与副本。</p><button class="primary" id="json">完整备份 JSON</button> <button id="beads">磁珠 CSV</button> <button id="droplets">液滴 CSV</button> <button id="cancel">关闭</button></dialog>
+<dialog id="downloads"><h2>导出到本机</h2><p>JSON 包含整批轮廓、珠心、测量、关联、原图指纹与修订记录，可配合相同预标注包恢复。CSV 用于筛选和统计。JSON 保留全部对象，液滴 CSV 排除误检和旧版不完整滴，磁珠表保留副本。</p><button class="primary" id="json">完整备份 JSON</button> <button id="beads">磁珠 CSV</button> <button id="droplets">液滴 CSV</button> <button id="cancel">关闭</button></dialog>
 <script>
 'use strict';
 const tau=Math.PI*2, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -85,7 +92,7 @@ function measure(f,p,raw){
  return {mean:sum.map(v=>v/area),top,sat,area:area/64,truncated:total!==area};
 }
 function associate(f){
- const ds=f.drops.filter(d=>d.state!=='误检').map(d=>[d,...bounds(d)]),members=new Map(f.drops.map(d=>[d.id,[]])),assign=new Map();
+ const ds=f.drops.filter(liveDrop).map(d=>[d,...bounds(d)]),members=new Map(f.drops.map(d=>[d.id,[]])),assign=new Map();
  for(let p of f.points){
   if(p.state==='误检')continue;
   const hits=ds.filter(([d,x,y,u,v])=>x<=p.x&&y<=p.y&&u>=p.x&&v>=p.y&&inside(p,d.poly));
@@ -114,11 +121,18 @@ async function unpack(file){
  };
  return project;
 }
+function diameter(d,f){
+ const a=d.poly.reduce((s,[x,y],i,p)=>{const [u,v]=p[(i+1)%p.length];return s+x*v-u*y},0);
+ return 2*f.px*Math.sqrt(Math.abs(a)/2/Math.PI);
+}
+function liveDrop(o){return !['误检','不完整','排除'].includes(o.state)}
+function automatic(p){return p.moved?'':p.group||''}
+function mismatch(p){return !!automatic(p)&&!!p.code&&p.code!=='拒判'&&automatic(p)!==p.code}
 
 const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v,btn=(t,fn)=>{let b=document.createElement('button');b.textContent=t;b.onclick=fn;return b};
 const screenEl=$('screen'),ctx=screenEl.getContext('2d'),grid=$('grid'),groups=[...'ABCDEF','拒判'];
 let project,f,raw,idx=0,kind='points',sel=null,queue=[],mode=0,links,metrics,log=[],undos=[],redos=[],draft={},timer,db,dirty=false,busy=false;
-const types=['points','drops'],isBead=()=>kind==='points',labels=()=>isBead()?['单珠','聚集','误检','待定']:['完整','不完整','误检','待定'];
+const types=['points','drops'],isBead=()=>kind==='points',labels=()=>isBead()?['单珠','聚集','误检','待定']:['完整','误检','待定'];
 function toast(msg){txt('toast',msg);$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3300)}
 async function task(fn){
  if(busy)return;busy=true;$('veil').hidden=false;txt('veil','正在核对本机数据…');
@@ -188,7 +202,7 @@ async function load(proj){
  for(let e of events)apply(proj,e);
  const i=events.at(-1)?.field||0,pixels=await proj.read(proj.fields[i]);
  project=proj;log=events;undos=[];redos=[];unsaved=false;saving++;dirty=false;
- txt('batch',proj.batch+' · '+proj.fields.length+' 视野');txt('saved',db?'仅本机 · '+log.length+' 次修订':'无本机缓存，请备份');
+ txt('batch',proj.batch+(proj.version?' v2':proj.previous||proj.key.startsWith('practice')?'':' 旧包')+' · '+proj.fields.length+' 视野');txt('saved',db?'仅本机 · '+log.length+' 次修订':'无本机缓存，请备份');
  $('reviewer').value=events.at(-1)?.by||(project.key.startsWith('practice')?'练习':'');
  $('fields').replaceChildren(...project.fields.map((a,j)=>new Option(a.id,j)));
  await field(i,pixels);
@@ -201,7 +215,7 @@ async function field(i,pixels,target,k='points'){
 }
 function setFilters(){
  $('kind').value=kind;
- $('filter').replaceChildren(...(isBead()?['去重候选','未审核','疑难珠','饱和','滴归属风险','初筛风险','待定','已审核','重叠副本','全部观测']:['全部液滴','未审核','无珠候选','多珠候选','待定','已审核']).map(t=>new Option(t,t)));
+ $('filter').replaceChildren(...(isBead()?['去重候选','未审核','疑难珠','饱和','滴归属风险','初筛风险','未自动分群','分群不一致','人工拒判','待定','已审核','重叠副本','全部观测']:['全部液滴','新增候选','未审核','无珠候选','多珠候选','待定','已审核']).map(t=>new Option(t,t)));
  if(!isBead()&&mode===3)mode=0;
 }
 function refresh(){
@@ -216,6 +230,7 @@ function filterList(){
    case '未审核':return !p.state;case '已审核':return p.state&&p.state!=='待定';case '待定':return p.state==='待定';
    case '重叠副本':return !!p.duplicate;case '疑难珠':return p.flag&&p.status==='主分析';
    case '饱和':return metrics.get(p.id).sat.some(Boolean);case '滴归属风险':return !!links.assign.get(p.id)?.risk;
+   case '未自动分群':return !automatic(p);case '分群不一致':return mismatch(p);case '人工拒判':return p.code==='拒判';case '新增候选':return p.new;
    case '初筛风险':return p.status?.includes('未通过');
    case '无珠候选':return p.state!=='误检'&&!links.members.get(p.id).length;case '多珠候选':return links.members.get(p.id).length>1;
    default:return true;
@@ -265,27 +280,103 @@ function commit(){
  if(record(after,'审核')&&next&&next!==previous&&queue.includes(next))choose(next,true);
 }
 
-let cx=0,cy=0,scale=1,W,H,drag,gridKey='',plots=[],tiles=[];
-const cache=new Map(),channel=()=>+$('channel').value,blind=()=>$('blind').checked;
+const leica=['#00ff00','#ffff00','#ff0000','#ffffff'];
+function initMix(){
+ $('layers').replaceChildren();
+ for(let i of [3,0,1,2]){
+  let row=document.createElement('div');row.className='layerRow';
+  const ch='ch0'+i;
+  row.innerHTML='<label><input type="checkbox" id="mix'+i+'" '+(i===2?'':'checked')+'>'+ch+'</label>'+
+    '<input aria-label="'+ch+' 伪彩色" type="color" id="color'+i+'" value="'+leica[i]+'">'+
+    '<label>亮度 <output id="lv'+i+'">0</output><input type="range" aria-label="'+ch+' 亮度" id="light'+i+'" value="0" min="-160" max="160"></label>'+
+    '<label>对比度 <output id="cv'+i+'">1×</output><input type="range" aria-label="'+ch+' 对比度" id="contrast'+i+'" value="0" min="-2" max="7" step=".25"></label>';
+  $('layers').append(row)
+ }
+ $('opacity').value=100;$('alpha').value='100%';
+}
+initMix();
+function lut(i,ch){
+ const rgb=$('color'+i).value.slice(1).match(/../g).map(v=>parseInt(v,16)/255);
+ const contrast=2**+$('contrast'+i).value,light=+$('light'+i).value,mid=i===3?128:0;
+ const opacity=i===3&&ch>=4?+$('opacity').value/100:1;
+ const gain=i===3?1:2**+$('gain').value;
+ const table=new Float32Array(256*3);
+ for(let j=0;j<256;j++){
+  const x=clamp(((j-mid)*contrast+mid+light)*gain,0,255)*opacity;
+  for(let c=0;c<3;c++)table[j*3+c]=x*(ch<=3?1:rgb[c]);
+ }
+ return table
+}
 function layer(ch){
  if(cache.has(ch))return cache.get(ch);
- const c=document.createElement('canvas');c.width=f.w;c.height=f.h;
- const g=c.getContext('2d'),a=g.createImageData(f.w,f.h),n=f.w*f.h,gain=2**+$('gain').value;
+ const canvas=document.createElement('canvas');canvas.width=f.w;canvas.height=f.h;
+ const g=canvas.getContext('2d'),im=g.createImageData(f.w,f.h),n=f.w*f.h;
+ const ids=ch===4?[0,1]:ch===5?[3,0,1]:ch===6?[3,0,1,2].filter(i=>$('mix'+i).checked):[ch];
+ const entries=ids.map(i=>[i*n,lut(i,ch)]);
  for(let i=0,j=0;i<n;i++,j+=4){
-  if(ch===4){
-   let x=raw[i]*gain,y=raw[n+i]*gain;
-   a.data[j]=y;a.data[j+1]=x+.56*y;a.data[j+2]=x+.15*y;
-  }else{
-   let v=raw[ch*n+i];
-   a.data[j]=a.data[j+1]=a.data[j+2]=ch===3?(v-130)*Math.pow(gain,.25)+130:v*gain;
+  let r=0,b=0,v=0;
+  for(let k=0;k<entries.length;k++){
+   const t=entries[k],z=raw[t[0]+i]*3,colors=t[1];
+   r+=colors[z];v+=colors[z+1];b+=colors[z+2]
   }
-  a.data[j+3]=255;
+  im.data[j]=r;im.data[j+1]=v;im.data[j+2]=b;im.data[j+3]=255;
  }
- g.putImageData(a,0,0);cache.set(ch,c);return c;
+ g.putImageData(im,0,0);cache.set(ch,canvas);return canvas
 }
+function changedDisplay(){
+ cache.clear();gridKey='';panel();render();
+}
+$('configure').onclick=()=>$('mixDialog').showModal();
+$('resetMix').onclick=()=>{initMix();$('gain').value=0;$('gainVal').value='1×';$('preset').value='Leica'};
+$('preset').onchange=()=>{
+ const c=$('preset').value==='Leica'?leica:['#00d7ff','#ff4fab','#ff0000','#ffffff'];
+ c.forEach((v,i)=>$('color'+i).value=v)
+};
+$('mixDialog').oninput=e=>{
+ let id=e.target.id,i=id.slice(-1);
+ if(id.startsWith('light'))$('lv'+i).value=e.target.value;
+ if(id.startsWith('contrast'))$('cv'+i).value=+(2**Number(e.target.value)).toFixed(2)+'×';
+ if(id==='opacity')$('alpha').value=e.target.value+'%';
+ if(id.startsWith('color'))$('preset').value='custom'
+};
+$('applyMix').onclick=()=>{
+ if(![0,1,2,3].some(i=>$('mix'+i).checked)){txt('mixMsg','请至少勾选一个显示通道');return}
+ txt('mixMsg','');$('channel').value='6';$('fourth').value='6';$('mixDialog').close();
+};
+$('mixDialog').onclose=()=>{if(![0,1,2,3].some(i=>$('mix'+i).checked))$('mix3').checked=true;changedDisplay()};
+$('fourth').onchange=()=>{panel();render()};
+$('marks').onclick=()=>{
+ const hide=$('marks').getAttribute('aria-pressed')!=='true';
+ $('marks').setAttribute('aria-pressed',String(hide));txt('marks',hide?'显示标注':'隐藏标注');
+ if(hide)$('tool').value='view';render()
+};
+function ensureVisible(){
+ if($('marks').getAttribute('aria-pressed')==='true'&&$('tool').value!=='view')$('marks').click()
+}
+$('tool').addEventListener('change',ensureVisible);
+$('diameters').onclick=()=>{
+ const all=$('scope').value==='all',fields=all?project.fields:[f];
+ let data=fields.flatMap(g=>g.drops.filter(liveDrop).map(d=>diameter(d,g))).sort((a,b)=>a-b);
+ const n=data.length;txt('diamInfo',n?'共 '+n+' 个候选 · 中位等效直径 '+data[Math.floor(n/2)].toFixed(2)+' μm':'没有可用候选');
+ const bins=Array(12).fill(0);
+ for(let d of data)bins[clamp(Math.floor((d-16)/3),0,11)]++;
+ $('hist').replaceChildren(...bins.map((count,i)=>{
+  let row=document.createElement('div');row.className='bar';
+  const label=i===0?'＜ 19':i===11?'≥ 49':(16+i*3)+' – '+(19+i*3);
+  row.innerHTML='<span>'+label+'</span><div><div style="width:'+100*count/Math.max(...bins,1)+'%"></div></div><b>'+count+'</b>';
+  return row
+ }));
+ if(!$('distribution').open)$('distribution').showModal();
+};
+$('scope').onchange=$('diameters').onclick;$('histClose').onclick=()=>$('distribution').close();
+$('plotType').onchange=()=>{panel();render()};
+$('plotBlind').onchange=()=>{$('blind').checked=$('plotBlind').checked;panel();render()};
+
+let cx=0,cy=0,scale=1,W,H,drag,gridKey='',plots=[],tiles=[];
+const cache=new Map(),channel=()=>+$('channel').value,blind=()=>$('blind').checked;
 function chip(o,ch,size=120){
  let c=document.createElement('canvas');c.width=c.height=size;
- let s=isBead()?29:85,g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(layer(ch),o.x+.5-s/2,o.y+.5-s/2,s,s,0,0,size,size);return c;
+ let s=isBead()?29:108,g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(layer(ch),o.x+.5-s/2,o.y+.5-s/2,s,s,0,0,size,size);return c;
 }
 function choices(){
  $('decide').replaceChildren(...labels().map(t=>{let b=btn(t,()=>{draft.state=t;dirty=true;choices()});b.classList.toggle('on',t===draft.state);return b}));
@@ -311,7 +402,7 @@ function panel(){
  for(let id of ['pos','chips','stats','flags','related'])$(id).replaceChildren();
  if(!sel)return;
  txt('pos','X '+sel.x.toFixed(2)+'　Y '+sel.y.toFixed(2)+' px　·　'+f.px.toFixed(4)+' μm/px');
- [3,0,1,4].forEach((ch,i)=>{let a=document.createElement('div');a.append(chip(sel,ch),['明场','ch00','ch01','合并'][i]);$('chips').append(a)});
+ [3,0,1,+$('fourth').value].forEach((ch,i)=>{let a=document.createElement('div');a.append(chip(sel,ch),['明场','ch00','ch01',['双荧光','Merge','自定义'][ch-4]][i]);$('chips').append(a)});
  let flags=[],risk=false;
  function rel(o,k,title){if(o)$('related').append(btn(title,()=>jump(o,k)))}
  if(isBead()){
@@ -325,6 +416,7 @@ function panel(){
   if(sel.duplicate)flags.push('重叠副本 → '+sel.duplicate);
   if(sel.links?.length)flags.push('可能重复 '+sel.links.join('、'));
   if(sel.flag&&!blind())flags.push('模型疑难');
+  if(!blind()&&mismatch(sel))flags.push('人工 '+sel.code+' · 原模型 '+automatic(sel)+' · 分群不一致');
   if(sel.shape)flags.push('初筛提示 '+sel.shape);
   if(sel.status?.includes('未通过'))flags.push(sel.status);
   if(sel.prob!=null&&sel.flag&&!blind()&&!sel.moved)flags.push('原模型最高归属概率 '+sel.prob.toFixed(3));
@@ -334,11 +426,12 @@ function panel(){
   txt('suggest',blind()?'已隐藏':sel.group&&!sel.moved?'模型建议 '+sel.group:'无建议');
  }else{
   let ids=links.members.get(sel.id);
-  flags.push('关联 '+ids.length+' 个候选 · ch02 不适用');
+  flags.push('等效直径 '+diameter(sel,f).toFixed(2)+' μm');if(sel.new)flags.push('新增液滴候选');flags.push('关联 '+ids.length+' 个候选 · ch02 不适用');
   for(let id of ids)rel(f.points.find(o=>o.id===id),'points',id+' ↗');
  }
  if(sel.support<.8){flags.push('明场轮廓支持弱');risk=true}
  txt('flags',flags.join(' · ')||'请核对边界、珠心和聚集情况');$('flags').className=risk?'risk':'';
+ txt('tip',isBead()?'1–4 选形态，A–F 选群，R 拒判。回车保存。':'1 完整，2 误检，3 待定。截断的滴可标误检，内部磁珠保留。');
  txt('decision',isBead()?'磁珠形态':'液滴边界');$('coding').hidden=!isBead();choices();
 }
 function fit(){cx=(f.w-1)/2;cy=(f.h-1)/2;scale=Math.min(($('stage').clientWidth-20)/f.w,($('stage').clientHeight-20)/f.h)}
@@ -347,7 +440,8 @@ function render(){
  [...$('modes').children].slice(0,4).forEach((b,i)=>b.classList.toggle('on',mode===i));
  $('tools').hidden=mode===3;$('edits').hidden=mode>1;grid.hidden=mode!==2;screenEl.hidden=mode===2;
  for(let id of ['plus','minus','fit'])$(id).hidden=mode!==0;
- $('channel').hidden=mode===1;
+ $('channel').hidden=mode===1;$('fourth').hidden=mode!==1;
+ $('plotTools').hidden=$('plotKey').hidden=mode!==3;$('plotBlind').checked=blind();
  txt('hint',['滚轮缩放 · 拖动画布 · 双击放大','四窗同步 · 可在任意一窗调整轮廓','单击审核 · 双击返回原图','当前视野 · asinh 坐标 · 双击返回原图'][mode]);
  txt('zoom','');
  if(mode===2){
@@ -369,7 +463,7 @@ function render(){
   tile(0,0,W,H,channel(),cx,cy,scale);
   txt('zoom',Math.round(100*scale)+'% · '+f.w+' × '+f.h);
  }else if(sel){
-  [3,0,1,4].forEach((ch,i)=>tile((i%2)*W/2,(i>>1)*H/2,W/2,H/2,ch,sel.x,sel.y,Math.min(W,H)/(isBead()?66:187),['明场 ch03','ch00','ch01','ch00 + ch01'][i]));
+  [3,0,1,+$('fourth').value].forEach((ch,i)=>tile((i%2)*W/2,(i>>1)*H/2,W/2,H/2,ch,sel.x,sel.y,Math.min(W,H)/(isBead()?66:224),['明场 ch03','ch00','ch01',['ch00 + ch01','Merge','自定义合并'][ch-4]][i]));
  }
 }
 function tile(x,y,w,h,ch,u,v,z,label){
@@ -394,8 +488,10 @@ function tile(x,y,w,h,ch,u,v,z,label){
   if(active&&z<2){ctx.strokeStyle='#ffbe25';ctx.setLineDash([]);ctx.lineWidth=2;ctx.strokeRect(-r-5,-r-5,2*r+10,2*r+10)}
   ctx.restore();
  }
- for(let k of ['drops','points'])for(let o of f[k])if(o!==sel&&o.state!=='误检')outline(o,k==='points',false);
- if(sel)outline(drag?.preview||sel,isBead(),true);
+ if($('marks').getAttribute('aria-pressed')!=='true'){
+  for(let k of ['drops','points'])for(let o of f[k])if(o!==sel&&liveDrop(o))outline(o,k==='points',false);
+  if(sel)outline(drag?.preview||sel,isBead(),true);
+ }
  ctx.font='12px sans-serif';ctx.fillStyle='#0d1d2dcc';
  if(label){ctx.fillRect(x+9,y+9,115,24);ctx.fillStyle='#fff';ctx.fillText(label,x+18,y+25)}
  let um=[1,2,5,10,20,50,100,200].filter(a=>a*z/f.px<w*.22).at(-1)||1,len=um*z/f.px;
@@ -403,6 +499,12 @@ function tile(x,y,w,h,ch,u,v,z,label){
 }
 function focusOn(o){if(!o)return;mode=0;cx=o.x;cy=o.y;scale=isBead()?12:5;render()}
 function scatter(){
+ const style=$('plotType').value,human=style==='human',compare=style==='compare',hide=blind();
+ const count=queue.filter(mismatch).length;
+ txt('plotCount',hide?'已隐藏模型建议':compare?'人工优先 · 分群不一致 '+count+' 项':human?'仅显示已保存的人工判断':'原模型建议 · 暂定群');
+ const keys=['○ '+(hide&&!human?'建议已隐藏':human?'未人工分群':'未自动分群'),'○ 橙框 · 饱和','× 人工误检','◇ 人工拒判','◎ 当前选中'];
+ if(compare&&!hide)keys.push('□ 紫框 · 分群不一致');
+ $('plotKey').replaceChildren(...keys.map((t,i)=>{const el=document.createElement('span');el.textContent=t;el.style.color=['#405461','#9b5400','#ac252c','#4e5465','#405461','#8151bd'][i];return el}));
  let palette=['#ffc45e','#61dbbf','#63baff','#ff956b','#e7a6da','#b6baff','#9caebb'];
  const X=x=>55+(W-82)*Math.asinh(x)/6.35,Y=y=>H-53-(H-113)*Math.asinh(y)/6.35;
  ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillStyle='#d1dfeb';ctx.fillText('ch00 · 原始均值 (a.u.)',W/2,H-10);ctx.fillText('ch01 (a.u.)',56,24);
@@ -419,11 +521,26 @@ function scatter(){
   ctx.fill();
  }
  plots=queue.map(p=>{
-  const [a,b]=metrics.get(p.id).mean,x=X(a),y=Y(b),g=blind()||p.moved||!p.group?6:groups.indexOf(p.group);
-  dot(x,y,g);return {p,x,y};
+  const [a,b]=metrics.get(p.id).mean,x=X(a),y=Y(b),auto=hide?'':automatic(p);
+  const group=human?p.code:compare?(p.code||(p.state?'':auto)):auto;
+  const g=groups.slice(0,6).indexOf(group);
+  ctx.lineWidth=1.25;
+  if(p.state==='误检'){
+   ctx.strokeStyle='#ff676e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-4,y-4);ctx.lineTo(x+4,y+4);ctx.moveTo(x-4,y+4);ctx.lineTo(x+4,y-4);ctx.stroke()
+  }else if(p.code==='拒判'){
+   ctx.strokeStyle='#c8ced4';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y-5);ctx.lineTo(x+5,y);ctx.lineTo(x,y+5);ctx.lineTo(x-5,y);ctx.closePath();ctx.stroke()
+  }else dot(x,y,g<0?6:g);
+  if(metrics.get(p.id).sat.some(Boolean)){
+   ctx.strokeStyle='#ff962e';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y,6.6,0,tau);ctx.stroke()
+  }
+  if(compare&&!hide&&mismatch(p)){
+   ctx.strokeStyle='#cd97ff';ctx.lineWidth=2;ctx.strokeRect(x-8,y-8,16,16)
+  }
+  return {p,x,y};
  });
- if(!blind())for(let i=0;i<7;i++){let x=114+i*(W-145)/7;dot(x,20,i);ctx.fillText(i===6?'无':groups[i],x+13,24)}
- const s=plots.find(a=>a.p===sel);if(s){ctx.strokeStyle='white';ctx.lineWidth=2;ctx.beginPath();ctx.arc(s.x,s.y,9,0,tau);ctx.stroke()}
+ ctx.lineWidth=1.4;
+ if(!hide||human||compare)for(let i=0;i<6;i++){let x=119+i*(W-154)/5;dot(x,20,i);ctx.fillStyle=palette[i];ctx.fillText(groups[i],x+12,24)}
+ const s=plots.find(a=>a.p===sel);if(s){ctx.strokeStyle='white';ctx.lineWidth=2;ctx.beginPath();ctx.arc(s.x,s.y,11,0,tau);ctx.stroke()}
 }
 
 function position(e){return {x:e.offsetX,y:e.offsetY}}
@@ -441,7 +558,7 @@ function geometry(o){
  record({...o,state:'',code:'',at:'',by:''},'调整几何');
 }
 screenEl.onpointerdown=e=>{
- if(e.button!==0)return;
+ if(e.button!==0||busy)return;
  const start=position(e);
  if(mode===3){
   let a=plots.filter(v=>dist(start,v)<11).sort((a,b)=>dist(start,a)-dist(start,b))[0];
@@ -482,12 +599,12 @@ screenEl.onpointerup=e=>{
  if(preview){geometry(preview);render();return}
  if(moved||mode!==0)return;
  let b=f.points.filter(a=>a.state!=='误检'&&dist(a,p)<Math.max(7,6/t.z)).sort((a,b)=>dist(a,p)-dist(b,p))[0];
- let d=f.drops.find(a=>a.state!=='误检'&&inside(p,a.poly));
+ let d=f.drops.find(a=>liveDrop(a)&&inside(p,a.poly));
  if(d&&(!b||!isBead()))jump(d,'drops',false);else if(b)jump(b,'points',false);
 };
 screenEl.ondblclick=e=>{if(mode===3)focusOn(sel);else if(mode===0)zoom(e.offsetX,e.offsetY,2.5)};
 $('plus').onclick=()=>zoom(W/2,H/2,1.6);$('minus').onclick=()=>zoom(W/2,H/2,1/1.6);$('fit').onclick=()=>{fit();render()};
-$('channel').onchange=render;$('gain').oninput=()=>{cache.clear();panel();render()};
+$('channel').onchange=render;$('gain').oninput=()=>{$('gainVal').value=+(2**Number($('gain').value)).toFixed(2)+'×';changedDisplay()};
 for(let id of ['bshow','dshow','roi','tool','blind'])$(id).onchange=()=>{panel();render()};
 [...$('modes').children].slice(0,4).forEach((b,i)=>b.onclick=()=>{
  if(i===3&&!isBead()){if(!okLeave())return;kind='points';$('query').value='';setFilters();filterList();choose(queue[0])}
@@ -520,6 +637,7 @@ document.onkeydown=e=>{
  if(/INPUT|SELECT/.test(e.target.tagName)){if(e.key==='Enter'&&['reviewer','note'].includes(e.target.id))commit();return}
  let k=e.key.toUpperCase();
  if(e.ctrlKey||e.metaKey){if(k==='Z'){e.preventDefault();undo(e.shiftKey)}return}
+ if(k==='H'&&mode<2){$('marks').click();return}
  if(k==='ENTER'){if(e.target.tagName==='BUTTON'&&!e.target.closest('#decide,#codes'))return;e.preventDefault();commit()}
  else if('1234'.includes(k))$('decide').children[+k-1]?.click();
  else if('ABCDEFR'.includes(k)&&isBead())$('codes').children['ABCDEFR'.indexOf(k)]?.click();
@@ -533,7 +651,7 @@ $('help').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').c
 $('open').onclick=()=>{if(unsaved)return toast('请先导出备份，或等本机保存完成');if(okLeave())$('file').click()};
 let source;
 $('file').onchange=e=>{let file=e.target.files[0];e.target.value='';if(file)task(async()=>{
- const p=await unpack(file);mode=0;await load(p);source=file;toast('已载入，所有标注仅保存在本机')
+ const p=await unpack(file);mode=0;await load(p);source=file;if(!p.version)toast('这是旧版数据包。新滴界请打开 v2 包。')
 })};
 $('export').onclick=()=>{if(dirty)return toast('请先保存当前判断');$('downloads').showModal()};$('cancel').onclick=()=>$('downloads').close();
 const quote=v=>{let s=String(v??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
@@ -550,7 +668,8 @@ async function output(type){
     let b=k==='points',m=b?measure(g,o,pixels):null,l=a.assign.get(o.id),ids=a.members.get(o.id)||[];
     let v={batch:project.batch,field:g.id,id:o.id,x:o.x,y:o.y,review:o.state||'未审核',reviewer:o.by,time:o.at,note:o.note,ch02:'不适用',source:o.source||'brightfield_ring',pixel_um:g.px};
     if(b)Object.assign(v,{duplicate_of:o.duplicate,suggestion:o.moved?'':o.group,human_group:o.code||'',true_code:'',droplet_id:l?.id,link_risk:l?.risk,ch00:m.mean[0],ch01:m.mean[1],top00:m.top[0],top01:m.top[1],sat00:m.sat[0],sat01:m.sat[1],roi_truncated:m.truncated,roi_um:6,original_qc:o.qc,original_status:o.status,original_flag:o.flag,possible_duplicates:o.links?.join('|')});
-    else Object.assign(v,{bead_candidates:ids.join('|'),candidate_count:ids.length});
+    else Object.assign(v,{diameter_um:diameter(o,g),included:liveDrop(o),new_candidate:!!o.new,bead_candidates:ids.join('|'),candidate_count:ids.length});
+    if(type!=='json'&&!b&&!liveDrop(o))continue;
     if(type==='json')row[k].push({...o,derived:v});
     else{if(!lines.length)lines.push(Object.keys(v).join(','));lines.push(Object.values(v).map(quote).join(','))}
    }
@@ -565,7 +684,14 @@ $('resume').onclick=()=>{if(okLeave())$('restore').click()};
 $('restore').onchange=e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
  task(async()=>{
-  const r=JSON.parse(await file.text());if(r.format!=='bead-review-1'||r.key!==project.key||!Array.isArray(r.events))throw Error('备份指纹不匹配，请先打开相同预标注包');
+  const r=JSON.parse(await file.text());
+  const migrate=!!project.previous&&project.previous===r.key;
+  if(r.format!=='bead-review-1'||(!migrate&&r.key!==project.key)||!Array.isArray(r.events))throw Error('备份指纹不匹配，请先打开相同预标注包');
+  if(migrate){
+   if(log.length)throw Error('新版已有进度，为避免覆盖，无法迁入旧版。旧包可独立打开。');
+   r.events=r.events.filter(e=>e.kind==='points');
+   if(!r.events.length)throw Error('旧备份没有磁珠修订，液滴修订请在旧包中查看');
+  }
   const p=source?await unpack(source):demo();
   for(let e of r.events){
    let g=p.fields[e.field];
@@ -573,7 +699,7 @@ $('restore').onchange=e=>{
    if(JSON.stringify(g[e.kind].find(o=>o.id===e.id)||null)!==JSON.stringify(e.before))throw Error('备份修订链不完整');
    apply(p,e);
   }
-  if(!confirm('用备份中的 '+r.events.length+' 次修订替换当前项目进度？建议先导出当前进度。'))return;
+  if(!confirm(migrate?'迁入旧版 '+r.events.length+' 次磁珠修订？滴界已更新，旧版液滴标注只保留在旧包和原备份中。':'用备份中的 '+r.events.length+' 次修订替换当前项目进度？建议先导出当前进度。'))return;
   let i=r.events.at(-1)?.field||0,data=await p.read(p.fields[i]);
   project=p;log=r.events;undos=[];redos=[];persist(true);await field(i,data);toast('已从修订记录恢复');
  });
