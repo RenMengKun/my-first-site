@@ -1,12 +1,173 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>我的第一个网页</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>RenMengKun · 个人学术工作站</title>
+<meta name="description" content="RenMengKun 的个人学术工作站。检索文献，使用研究工具，查看数据分析和工作日志。">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f8f8f3;--ink:#132f34;--dim:#52696b;--rule:#d5ddda;--accent:#12695f;--mesh:#20756e;--pop:#bf512e;--panel:#fff;--wash:#e7efeb;--pattern:#839d91}
+:root[data-theme=dark]{color-scheme:dark;--paper:#112325;--ink:#e7f1ea;--dim:#a2b9b5;--rule:#344e50;--accent:#8bd8c9;--mesh:#78c2ba;--pop:#ffa47c;--panel:#192e31;--wash:#243d3c;--pattern:#7ca59e}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+header,main,footer{width:min(1140px,88%);margin:auto}
+header,nav,.brand,.line,footer,.links,.search,.category,.quick{display:flex;align-items:center}
+header,footer,.line,.category{justify-content:space-between}
+a{text-decoration:none;color:inherit}a:hover{color:var(--accent)}button,input,select{background:none;font:inherit;color:inherit;border:0}button,select{cursor:pointer}
+:focus-visible{outline:2px solid var(--pop);outline-offset:4px}
+header{height:83px;border-bottom:1px solid var(--rule)}
+.brand{font:600 21px Georgia,serif;letter-spacing:-.6px;gap:12px}
+.brand svg{width:34px;height:36px;color:var(--accent)}
+svg{display:block;flex-shrink:0}
+nav{gap:28px;font-size:14px}
+nav a,.links a{display:inline-flex;align-items:center;gap:5px}
+nav a:hover,.links a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px}
+.arrow{width:15px;height:15px}
+#theme{display:grid;place-items:center;height:35px;width:35px;border-radius:50%;border:1px solid var(--rule)}
+#theme:hover{background:var(--wash)}
+#theme svg{width:17px;height:17px}
+.hero{display:flex;align-items:center;position:relative;min-height:356px;padding:56px 0 53px}
+.intro{width:54%;position:relative;z-index:1}
+.mono,time,.category,.eyebrow{font:12px/1.5 ui-monospace,"SFMono-Regular",Menlo,monospace;letter-spacing:.08em}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--accent);font-size:12px;letter-spacing:.16em}
+.eyebrow:before{content:"";background:var(--pop);height:2px;width:25px}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(46px,5vw,68px)/1.32 "Songti SC","STSong","Noto Serif CJK SC",serif;letter-spacing:.035em;margin:13px 0 29px}
+h1 span{color:var(--pop)}
+.search{background:var(--panel);border-radius:10px;border:1px solid var(--rule);box-shadow:0 4px 12px #173e3607;padding:6px;width:min(535px,100%);gap:11px}
+.search:focus-within{border-color:var(--accent)}
+.search input{width:100%;min-width:0;outline:none;padding:4px 0;font-size:15px}
+.search input::placeholder{color:var(--dim)}
+.search select{font-size:14px;max-width:144px;background-color:var(--panel)}
+.scope{padding:0 12px 0 6px;border-right:1px solid var(--rule);display:flex}
+.search button{height:41px;width:48px;flex:none;display:grid;place-items:center;border-radius:7px;background:var(--accent);color:var(--paper)}
+.search button:hover{filter:brightness(1.15)}
+.quick{font-size:13px;gap:15px;margin-top:14px;color:var(--dim);flex-wrap:wrap}
+.quick a{border-bottom:1px solid transparent}
+.quick a:hover{border-color:currentColor}
+#art{position:absolute;width:48%;height:auto;right:-1%;top:50%;transform:translateY(-50%);pointer-events:none}
+.line{border-top:1px solid var(--rule);padding:24px 0 20px}
+h2{font-size:20px;letter-spacing:.05em;font-weight:600}
+time{color:var(--dim);font-size:13px}
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.entry{display:flex;flex-direction:column;min-width:0;padding:24px;border:1px solid var(--rule);border-radius:13px;background:var(--panel);transition:border-color .18s,transform .18s}
+.entry:hover{border-color:var(--accent);transform:translateY(-3px)}
+.category{color:var(--dim);letter-spacing:.12em;font-size:11px}
+.icon{color:var(--accent);height:30px;width:30px}
+.entry h3{font-size:21px;letter-spacing:.015em;margin:20px 0 6px;font-weight:600}
+.entry p{font-size:14px;line-height:1.8;color:var(--dim);margin-bottom:24px}
+.go{margin-top:auto;color:var(--accent);font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px}
+.go svg{width:18px;height:18px}
+footer{margin:42px auto 0;border-top:1px solid var(--rule);padding:23px 0 29px;color:var(--dim);font-size:13px;gap:12px;flex-wrap:wrap}
+.links{gap:22px}
+@media(max-width:980px){header,main,footer{width:91%}.entry{padding:18px}.entry h3{font-size:19px}.entries{gap:11px}.hero{min-height:320px}.quick{gap:10px}.intro{width:57%}#art{width:43%}}
+@media(max-width:780px){
+header{height:70px}nav{gap:16px}.brand{font-size:19px;gap:8px}.brand svg{width:28px}nav .extra{display:none}
+.hero{padding:38px 0 28px;min-height:auto}.intro{width:100%}
+#art{top:12px;transform:none;width:36%;opacity:.75;right:0}
+h1{font-size:clamp(34px,7vw,46px);margin:9px 0 25px}.eyebrow{font-size:10px;gap:7px}.search{width:100%}
+.entries{grid-template-columns:1fr}.entry{display:grid;grid-template-columns:36px 1fr auto;gap:4px 12px;align-items:center;padding:19px 17px}
+.category{grid-column:1;grid-row:1/3;align-self:start;padding-top:2px}.category span{display:none}.icon{width:26px}
+.entry h3{grid-column:2;margin:0;font-size:18px}.entry p{grid-row:2;grid-column:2/-1;margin:0;font-size:14px}
+.go{grid-row:1;grid-column:3;font-size:13px;gap:4px;margin:auto 0}.go svg{width:16px}
+.line{padding:20px 0 14px}h2{font-size:18px}footer{margin-top:26px}
+}
+@media(max-width:510px){.brand{font-size:17px}nav{gap:13px;font-size:13px}.scope{padding:0 6px 0 0}.search select{max-width:105px;font-size:13px}.search{gap:8px}.search input{font-size:14px}.quick{font-size:12px;gap:12px}.quick span{display:none}#art{top:32px;width:35%}.go{font-size:0}.entry{grid-template-columns:29px 1fr 20px;gap:3px 8px}.entry p{font-size:13px}.entry h3{font-size:17px}.eyebrow{letter-spacing:.1em}.mono,time{font-size:11px}}
+@media(max-width:365px){nav a:first-child{display:none}#art{width:29%}.quick{gap:9px}h1{font-size:31px}}
+@media(prefers-reduced-motion:reduce){.entry{transition:none}.entry:hover{transform:none}}
+</style>
 </head>
 <body>
-    <h1>你好，世界！</h1>
-    <p>这是我发到网上的第一个网页，太酷了！</p>
-    <p><a href="/bead-annotation/log/">珠镜手记 · 荧光编码磁珠与液滴标注工作日志</a></p>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</defs>
+</svg>
+<header>
+<a class="brand" href="/" aria-label="RenMengKun 主页"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M2 26 12 4h7L9 26zm10 0L22 4h7L19 26z"/><path d="M22 26 28 13l6 13Z" fill="var(--pop)"/><path d="M2 30h32v2H2Z"/></svg>RenMengKun</a>
+<nav aria-label="主导航">
+<a href="#work">工作区</a>
+<a class="extra" href="/bead-annotation/log/">工作日志</a>
+<a href="https://github.com/RenMengKun">GitHub <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a>
+<button id="theme" type="button" aria-label="切换深浅配色" title="切换深浅配色"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16Z"/></svg></button>
+</nav>
+</header>
+<main>
+<section class="hero" aria-label="学术检索">
+<div class="intro">
+<div class="eyebrow" lang="en">RESEARCH DESK</div>
+<h1>学术工作站<span>.</span></h1>
+<form class="search" role="search" method="get" action="https://scholar.google.com/scholar" target="_blank" rel="noopener noreferrer">
+<div class="scope"><select id="engine" aria-label="选择检索平台">
+<option value="https://scholar.google.com/scholar">Google 学术</option>
+<option value="https://pubmed.ncbi.nlm.nih.gov/" data-param="term">PubMed</option>
+<option value="https://www.semanticscholar.org/search">Semantic Scholar</option>
+<option value="https://search.crossref.org/">Crossref</option>
+</select></div>
+<input type="search" id="query" name="q" maxlength="600" autocomplete="off" placeholder="检索论文、作者或 DOI" required aria-label="文献检索">
+<button type="submit" aria-label="在新标签页检索" title="在新标签页检索"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+</form>
+<div class="quick"><span>常用资源</span><a href="https://arxiv.org/">arXiv</a><a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a><a href="https://www.zotero.org/">Zotero</a><a href="https://www.overleaf.com/">Overleaf</a></div>
+</div>
+<svg id="art" aria-hidden="true" viewBox="0 0 520 310" fill="none">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 9v2" stroke="var(--pattern)" stroke-width="1.6"/></pattern></defs>
+<rect width="520" height="310" fill="url(#grid)" opacity=".33"/>
+<path stroke="var(--mesh)" d="M4 10h12m-6-6v12 M504 10h12m-6-6v12 M4 290h12m-6-6v12 M504 290h12m-6-6v12"/>
+<g id="surface" stroke="var(--mesh)" stroke-width=".82" stroke-linejoin="round"></g>
+</svg>
+</section>
+<section id="work">
+<div class="line"><h2>工作区</h2><time id="date"></time></div>
+<div class="entries">
+<a class="entry" href="/bead-annotation/">
+<div class="category"><svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 11V4h7m11 0h7v7M3 21v7h7m11 0h7v-7M8 23l1-5L20 7l4 4L13 22Z"/><path d="m17 10 4 4M9 18l4 4"/></svg><span>01 / TOOL</span></div>
+<h3>珠镜 · 图像标注</h3><p>打开本机预标注包，核对磁珠与液滴轮廓，继续上次的审核。</p>
+<span class="go">进入标注<svg aria-hidden="true"><use href="#arr"/></svg></span>
+</a>
+<a class="entry" href="/beads-20261215/">
+<div class="category"><svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v25h25M9 23v-5m6 5V12m6 11v-7m6 7V7M8 13l7-7 6 4 7-7"/></svg><span>02 / ANALYSIS</span></div>
+<h3>六重磁珠 · 数据分析</h3><p>在交互散点图中比较 44 个视野的双通道荧光分布，定位单颗磁珠。</p>
+<span class="go">查看散点图<svg aria-hidden="true"><use href="#arr"/></svg></span>
+</a>
+<a class="entry" href="/bead-annotation/log/">
+<div class="category"><svg class="icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 26V7a3 3 0 0 1 3-3h17v19H9a2.5 2.5 0 0 0 0 5h18m-3-5v5M11 4v19m4-13h7m-7 5h5"/></svg><span>03 / JOURNAL</span></div>
+<h3>珠镜手记</h3><p>记录标注工作中的方法选择。首篇介绍 .beads 文件与审核进度备份。</p>
+<span class="go">阅读工作日志<svg aria-hidden="true"><use href="#arr"/></svg></span>
+</a>
+</div>
+</section>
+</main>
+<footer><span>© RenMengKun</span><div class="links"><a href="https://github.com/RenMengKun/renmengkun.github.io#readme">标注快速指南 <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a><a href="https://github.com/RenMengKun/renmengkun.github.io">站点仓库 <svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+let theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+try{theme=localStorage.getItem('desk-theme')||theme}catch{}
+root.dataset.theme=theme;
+$('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('desk-theme',root.dataset.theme)}catch{}};
+function date(){const d=new Date();$('date').textContent=d.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',weekday:'long'})}
+date();document.addEventListener('visibilitychange',date);
+const form=document.querySelector('form');
+const sync=()=>{let opt=$('engine').selectedOptions[0];form.action=opt.value;$('query').name=opt.dataset.param||'q'};
+$('engine').onchange=sync;form.onsubmit=()=>{sync();return !!$('query').value.trim()};
+const n=44,m=36;
+function point(i,j){
+ const u=i/n,v=j/m;
+ const bump=(x,y,a,b)=>Math.exp(-(((u-x)/a)**2+((v-y)/b)**2));
+ const z=127*bump(.63,.35,.19,.24)+71*bump(.28,.67,.18,.27)-26*bump(.72,.8,.2,.18);
+ return [(196+303*u-157*v).toFixed(2),(108+77*u+102*v-z).toFixed(2)].join(' ');
+}
+for(let j=0;j<m;j++){
+ let d='M'+point(0,j);
+ for(let i=1;i<=n;i++)d+='L'+point(i,j);
+ for(let i=n;i>=0;i--)d+='L'+point(i,j+1);
+ d+='Z';
+ for(let i=1;i<n;i++)d+='M'+point(i,j)+'L'+point(i,j+1);
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ p.setAttribute('d',d);p.setAttribute('fill','var(--paper)');if(j===23)p.setAttribute('stroke','var(--pop)');$('surface').append(p);
+}
+</script>
 </body>
 </html>
