@@ -41,6 +41,7 @@
 #legacy:not(:empty){background:#fff0d6;color:#854807;padding:7px;font-size:13px;border-radius:5px}
 #legacy:empty,#related:empty,#shapeHelp:empty{display:none}
 #chips canvas{max-height:64px;object-fit:contain}
+#joint .suggested{color:#00645b;background:#e0f5ee;border:1px dashed #188578;font-weight:600}
 #joint{padding:5px 7px}#joint button{padding:4px 6px}
 #shapeHelp{font-size:11px;line-height:1.4}
 #basis,details{font-size:12px;color:#486171}
@@ -51,7 +52,7 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 @media(max-height:835px) and (min-width:901px){#inspector>*+*,#review>*+*{margin-top:5px}#chips canvas{height:43px}#mini{height:104px}#joint{gap:3px}#shapeHelp{display:none}#inspector{padding:9px 12px}}
 @media(max-width:900px){#right{overflow:visible}#inspector{overflow:visible}#saveBar{position:sticky;bottom:0;z-index:2}#mini{height:160px}}
 </style>
-<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 3.0 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
+<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 3.1 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
 <button id="help">操作指南</button><button id="resume">恢复备份</button><button id="export">导出</button><button class="primary" id="open">打开预标注包</button>
 <input type="file" hidden id="file" accept=".beads"><input type="file" hidden id="restore" accept=".json"></header>
 <main><aside id="left"><section><div class="row spread"><h2>视野</h2><small id="num"></small></div><select id="fields" aria-label="选择视野"></select><div class="row spread"><button id="prevF">上一个</button><button id="nextF">下一个</button></div>
@@ -83,9 +84,9 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 <div id="layers"></div><p><label>合并图明场不透明度　<input id="opacity" type="range" min="0" max="100"><output id="alpha"></output></label></p><small>Leica 配色按本批 LUT 设置。ch02 仅供查看，产物检测不适用。</small><div class="risk" id="mixMsg"></div><div class="row spread"><button id="resetMix">重置</button><button id="applyMix" class="primary">显示自定义合并</button></div></dialog>
 <dialog id="distribution"><div class="row spread"><h2>液滴等效直径（μm）</h2><select id="scope"><option value="field">当前视野</option><option value="all">全部视野</option></select></div><p id="diamInfo"></p><div id="hist"></div><p class="muted">按轮廓面积换算。各区间含下限、不含上限。排除误检和已标记的不完整滴，含未审候选。跨视野未去重。</p><button class="primary" id="histClose">关闭</button></dialog>
 <dialog id="guide"><h2>从核对珠心开始</h2>
-<p>珠镜 3.0 支持导入本机分群参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。按 S 仅采用当前珠建议，滴界和其他珠仍需逐项确认。散点图拖框放大，点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
+<p>珠镜 3.1 支持导入本机分群参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。正常滴界预选「完整」，保存本组时生效。按 S 采纳当前珠建议，按 A–F 指定群，正常珠同时确认独立珠。多珠时逐颗选择，组内齐全即保存并前进。鼠标选群后可手动保存。散点图拖框放大，点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
 <p><b>① 整图查漏</b>　滚轮缩放，拖动平移，双击定位。按 H 隐藏或恢复标注。绿色实线标珠界，蓝线标滴界，黄色虚线为 6 μm 测量圆。补点后切到调整模式，拖中心移动对象，拖顶点贴合明场外缘，方向键微调 0.1 px。修改几何后需重新审核。</p>
-<p><b>② 逐项审核</b>　每个液滴和滴内磁珠共用一个任务。在右侧点选滴界状态，再逐颗点击珠标签，选择形态和分群。切换同组标签会保留草稿，整组填完后一次保存。未关联的磁珠单独列在同一队列内。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。磁珠按 1–4，液滴按 1–3。A–F 选群，R 拒判，回车保存。原图截断的液滴不纳入，保留其内完整磁珠。空滴也要检查。确认是杂质、背景或阴影时选误检（3），存疑选待定（4）。误检保留记录，可重新判定。</p>
+<p><b>② 逐项审核</b>　每个液滴和滴内磁珠共用一个任务。需要修改默认值或滴界有风险时，请手选滴界。空滴请先查漏再按回车。切换同组标签会保留草稿，整组填完后一次保存。未关联的磁珠单独列在同一队列内。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。磁珠按 1–4，液滴按 1–3。A–F 选群，R 拒判，回车保存。原图截断的液滴不纳入，保留其内完整磁珠。空滴也要检查。确认是杂质、背景或阴影时选误检（3），存疑选待定（4）。误检保留记录，可重新判定。</p>
 <p><b>同滴多珠</b>　能分清珠心和边界时，每颗分别选「独立珠」。无法逐颗分开的珠团才选「聚集」。液滴按当前视野内唯一关联的非误检对象自动统计。含聚集时可判为多珠滴，确切珠数留空。待定或归属冲突需复核。审核完整滴和所有关联对象后，候选标记才会消失。空滴仍需查漏。</p>
 <p><b>推荐依据</b>　形态提示参考明场轮廓支持度、珠心间距及液滴归属。已匹配的项目采用本机六群参考，其他包沿用原建议。固定参考按 asinh 转换后的中位数距离排序。过远或两群相近时留待复核。普通包采用原模型建议，群中位数至少需 5 个参考点。概率只代表模型归属，建议不会自动保存为人工结果。</p>
 <p><b>③ 处理歧义</b>　先核对液滴边界，再核对其内磁珠。自动归属取珠心所在的唯一滴，触壁或多重归属需复核。无证据时选待定或拒判。测量圆被图像边缘截断时须拒判。重叠副本保留追溯，汇总时排除。</p>
@@ -401,7 +402,7 @@ function choose(o,center=false,keep=false){
 function stash(){
  if(sel&&dirty){
   const v={...draft,note:$('note').value.trim()};
-  if(v.state!==reviewName(sel)||v.code!==humanCode(sel)||legacy(sel)&&v.code||v.note!==(sel.note||''))pending.set(sel,v);
+  if(v.boundarySource||v.state!==reviewName(sel)||v.code!==humanCode(sel)||legacy(sel)&&v.code||v.note!==(sel.note||''))pending.set(sel,v);
   else pending.delete(sel);
  }
 }
@@ -439,22 +440,44 @@ function jointPanel(){
  }));
  if(active){let y=active.getBoundingClientRect().top-l.getBoundingClientRect().top;if(y<0||y>l.clientHeight-53)l.scrollTop+=y-l.clientHeight/2}
 }
+// Keep suggestions out of the draft, history and progress until the group is committed.
+function boundaryRisk(u){
+ const d=u?.drop;
+ if(!d)return '未关联液滴';
+ if(d.truncated||d.poly.some(([x,y])=>x<=0||y<=0||x>=f.w-1||y>=f.h-1))return '滴界触及图像边缘';
+ if(d.moved||d.reshaped||d.source==='manual'||d.new)return '新增或调整过滴界';
+ if(d.flag||d.risk||(!Number.isFinite(d.support)&&d.source!=='synthetic'&&!project.key.startsWith('practice'))||d.support<.8||!valid(d,f))return '滴界轮廓需核对';
+ if(links.occupancy.get(d.id)?.type==='待定'||u.beads.some(p=>links.assign.get(p.id)?.risk))return '滴内归属需核对';
+ return '';
+}
+function boundaryChoice(u){
+ const d=u?.drop;
+ if(!d)return {state:''};
+ const state=(sel===d?draft.state:pending.get(d)?.state)||d.state;
+ if(state)return {state};
+ const risk=boundaryRisk(u);
+ return risk?{state:'',risk}:{state:'完整',suggested:true};
+}
 function jointControls(){
  const u=activeUnit,box=$('joint');box.replaceChildren();box.hidden=!u;if(!u)return;
  const d=u.drop;
  if(d){
-  const line=document.createElement('div');line.className='row';
+  const choice=boundaryChoice(u),line=document.createElement('div');line.className='row';
   const title=btn('滴界 '+d.id,()=>jump(d));title.classList.toggle('on',sel===d);line.append(title);
   for(const state of ['完整','误检','待定']){
-   const b=btn(state,()=>{
+   const suggested=state==='完整'&&choice.suggested;
+   const b=btn(suggested?'完整 · 默认':state,()=>{
     stash();
-    const v={...(pending.get(d)||{state:d.state||'',code:'',note:d.note||''}),state};
+    const v={...(pending.get(d)||{state:d.state||'',code:'',note:d.note||''}),state,boundarySource:'manual'};
     pending.set(d,v);dirty=true;if(sel===d)draft={...v};
     jointControls();choices();
    });
-   b.classList.toggle('on',state===(sel===d?draft.state:pending.get(d)?.state||d.state));line.append(b);
+   if(suggested){b.className='suggested';b.title='保存本组时确认完整，点击可改为主动确认'}
+   else b.classList.toggle('on',state===choice.state);
+   b.setAttribute('aria-pressed',String(state===choice.state));line.append(b);
   }
   box.append(line);
+  if(choice.risk){const msg=document.createElement('small');msg.className='risk';msg.textContent=choice.risk+'，请手选滴界';box.append(msg)}
  }
  const row=document.createElement('div');row.className='row';
  u.beads.forEach((p,i)=>{
@@ -496,16 +519,18 @@ function commit(){
  if(!sel||!activeUnit)return toast('请先选择一组');
  const by=$('reviewer').value.trim();if(!by){toast('请填写审核人代号');$('reviewer').focus();return}
  stash();
- const u=activeUnit,events=[],at=new Date().toISOString();
+ const u=activeUnit,events=[],at=new Date().toISOString(),boundary=boundaryChoice(u);
  for(const o of u.items){
   const v=pending.get(o)||{state:reviewName(o),code:humanCode(o),note:o.note||''},bead=o!==u.drop;
-  const single=bead&&v.state==='独立珠';
-  if(!v.state||single&&!v.code||single&&metrics.get(o.id).truncated&&v.code!=='拒判'){
+  const useDefault=!bead&&boundary.suggested;
+  const state=useDefault?'完整':v.state,single=bead&&state==='独立珠';
+  if(!state||single&&!v.code||single&&metrics.get(o.id).truncated&&v.code!=='拒判'){
    if(bead)choose(o,true,true);
    return toast(!bead?'请先在上方核对滴界':!v.state?'请判断本组第 '+(1+u.beads.indexOf(o))+' 颗珠的形态':!v.code?'请选择人工群或拒判':'测量圆截断，请选择拒判');
   }
-  if(!pending.has(o))continue;
-  const after={...o,reviewScheme:refSet,state:v.state,code:single?v.code:'',note:v.note,by,at};
+  if(!pending.has(o)&&!useDefault)continue;
+  const after={...o,reviewScheme:refSet,state,code:single?v.code:'',note:v.note,by,at};
+  if(!bead)after.boundarySource=useDefault?'group_default':v.boundarySource||o.boundarySource||'legacy';
   events.push({field:idx,kind:bead?'points':'drops',id:o.id,before:o,after,action:'联合审核',by,at});
  }
  if(!events.length){dirty=false;step(1);return}
@@ -626,13 +651,14 @@ function chip(o,ch,size=120){
  let s=unitOf.get(o)?.drop===o?108:29,g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(layer(ch),o.x+.5-s/2,o.y+.5-s/2,s,s,0,0,size,size);return c;
 }
 function choices(){
- $('decide').replaceChildren(...labels().map(t=>{let b=btn(t,()=>{draft.state=t;dirty=true;choices();jointControls()});b.classList.toggle('on',t===draft.state);return b}));
+ $('decide').replaceChildren(...labels().map(t=>{let b=btn(t,()=>{draft.state=t;if(!isBead())draft.boundarySource='manual';dirty=true;choices();jointControls()});b.classList.toggle('on',t===draft.state);return b}));
  $('codes').replaceChildren(...groups.map(t=>{let b=btn(t,()=>{draft.code=t;dirty=true;choices();jointControls()});const j=letters.indexOf(t);if(j>=0){b.style.setProperty('--ink',colors[j]);b.textContent=symbols[j]+' '+t;b.title=refSet===fixedSet?traits[j]:t}b.classList.toggle('on',t===draft.code);return b}));
  const hideCode=isBead()&&['聚集','待定','误检'].includes(draft.state);
  $('coding').hidden=!isBead()||hideCode;
  $('shapeHelp').hidden=!isBead();
  txt('shapeHelp',draft.state==='误检'?'已确认非磁珠，保存后移出液滴珠数统计，无需分群。':draft.state==='聚集'?'多颗粘连且难以逐颗分开时选聚集。能分开的请分别标独立珠。':draft.state==='待定'?'暂时无法确认是否为磁珠，保留待复核。':'非磁珠选「误检」；身份不清选「待定」。独立珠编码不清选「拒判」。');
  $('decide').hidden=!isBead();
+ txt('tip',isBead()?(quickReady()?(canAdopt()?'S 采纳 · ':'')+'A–F 指定 · 组内齐全即保存':'1–4 选形态，A–F 选群，R 拒判。回车保存。'):'1 完整，2 误检，3 待定。截断的滴可标误检，内部磁珠保留。');
  $('adopt').disabled=!canAdopt();$('adopt').hidden=!isBead()||blind();txt('reviewInfo',dirty?'尚未保存':'');
 }
 function panel(){
@@ -674,7 +700,7 @@ function panel(){
  }
  if(sel.support<.8){flags.push('明场轮廓支持弱');risk=true}
  txt('flags',flags.join(' · '));$('flags').className=risk?'risk':'';
- txt('tip',isBead()?'1–4 选形态，A–F 选群，R 拒判。回车保存。':'1 完整，2 误检，3 待定。截断的滴可标误检，内部磁珠保留。');
+
  txt('decision',isBead()?'磁珠形态':'液滴边界');$('coding').hidden=!isBead();choices();
 }
 function fit(){cx=(f.w-1)/2;cy=(f.h-1)/2;scale=Math.min(($('stage').clientWidth-20)/f.w,($('stage').clientHeight-20)/f.h)}
@@ -838,19 +864,27 @@ function reviewAdvice(p,m,l){
  }
  txt('basis',advice.evidence.join(' · ')+(!activeReference&&Number.isFinite(p.prob)&&!p.moved?'。旧模型 '+p.group+' 群归属概率 '+(100*p.prob).toFixed(2)+'%':'')+(refSet===fixedSet?'。按双通道 asinh 距离比较，未标定真实编码。':'。沿用包内自动建议。'));
 }
-function canAdopt(){
- if(!sel||!isBead()||blind()||!automatic(sel)||legacy(sel)||sel.state||sel.flag||sel.duplicate||metrics.get(sel.id).truncated||links.assign.get(sel.id)?.risk)return false;
- if(draft.state&&draft.state!=='独立珠'||draft.code&&draft.code!==automatic(sel))return false;
+function quickReady(){
+ if(!sel||!isBead()||legacy(sel)||sel.state||sel.flag||sel.duplicate||sel.links?.length||sel.moved||sel.reshaped||metrics.get(sel.id).truncated||links.assign.get(sel.id)?.risk)return false;
+ if(draft.state&&draft.state!=='独立珠'||draft.code||boundaryChoice(activeUnit).state!=='完整')return false;
+ if(project.key.startsWith('practice'))return true;
  return beadAdvice(sel,metrics.get(sel.id),f,links.assign.get(sel.id),[]).shape==='独立珠';
 }
-function adopt(){
- if(!canAdopt())return;
- if(!$('reviewer').value.trim()){toast('请填写审核人代号');$('reviewer').focus();return}
- draft.state='独立珠';draft.code=automatic(sel);dirty=true;stash();choices();jointControls();
- if(activeUnit.drop&&!(pending.get(activeUnit.drop)?.state||activeUnit.drop.state)){
-  toast('已填入建议，请确认滴界再保存');return;
+function canAdopt(){return !blind()&&quickReady()&&!!automatic(sel)}
+function quickClassify(code){
+ if(!quickReady()){
+  if(['聚集','误检','待定'].includes(draft.state))return toast('已选择'+draft.state+'，无需分群');
+  if(metrics.get(sel.id).truncated)return toast('测量圆截断，请选择拒判');
+  $('codes').children[letters.indexOf(code)].click();
+  return toast(!boundaryChoice(activeUnit).state&&activeUnit.drop?'已选群，请手选滴界并核对形态':'已选群，请核对后手动保存');
  }
+ if(!$('reviewer').value.trim()){toast('请填写审核人代号');$('reviewer').focus();return}
+ draft.state='独立珠';draft.code=code;dirty=true;
  commit();
+}
+function adopt(){
+ if(!canAdopt())return toast(blind()?'盲审时请手选分群':'当前珠需手动核对');
+ quickClassify(automatic(sel));
 }
 function nextPending(onlyOld=false){
  if(!okLeave())return;
@@ -1054,7 +1088,7 @@ function move(o,x,y){
 function geometry(o){
  if(!valid(o,f))return toast('轮廓不能自交、超出图像或排除中心点');
  if(!okLeave())return;
- record({...o,state:'',code:'',at:'',by:''},'调整几何');
+ record({...o,state:'',code:'',at:'',by:'',boundarySource:undefined},'调整几何');
 }
 screenEl.onpointerdown=e=>{
  if(e.button!==0||busy)return;
@@ -1138,12 +1172,14 @@ document.onkeydown=e=>{
  if(/INPUT|SELECT/.test(e.target.tagName)){if(e.key==='Enter'&&['reviewer','note'].includes(e.target.id))commit();return}
  let k=e.key.toUpperCase();
  if(e.ctrlKey||e.metaKey){if(k==='Z'){e.preventDefault();undo(e.shiftKey)}return}
- if(e.repeat&&['S','ENTER'].includes(k))return;
+ if(e.altKey)return;
+ if(e.repeat&&['S','ENTER',...letters].includes(k)){e.preventDefault();return}
+ if(letters.includes(k)&&isBead()){e.preventDefault();quickClassify(k);return}
  if(k==='S'){e.preventDefault();adopt();return}
  if(k==='H'&&mode<2){$('marks').click();return}
  if(k==='ENTER'){if(e.target.tagName==='BUTTON'&&!e.target.closest('#decide,#codes'))return;e.preventDefault();commit()}
  else if('1234'.includes(k))$('decide').children[+k-1]?.click();
- else if('ABCDEFR'.includes(k)&&isBead())$('codes').children['ABCDEFR'.indexOf(k)]?.click();
+ else if(k==='R'&&isBead()&&!$('coding').hidden)$('codes').lastElementChild.click();
  else if(k.startsWith('ARROW')){
   e.preventDefault();
   if($('tool').value==='edit'&&mode<=1)geometry(move(sel,k==='ARROWRIGHT'?.1:k==='ARROWLEFT'?-.1:0,k==='ARROWUP'?-.1:k==='ARROWDOWN'?.1:0));
@@ -1172,6 +1208,8 @@ async function output(type){
     let v={batch:project.batch,field:g.id,id:o.id,x:o.x,y:o.y,review:reviewName(o)||'未审核',reviewer:o.by,time:o.at,note:o.note,ch02:'不适用',source:o.source||'brightfield_ring',pixel_um:g.px};
     if(b)Object.assign(v,{duplicate_of:o.duplicate,suggestion:referencePoint(o,m.mean).group,reference_scheme:refSet,original_group:o.group||'',legacy_review:legacy(o),legacy_group:legacy(o)?o.code:'',human_group:humanCode(o),true_code:'',droplet_id:l?.id,link_risk:l?.risk,ch00:m.mean[0],ch01:m.mean[1],top00:m.top[0],top01:m.top[1],sat00:m.sat[0],sat01:m.sat[1],roi_truncated:m.truncated,roi_um:6,original_qc:o.qc,original_status:o.status,original_flag:o.flag,possible_duplicates:o.links?.join('|')});
     else Object.assign(v,{diameter_um:diameter(o,g),included:liveDrop(o),new_candidate:!!o.new,bead_candidates:ids.join('|'),candidate_count:ids.length});
+    const boundary=b?g.drops.find(d=>d.id===l?.id):o;
+    v.boundary_source=boundary?.state?(boundary.boundarySource||'legacy'):'';
     const occ=a.occupancy.get(b?l?.id:o.id);
     Object.assign(v,{droplet_type:occ?.type||'',bead_count:occ?.count??'',count_status:occ?.level||'',aggregate_count:occ?.clusters??''});
     if(type!=='json'&&!b&&!liveDrop(o))continue;
