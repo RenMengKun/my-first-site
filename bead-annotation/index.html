@@ -22,36 +22,74 @@
 #list button{display:grid;grid-template-columns:1fr auto;gap:1px 3px;font-family:inherit;font-weight:400}
 #list button small{grid-column:1/-1;font-size:11px}#list button strong{font-weight:550}
 #right #related:empty{display:none}
+@media(min-width:901px){main{grid-template-columns:222px minmax(0,1fr) 350px;gap:10px;padding:10px}}
+@media(min-width:901px) and (max-width:1220px){main{grid-template-columns:192px minmax(0,1fr) 320px}}
+#left{padding:12px}#left button{padding:5px 7px;font-size:13px}#left .row button{flex:1;white-space:nowrap}#scheme,#oldReview{font-size:12px;font-weight:600;color:#80500d}#batchProgress{font-size:12px;color:#036c63}
+#right{padding:0;display:flex;flex-direction:column;overflow:hidden}
+#inspector{padding:12px 14px;min-height:0;overflow:auto;flex:1}
+#inspector>*+*,#review>*+*{margin-top:7px}
+#saveBar{padding:9px 12px;background:white;border-top:1px solid #d3dfe4;box-shadow:0 -3px 12px #28425709}
+#saveBar .row+.row{margin-top:7px}#saveBar button{font-size:13px;padding:7px 10px}
+#saveBar input,#saveBar .primary{flex:1;min-width:70px;width:auto}
+#codes{display:grid;grid-template-columns:repeat(6,1fr) 1.2fr;gap:3px;margin-top:5px}
+#codes button{padding:6px 0;font-size:13px;color:var(--ink,#495d6b);font-weight:650}
+#codes button.on{background:var(--ink,#425965);color:white;border-color:transparent;box-shadow:none}
+#mini{width:100%;height:clamp(106px,16vh,186px);cursor:crosshair}
+#miniBox{border:1px solid #dce5e9;border-radius:7px;padding:3px 5px 1px}
+#miniOpen{border:0;color:#076961;padding:0 4px;font-size:12px}
+#miniBox .row{padding:0 4px}
+#legacy:not(:empty){background:#fff0d6;color:#854807;padding:7px;font-size:13px;border-radius:5px}
+#legacy:empty,#related:empty,#shapeHelp:empty{display:none}
+#chips canvas{max-height:64px;object-fit:contain}
+#joint{padding:5px 7px}#joint button{padding:4px 6px}
+#shapeHelp{font-size:11px;line-height:1.4}
+#basis,details{font-size:12px;color:#486171}
+summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
+#plotKey span{display:inline-block}#plotKey{line-height:1.75}
+#stage{border-top:1px solid #dbe5e8}
+#review{padding:0;border:none}
+@media(max-height:835px) and (min-width:901px){#inspector>*+*,#review>*+*{margin-top:5px}#chips canvas{height:43px}#mini{height:104px}#joint{gap:3px}#shapeHelp{display:none}#inspector{padding:9px 12px}}
+@media(max-width:900px){#right{overflow:visible}#inspector{overflow:visible}#saveBar{position:sticky;bottom:0;z-index:2}#mini{height:160px}}
 </style>
-<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 2 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
+<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 3.0 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
 <button id="help">操作指南</button><button id="resume">恢复备份</button><button id="export">导出</button><button class="primary" id="open">打开预标注包</button>
 <input type="file" hidden id="file" accept=".beads"><input type="file" hidden id="restore" accept=".json"></header>
 <main><aside id="left"><section><div class="row spread"><h2>视野</h2><small id="num"></small></div><select id="fields" aria-label="选择视野"></select><div class="row spread"><button id="prevF">上一个</button><button id="nextF">下一个</button></div>
-<div class="muted" id="counts"></div><progress id="progress" value="0" max="1"></progress><p id="done" class="muted"></p><button id="diameters" style="width:100%">液滴直径分布</button></section>
-<section><div class="row spread"><h2>联合审核</h2><small id="length"></small></div><select id="filter"></select><input id="query" placeholder="编号，回车跨视野找" aria-label="搜索编号"><button id="priority" style="width:100%">定位下一疑难珠</button></section><div id="list"></div></aside>
+<div id="scheme"></div><button hidden id="importReference">导入分群参考</button><input hidden type="file" id="localReference" accept=".json">
+<dialog id="referenceChoice"><h3>选择本项目的分群依据</h3><p>不同项目的 A–F 编号可能不同。有固定参考时，请导入与原包配套的分群参考 JSON。旧人工编号将保留，供逐颗核对。</p><p id="referenceError" role="alert" class="risk"></p><button id="pickReference" class="primary">导入分群参考</button> <button id="keepPackage">沿用原包编号</button></dialog><div id="batchProgress"></div><button id="oldReview" hidden></button><div class="muted" id="counts"></div><progress id="progress" value="0" max="1"></progress><p id="done" class="muted"></p><button id="diameters" style="width:100%">液滴直径分布</button></section>
+<section><div class="row spread"><h2>联合审核</h2><small id="length"></small></div><select id="filter"></select><input id="query" placeholder="编号，回车跨视野找" aria-label="搜索编号"><div class="row"><button id="skipNext">下一未审珠</button><button id="priority">疑难珠</button></div></section><div id="list"></div></aside>
 <article><nav id="modes"><button>整图</button><button>逐珠</button><button>图册</button><button>散点图</button><span class="grow"></span><button id="undo">↶ 撤销</button><button id="redo">↷ 重做</button></nav>
 <div class="row tools" id="tools"><select id="channel" aria-label="显示通道"><option value="3">明场 ch03</option><option value="0">编码 ch00</option><option value="1">编码 ch01</option><option value="5">Merge · 明场＋双荧光</option><option value="4">双荧光合并</option><option value="6">自定义合并</option><option value="2">ch02 · 不适用</option></select><select id="fourth" aria-label="逐珠第四窗"><option value="5">第四窗 · Merge</option><option value="4">第四窗 · 双荧光</option><option value="6">第四窗 · 自定义</option></select><button id="configure">通道设置</button><label>荧光增益 <input type="range" min="-2" max="7" value="0" step=".5" id="gain"><output id="gainVal">1×</output></label><span class="grow"></span><button id="fit">适配</button><button id="minus">−</button><button id="plus">＋</button></div>
 <div id="edits" class="row tools" style="padding-top:0"><select id="tool"><option value="view">选择 / 平移</option><option value="edit">调整轮廓与中心</option><option value="points">＋ 补磁珠</option><option value="drops">＋ 补液滴</option></select>
 <button id="marks" aria-pressed="false">隐藏标注</button><label><input type="checkbox" id="bshow" checked>珠界</label><label><input type="checkbox" id="dshow" checked>滴界</label><label><input type="checkbox" id="roi" checked>6 μm</label><label><input type="checkbox" id="blind">隐藏建议</label></div>
-<div class="row tools" id="plotTools" hidden><select id="plotType" aria-label="散点图显示"><option value="auto">自动分群</option><option value="human">人工标注</option><option value="compare">对比模式</option></select><label><input type="checkbox" id="plotBlind">隐藏建议</label><small id="plotCount"></small></div><div id="plotKey" hidden></div><div id="stage"><canvas id="screen"></canvas><div hidden id="grid"></div></div><footer><span id="hint"></span><span id="zoom"></span></footer></article>
-<aside id="right"><section><div class="row spread"><h2 id="title"></h2><span id="state" class="muted"></span></div><div id="joint"></div><div id="pos" class="muted"></div><div id="chips"></div><div id="stats"></div><div id="advice" aria-live="polite"></div><div id="flags"></div><div id="occupancy"></div><div id="related" class="row"></div></section>
-<section id="review"><div class="row spread"><h2 id="decision">形态审核</h2><small id="reviewInfo"></small></div><div class="row" id="decide"></div><p id="shapeHelp" class="muted"></p>
-<div id="coding"><div class="row spread"><b>人工分群</b><small id="suggest"></small></div><div class="row" id="codes" style="margin:8px 0"></div><small>暂定群与真实编码分开记录</small></div>
-<input id="note" placeholder="备注或拒判依据" maxlength="240"><input id="reviewer" placeholder="审核人代号（必填）" maxlength="32"><button id="commit" class="primary">保存并下一项　↵</button><div class="row spread"><button id="back">← 上一组</button><button id="forward">下一组 →</button></div><p id="tip">快捷键 1–4 选形态，A–F 选群，R 拒判。修改后按回车保存。</p></section>
-<section><small id="pixelNote" style="display:block;font-size:11px;color:#697c87"></small><small>ch02 产物检测　不适用<br>虚线为测量圆，实线为明场轮廓。<br>原图与标注仅在本机处理，请定期备份。</small></section></aside></main></div>
+<div class="row tools" id="plotTools" hidden><select id="plotScope"><option value="overlay">全批叠加</option><option value="all">全部视野</option><option value="field">当前视野</option></select><label><input type="checkbox" id="contours">95% 轮廓</label><button id="plotReset">重置范围</button><select id="plotType" aria-label="散点图显示"><option value="auto">自动分群</option><option value="human">人工标注</option><option value="compare">对比模式</option></select><label><input type="checkbox" id="plotBlind">隐藏建议</label><small id="plotCount"></small></div><div id="plotKey" hidden></div><div id="stage"><canvas id="screen"></canvas><div hidden id="grid"></div></div><footer><span id="hint"></span><span id="zoom"></span></footer></article>
+<aside id="right"><div id="inspector">
+<div class="row spread"><h2 id="title"></h2><small id="state"></small></div>
+<div id="joint"></div><div id="occupancy"></div><div id="chips"></div>
+<div id="legacy"></div>
+<section id="review"><div class="row spread"><b id="decision">磁珠形态</b><small id="reviewInfo"></small></div>
+<div class="row" id="decide"></div><p id="shapeHelp" class="muted"></p>
+<div id="advice" aria-live="polite"></div>
+<div id="miniBox"><div class="row spread"><small>全批定位 · ch00 × ch01</small><button id="miniOpen">展开 ↗</button></div><canvas id="mini"></canvas></div>
+<div id="coding"><div class="row spread"><b>人工分群</b><small id="suggest"></small></div><div class="row" id="codes"></div></div>
+<div id="flags"></div><div id="related"></div>
+<details><summary>测量数据与判定依据</summary><p id="pos" class="muted"></p><div id="stats"></div><p id="basis"></p><small id="pixelNote"></small><p class="muted">ch02 不适用 · A–F 为暂定群</p></details>
+<input id="note" placeholder="备注或拒判依据" maxlength="240"><p id="tip" class="muted"></p></section></div>
+<div id="saveBar"><div class="row spread"><input id="reviewer" placeholder="审核人代号" maxlength="32"><button id="back">← 上组</button><button id="forward">下组 →</button></div>
+<div class="row"><button id="adopt" title="采用本珠建议并尝试保存全组，快捷键 S">采用建议 S</button><button id="commit" class="primary">保存本组并下一组 ↵</button></div></div></aside></main></div>
 <div id="toast" hidden role="status"></div><div id="veil" hidden></div>
 <dialog id="mixDialog"><div class="row spread"><h2>通道设置</h2><select id="preset"><option>Leica</option><option>青色＋洋红</option><option disabled value="custom">自选颜色</option></select></div>
 <p>勾选自定义合并使用的通道，点击色块更换伪彩色。亮度和对比度也应用到单通道灰度图。原始测量不变。</p>
 <div id="layers"></div><p><label>合并图明场不透明度　<input id="opacity" type="range" min="0" max="100"><output id="alpha"></output></label></p><small>Leica 配色按本批 LUT 设置。ch02 仅供查看，产物检测不适用。</small><div class="risk" id="mixMsg"></div><div class="row spread"><button id="resetMix">重置</button><button id="applyMix" class="primary">显示自定义合并</button></div></dialog>
 <dialog id="distribution"><div class="row spread"><h2>液滴等效直径（μm）</h2><select id="scope"><option value="field">当前视野</option><option value="all">全部视野</option></select></div><p id="diamInfo"></p><div id="hist"></div><p class="muted">按轮廓面积换算。各区间含下限、不含上限。排除误检和已标记的不完整滴，含未审候选。跨视野未去重。</p><button class="primary" id="histClose">关闭</button></dialog>
 <dialog id="guide"><h2>从核对珠心开始</h2>
-<p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
+<p>珠镜 3.0 支持导入本机分群参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。按 S 仅采用当前珠建议，滴界和其他珠仍需逐项确认。散点图拖框放大，点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
 <p><b>① 整图查漏</b>　滚轮缩放，拖动平移，双击定位。按 H 隐藏或恢复标注。绿色实线标珠界，蓝线标滴界，黄色虚线为 6 μm 测量圆。补点后切到调整模式，拖中心移动对象，拖顶点贴合明场外缘，方向键微调 0.1 px。修改几何后需重新审核。</p>
 <p><b>② 逐项审核</b>　每个液滴和滴内磁珠共用一个任务。在右侧点选滴界状态，再逐颗点击珠标签，选择形态和分群。切换同组标签会保留草稿，整组填完后一次保存。未关联的磁珠单独列在同一队列内。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。磁珠按 1–4，液滴按 1–3。A–F 选群，R 拒判，回车保存。原图截断的液滴不纳入，保留其内完整磁珠。空滴也要检查。确认是杂质、背景或阴影时选误检（3），存疑选待定（4）。误检保留记录，可重新判定。</p>
 <p><b>同滴多珠</b>　能分清珠心和边界时，每颗分别选「独立珠」。无法逐颗分开的珠团才选「聚集」。液滴按当前视野内唯一关联的非误检对象自动统计。含聚集时可判为多珠滴，确切珠数留空。待定或归属冲突需复核。审核完整滴和所有关联对象后，候选标记才会消失。空滴仍需查漏。</p>
-<p><b>推荐依据</b>　形态提示参考明场轮廓支持度、珠心间距及液滴归属。编码采用原包双通道模型建议，并展示同包各暂定群的双通道中位数作比较。同群参考至少需 5 个样本，比较按 asinh 转换后的中位数距离排序。参考统计使用同包初筛后的样本。概率只代表模型归属，建议不会自动保存为人工结果。</p>
+<p><b>推荐依据</b>　形态提示参考明场轮廓支持度、珠心间距及液滴归属。已匹配的项目采用本机六群参考，其他包沿用原建议。固定参考按 asinh 转换后的中位数距离排序。过远或两群相近时留待复核。普通包采用原模型建议，群中位数至少需 5 个参考点。概率只代表模型归属，建议不会自动保存为人工结果。</p>
 <p><b>③ 处理歧义</b>　先核对液滴边界，再核对其内磁珠。自动归属取珠心所在的唯一滴，触壁或多重归属需复核。无证据时选待定或拒判。测量圆被图像边缘截断时须拒判。重叠副本保留追溯，汇总时排除。</p>
-<p><b>④ 查看分群</b>　自动模式展示原建议，人工模式展示已存判断。对比模式以人工结果为主，未审核时展示原建议。紫色方框表示两者分群不一致。</p><p><b>⑤ 保留进度</b>　在同一浏览器重新打开同一预标注包即可恢复。定期下载 JSON 备份，换设备时先打开对应包，再恢复。旧版 JSON 可在空白 v2 项目中迁入磁珠修订。滴界已重算，旧版液滴审核留在旧包。请避免同时打开多个标注页。</p>
+<p><b>④ 查看分群</b>　自动模式展示当前参考建议，人工模式展示已存判断。对比模式以人工结果为主，未审核时展示原建议。紫色方框表示两者分群不一致。</p><p><b>⑤ 保留进度</b>　在同一浏览器重新打开同一预标注包即可恢复。定期下载 JSON 备份，换设备时先打开对应包，再恢复。旧版 JSON 可在空白 v2 项目中迁入磁珠修订。滴界已重算，旧版液滴审核留在旧包。请避免同时打开多个标注页。</p>
 <button class="primary" id="close">开始使用</button></dialog>
 <dialog id="downloads"><h2>导出到本机</h2><p>JSON 包含整批轮廓、珠心、测量、关联、原图指纹与修订记录，可配合相同预标注包恢复。CSV 用于筛选和统计。JSON 保留全部对象，液滴 CSV 排除误检和旧版不完整滴，磁珠表保留副本。</p><button class="primary" id="json">完整备份 JSON</button> <button id="beads">磁珠 CSV</button> <button id="droplets">液滴 CSV</button> <button id="cancel">关闭</button></dialog>
 <script>
@@ -157,8 +195,8 @@ function diameter(d,f){
  return 2*f.px*Math.sqrt(Math.abs(a)/2/Math.PI);
 }
 function liveDrop(o){return !['误检','不完整','排除'].includes(o.state)}
-function automatic(p){return p.moved?'':p.group||''}
-function mismatch(p){return !!automatic(p)&&!!p.code&&p.code!=='拒判'&&automatic(p)!==p.code}
+function automatic(p){return getSpot(p).group}
+function mismatch(p){return !legacy(p)&&!!automatic(p)&&!!p.code&&p.code!=='拒判'&&automatic(p)!==p.code}
 
 // Keep historical event objects intact for exact replay of pre-upgrade JSON.
 function reviewName(p){return p?.state==='单珠'?'独立珠':p?.state||''}
@@ -195,41 +233,7 @@ function beadAdvice(p,m,f,assign,refs){
  if(complex)evidence.push('初筛提示邻近或复杂形态');
  if(assign?.risk)evidence.push(assign.risk+'，请核对归属');
  if(outside)evidence.push('检查失焦或滴间阴影');
- const group=automatic(p),hasGroup=groups.slice(0,6).includes(group);
-
- if(m.truncated)warnings.push('测量圆截断');
- if(p.moved)warnings.push('珠心移动后原分群失效');
- else if(!hasGroup&&p.duplicate)warnings.push('重叠副本未单独分群');
- if(p.flag&&!p.moved)warnings.push('原模型标记疑难');
- if(Number.isFinite(p.md)&&!p.moved&&p.md>3.717)warnings.push('距群中心较远，马氏距离 '+p.md.toFixed(2));
- if(p.state==='误检'||p.state==='聚集'||p.state==='待定')warnings.push('当前形态为'+p.state);
-
- const blocked=m.truncated||p.state==='聚集'||p.state==='误检';
-
- const unsure=shape!=='独立珠'||p.state==='待定'||p.flag||!hasGroup||p.prob!=null&&p.prob<.90;
- let code=p.state==='误检'||p.state==='聚集'?'不适用':blocked?'拒判':unsure?(hasGroup?'待复核（'+group+' 群候选）':'待复核'):group+' 群';
- const basis=[];
- if(hasGroup){
-  let detail='原模型 '+group+' 群';
-  if(Number.isFinite(p.prob))detail+=' · 归属概率 '+(p.prob>=.9995?'≥99.9%':(100*p.prob).toFixed(1)+'%');
-  basis.push(detail);
- }
- const format=a=>a.map(v=>v.toFixed(2)).join(' / ');
- basis.push('ch00 / ch01　'+format(m.mean));
- const ranked=refs.map(r=>({...r,d:Math.hypot(...r.mean.map((v,i)=>Math.asinh(v)-Math.asinh(m.mean[i])))})).sort((a,b)=>a.d-b.d);
- const ref=ranked.find(r=>r.group===group);
- if(!blocked&&!hasGroup&&!p.moved&&p.state!=='待定'&&ranked.length>=2&&shape==='独立珠'&&m.mean.some(v=>v>0)){
-  const near=ranked[0];
-  code='参考 '+near.group+' 群';
-  basis.push('双通道最接近 '+near.group+' 群中位数　'+format(near.mean));
-  basis.push('按同包中位数比较，供人工分群参考');
- }
- if(ref)basis.push(group+' 群中位数　'+format(ref.mean));
- if(!blocked&&hasGroup&&ranked.length&&ref&&(p.flag||ranked[0]!==ref)){
-  const alt=ranked.find(r=>r!==ref);
-  if(alt)basis.push('对照 '+alt.group+' 群中位数　'+format(alt.mean));
- }
- return {shape,code,evidence,basis,warnings};
+ return {shape,evidence};
 }
 
 const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v,btn=(t,fn)=>{let b=document.createElement('button');b.textContent=t;b.onclick=fn;return b};
@@ -239,7 +243,7 @@ const types=['points','drops'],isBead=()=>kind==='points',labels=()=>isBead()?['
 function toast(msg){txt('toast',msg);$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3300)}
 async function task(fn){
  if(busy)return;busy=true;$('veil').hidden=false;txt('veil','正在核对本机数据…');
- try{await fn()}catch(e){console.error(e);toast(e.message)}finally{busy=false;$('veil').hidden=true}
+ try{await fn()}catch(e){console.error(e);toast(e.message)}finally{busy=false;$('veil').hidden=true;if(f)rememberView()}
 }
 function demo(){
  const w=720,h=560,n=w*h,data=new Uint8Array(4*n),points=[],drops=[];
@@ -303,12 +307,12 @@ function apply(obj,e){
 async function load(proj){
  let events=db?(await storeLog(proj.key)||[]):[];
  for(let e of events)apply(proj,e);
- const i=events.at(-1)?.field||0,pixels=await proj.read(proj.fields[i]);
- project=proj;log=events;undos=[];redos=[];unsaved=false;saving++;dirty=false;
+ const v=readView(proj),i=v?.idx??events.at(-1)?.field??0,pixels=await proj.read(proj.fields[i]);
+ project=proj;initializeReference(proj);log=events;undos=[];redos=[];unsaved=false;saving++;dirty=false;
  txt('batch',proj.batch+(proj.version?' v2':proj.previous||proj.key.startsWith('practice')?'':' 旧包')+' · '+proj.fields.length+' 视野');txt('saved',db?'仅本机 · '+log.length+' 次修订':'无本机缓存，请备份');
  $('reviewer').value=events.at(-1)?.by||(project.key.startsWith('practice')?'练习':'');
  $('fields').replaceChildren(...project.fields.map((a,j)=>new Option(a.id,j)));
- await field(i,pixels);
+ await field(i,pixels,v&&[...proj.fields[i].points,...proj.fields[i].drops].find(o=>o.id===v.id));resumeView(v);
 }
 async function field(i,pixels,target,k='points'){
  const next=project.fields[i];if(!next)return;
@@ -319,7 +323,7 @@ async function field(i,pixels,target,k='points'){
 
 // Each queue item is one droplet and its uniquely associated objects, or an unassigned observation.
 let units=[],visibleUnits=[],unitOf=new Map(),activeUnit=null,pending=new Map();
-const reviewed=o=>!!o?.state&&o.state!=='待定';
+const reviewed=o=>!!o?.state&&o.state!=='待定'&&!legacy(o);
 const unitDone=u=>u.items.every(reviewed);
 function makeUnits(){
  const byID=new Map(f.points.map(p=>[p.id,p]));
@@ -335,10 +339,11 @@ function makeUnits(){
  units.sort((a,b)=>Number(!a.beads.length)-Number(!b.beads.length)||a.items[0].y-b.items[0].y||a.items[0].x-b.items[0].x);
 }
 function setFilters(){
- $('filter').replaceChildren(...['全部任务','未审核','有珠液滴','未关联磁珠','无珠候选','单珠候选','多珠候选','珠数待定','新增候选','疑难珠','滴归属风险','初筛风险','未自动分群','分群不一致','人工拒判','待定','已审核','重叠副本','已排除'].map(t=>new Option(t,t)));
+ $('filter').replaceChildren(...['全部任务','未审核','旧编号待核','有珠液滴','未关联磁珠','无珠候选','单珠候选','多珠候选','珠数待定','新增候选','疑难珠','滴归属风险','初筛风险','未自动分群','分群不一致','人工拒判','待定','已审核','重叠副本','已排除'].map(t=>new Option(t,t)));
 }
 function beadMatch(p,s){
  switch(s){
+ case '旧编号待核':return legacy(p);
  case '疑难珠':return p.flag&&p.status==='主分析';
  case '滴归属风险':return !!links.assign.get(p.id)?.risk;
  case '初筛风险':return p.status?.includes('未通过')&&p.qc!=='saturated';
@@ -355,7 +360,7 @@ function unitMatch(u,s){
  if(s==='全部任务')return true;
  if(d?!liveDrop(d):u.beads[0].state==='误检')return false;
  switch(s){
- case '未审核':return u.items.some(a=>!a.state);
+ case '未审核':return u.items.some(a=>!a.state||legacy(a));
  case '已审核':return unitDone(u);
  case '待定':return u.items.some(a=>a.state==='待定');
  case '有珠液滴':return d&&u.beads.length;
@@ -369,7 +374,7 @@ function unitMatch(u,s){
  }
 }
 function refresh(){
- links=associate(f);metrics=new Map(f.points.map(p=>[p.id,measure(f,p,raw)]));makeUnits();filterList();gridKey='';
+ links=associate(f);metrics=new Map(f.points.map(p=>[p.id,measure(f,p,raw)]));indexField(f,idx);makeUnits();filterList();gridKey='';
 }
 const normalizedID=o=>o.id.toLowerCase().replace(/\s/g,'');
 const queryID=()=>$('query').value.toLowerCase().replace(/\s/g,'');
@@ -388,7 +393,7 @@ function choose(o,center=false,keep=false){
  if(!keep){pending.clear();dirty=false}
  sel=o||null;activeUnit=unitOf.get(sel)||null;
  kind=sel&&activeUnit?.drop!==sel?'points':'drops';
- draft={...(pending.get(sel)||{state:reviewName(sel),code:sel?.code||'',note:sel?.note||''})};
+ draft={...(pending.get(sel)||{state:reviewName(sel),code:sel?humanCode(sel):'',note:sel?.note||''})};
  $('note').value=draft.note||'';
  if(center&&sel){cx=sel.x;cy=sel.y;if(mode===0)scale=Math.max(scale,4)}
  panel();render();
@@ -396,7 +401,7 @@ function choose(o,center=false,keep=false){
 function stash(){
  if(sel&&dirty){
   const v={...draft,note:$('note').value.trim()};
-  if(v.state!==reviewName(sel)||v.code!==(sel.code||'')||v.note!==(sel.note||''))pending.set(sel,v);
+  if(v.state!==reviewName(sel)||v.code!==humanCode(sel)||legacy(sel)&&v.code||v.note!==(sel.note||''))pending.set(sel,v);
   else pending.delete(sel);
  }
 }
@@ -414,7 +419,7 @@ function step(n){
  choose(primary(visibleUnits[(i+n+visibleUnits.length)%visibleUnits.length]),true);
 }
 function jointPanel(){
- const done=units.filter(unitDone).length;
+ updateTotals();const done=units.filter(unitDone).length;
  txt('counts',f.points.filter(o=>!o.duplicate).length+' 去重候选珠 · '+f.drops.length+' 候选滴');
  txt('length',visibleUnits.length+' 组');
  txt('done','本视野已审 '+done+' / '+units.length+' 组');
@@ -425,7 +430,7 @@ function jointPanel(){
   const b=btn('',()=>jump(primary(u))),name=document.createElement('strong'),s=document.createElement('span');
   name.textContent=u.drop?u.key:u.key.split('_').pop()+' · 未关联';
   b.title=u.items.map(o=>o.id).join(' / ');
-  const level=u.items.some(o=>o.state==='待定')?'待定':unitDone(u)?'已审':u.items.some(reviewed)?'未完':'未审';
+  const level=u.items.some(legacy)?'核号':u.items.some(o=>o.state==='待定')?'待定':unitDone(u)?'已审':u.items.some(reviewed)?'未完':'未审';
   s.textContent=level;s.className=level==='已审'?'good':level==='未审'?'muted':'risk';
   const small=document.createElement('small');
   small.textContent=u.drop?links.occupancy.get(u.key).desc:u.beads[0].state==='误检'?'误检':u.beads[0].duplicate?'重叠副本':'单独核对';
@@ -453,7 +458,7 @@ function jointControls(){
  }
  const row=document.createElement('div');row.className='row';
  u.beads.forEach((p,i)=>{
-  const v=sel===p?draft:pending.get(p),state=v?.state??reviewName(p),code=v?.code??p.code;
+  const v=sel===p?draft:pending.get(p),state=v?.state??reviewName(p),code=v?.code??humanCode(p);
   const b=btn('珠 '+(i+1)+' · '+(state||'未审')+(state==='独立珠'&&code?' '+code:''),()=>jump(p));
   b.title=p.id;b.classList.toggle('on',sel===p);row.append(b);
  });
@@ -468,6 +473,7 @@ function saveEvents(events){
 }
 function record(after,action,before=sel){
  const by=$('reviewer').value.trim();if(!by){toast('请先填写审核人代号');$('reviewer').focus();return false}
+ if(kind==='points')after.currentMean=measure(f,after,raw).mean;
  const e={field:idx,kind,id:after.id,before,after,action,by,at:new Date().toISOString()};
  saveEvents([e]);choose(after);return true;
 }
@@ -492,21 +498,32 @@ function commit(){
  stash();
  const u=activeUnit,events=[],at=new Date().toISOString();
  for(const o of u.items){
-  const v=pending.get(o)||{state:reviewName(o),code:o.code||'',note:o.note||''},bead=o!==u.drop;
+  const v=pending.get(o)||{state:reviewName(o),code:humanCode(o),note:o.note||''},bead=o!==u.drop;
   const single=bead&&v.state==='独立珠';
   if(!v.state||single&&!v.code||single&&metrics.get(o.id).truncated&&v.code!=='拒判'){
    if(bead)choose(o,true,true);
    return toast(!bead?'请先在上方核对滴界':!v.state?'请判断本组第 '+(1+u.beads.indexOf(o))+' 颗珠的形态':!v.code?'请选择人工群或拒判':'测量圆截断，请选择拒判');
   }
   if(!pending.has(o))continue;
-  const after={...o,state:v.state,code:single?v.code:'',note:v.note,by,at};
+  const after={...o,reviewScheme:refSet,state:v.state,code:single?v.code:'',note:v.note,by,at};
   events.push({field:idx,kind:bead?'points':'drops',id:o.id,before:o,after,action:'联合审核',by,at});
  }
  if(!events.length){dirty=false;step(1);return}
  const keys=visibleUnits.map(a=>a.key),i=keys.indexOf(u.key);
  saveEvents(events);
  const remaining=new Map(visibleUnits.map(v=>[v.key,v]));
- const next=keys.slice(i+1).concat(keys.slice(0,i)).map(k=>remaining.get(k)).find(Boolean);
+ const order=keys.slice(i+1).concat(keys.slice(0,i)).map(k=>remaining.get(k)).filter(Boolean);
+ const next=order.find(v=>v.beads.some(p=>!p.state||legacy(p)))||order.find(v=>v.items.some(o=>!o.state))||order[0];
+ if(!$('query').value&&!order.some(v=>v.beads.some(p=>!p.state||legacy(p)))&&['全部任务','有珠液滴','未审核','旧编号待核'].includes($('filter').value)&&u.beads.length){
+  const filter=$('filter').value;
+  const oldOnly=filter==='旧编号待核';
+  const nextField=project.fields.map((_,j)=>(j+idx+1)%project.fields.length).find(i=>i!==idx&&project.fields[i].points.some(p=>!p.duplicate&&(legacy(p)||!oldOnly&&!p.state)&&(filter!=='有珠液滴'||p.drop||!project.studio)));
+  if(nextField!=null){
+   choose(primary(next||visibleUnits[0]),true);
+   task(async()=>{await field(nextField);$('filter').value=filter;filterList();choose(primary(visibleUnits.find(u=>u.beads.some(p=>legacy(p)||!p.state))||visibleUnits[0]),true)});
+   return
+  }
+ }
  choose(primary(next||visibleUnits[0]),true);
 }
 
@@ -610,20 +627,20 @@ function chip(o,ch,size=120){
 }
 function choices(){
  $('decide').replaceChildren(...labels().map(t=>{let b=btn(t,()=>{draft.state=t;dirty=true;choices();jointControls()});b.classList.toggle('on',t===draft.state);return b}));
- $('codes').replaceChildren(...groups.map(t=>{let b=btn(t,()=>{draft.code=t;dirty=true;choices();jointControls()});b.classList.toggle('on',t===draft.code);return b}));
+ $('codes').replaceChildren(...groups.map(t=>{let b=btn(t,()=>{draft.code=t;dirty=true;choices();jointControls()});const j=letters.indexOf(t);if(j>=0){b.style.setProperty('--ink',colors[j]);b.textContent=symbols[j]+' '+t;b.title=refSet===fixedSet?traits[j]:t}b.classList.toggle('on',t===draft.code);return b}));
  const hideCode=isBead()&&['聚集','待定','误检'].includes(draft.state);
  $('coding').hidden=!isBead()||hideCode;
  $('shapeHelp').hidden=!isBead();
  txt('shapeHelp',draft.state==='误检'?'已确认非磁珠，保存后移出液滴珠数统计，无需分群。':draft.state==='聚集'?'多颗粘连且难以逐颗分开时选聚集。能分开的请分别标独立珠。':draft.state==='待定'?'暂时无法确认是否为磁珠，保留待复核。':'非磁珠选「误检」；身份不清选「待定」。独立珠编码不清选「拒判」。');
  $('decide').hidden=!isBead();
- txt('reviewInfo',dirty?'尚未保存':'');
+ $('adopt').disabled=!canAdopt();$('adopt').hidden=!isBead()||blind();txt('reviewInfo',dirty?'尚未保存':'');
 }
 function panel(){
  jointPanel();jointControls();
  txt('title',sel?.id||'没有匹配项');txt('state',reviewName(sel)||'未审核');
  $('review').hidden=!sel;
  for(let id of ['pos','chips','stats','flags','related','occupancy','advice','pixelNote'])$(id).replaceChildren();
- if(!sel)return;
+ txt('basis','');txt('legacy',legacy(sel)?(blind()?'旧编号待核':'旧人工 '+sel.code)+' · 请按当前参考重新选择，原值已留档':'');$('saveBar').hidden=!sel;if(!sel)return;
  txt('pos','X '+sel.x.toFixed(2)+'　Y '+sel.y.toFixed(2)+' px　·　'+f.px.toFixed(4)+' μm/px');
  [3,0,1,+$('fourth').value].forEach((ch,i)=>{let a=document.createElement('div');a.append(chip(sel,ch),['明场','ch00','ch01',['双荧光','Merge','自定义'][ch-4]][i]);$('chips').append(a)});
  let flags=[],risk=false;
@@ -634,22 +651,22 @@ function panel(){
    const el=document.createElement('span');el.textContent=v;$('stats').append(el)
   }
   txt('pixelNote',m.sat.map((n,i)=>n?'ch0'+i+' 饱和 '+n+' 像素':'').filter(Boolean).join(' · '));
-  if(blind()&&m.truncated)flags.push('测量圆截断');
-  if(l?.risk&&blind())flags.push(l.risk);
+  if(m.truncated)flags.push('测量圆截断');
+  if(l?.risk)flags.push(l.risk);
   if(sel.duplicate)flags.push('重叠副本 → '+sel.duplicate);
   if(sel.links?.length)flags.push('可能重复 '+sel.links.join('、'));
   
-  if(!blind()&&mismatch(sel))flags.push('人工 '+sel.code+' · 原模型 '+automatic(sel)+' · 分群不一致');
+  if(!blind()&&mismatch(sel))flags.push('人工 '+sel.code+' · 当前建议 '+automatic(sel)+' · 分群不一致');
   const otherQC=(sel.shape||'').split(/[、;；|]/).map(t=>t.trim()).filter(t=>t&&!/饱和|saturated/i.test(t)).join('、');
   if(otherQC&&!sel.moved&&!sel.reshaped)flags.push('初筛提示 '+otherQC);
   if(sel.status?.includes('未通过')&&!sel.shape&&sel.qc!=='saturated')flags.push(sel.status);
 
-  if(sel.moved)flags.push('珠心已修改，原建议失效');
+  if(sel.moved)flags.push('珠心已修改，已重新测量');
   risk=!!flags.length;
   if(l?.id)txt('occupancy',links.occupancy.get(l.id).desc);
 
   txt('suggest',blind()?'已隐藏建议':'');
-  if(!blind()&&sel.state!=='误检')showAdvice(sel,m,l);
+  if(!blind()&&sel.state!=='误检')reviewAdvice(sel,m,l);
  }else{
   let ids=links.members.get(sel.id);txt('occupancy',links.occupancy.get(sel.id).desc);
   flags.push('等效直径 '+diameter(sel,f).toFixed(2)+' μm');if(sel.new)flags.push('新增液滴候选');flags.push('关联 '+ids.length+' 个候选 · ch02 不适用');
@@ -663,6 +680,7 @@ function panel(){
 function fit(){cx=(f.w-1)/2;cy=(f.h-1)/2;scale=Math.min(($('stage').clientWidth-20)/f.w,($('stage').clientHeight-20)/f.h)}
 function render(){
  if(!f)return;
+ miniPlot();requestAnimationFrame(rememberView);
  [...$('modes').children].slice(0,4).forEach((b,i)=>b.classList.toggle('on',mode===i));
  $('tools').hidden=mode===3;$('edits').hidden=mode>1;grid.hidden=mode!==2;screenEl.hidden=mode===2;
  for(let id of ['plus','minus','fit'])$(id).hidden=mode!==0;
@@ -671,7 +689,7 @@ function render(){
  txt('hint',['滚轮缩放 · 拖动画布 · 双击放大','四窗同步 · 可在任意一窗调整轮廓','单击审核 · 双击返回原图','当前视野 · asinh 坐标 · 双击返回原图'][mode]);
  txt('zoom','');
  if(mode===2){
-  const key=[idx,kind,$('filter').value,$('query').value,channel(),$('gain').value].join('/');
+  const key=[idx,$('filter').value,$('query').value,channel(),$('gain').value].join('/');
   if(key!==gridKey){
    gridKey=key;
    grid.replaceChildren(...visibleUnits.map(u=>{const o=u.drop||u.beads[0];
@@ -724,65 +742,312 @@ function tile(x,y,w,h,ch,u,v,z,label){
  ctx.fillStyle='#0d1d2dcc';ctx.fillRect(x+9,y+h-39,len+68,29);ctx.fillStyle='white';ctx.fillRect(x+16,y+h-26,len,2);ctx.fillText(um+' μm',x+24+len,y+h-21);ctx.restore();
 }
 function focusOn(o){if(!o)return;mode=0;cx=o.x;cy=o.y;scale=isBead()?12:5;render()}
-function scatter(){
- const style=$('plotType').value,human=style==='human',compare=style==='compare',hide=blind();
- const count=queue.filter(mismatch).length;
- txt('plotCount',hide?'已隐藏模型建议':compare?'人工优先 · 分群不一致 '+count+' 项':human?'仅显示已保存的人工判断':'原模型建议 · 暂定群');
- const keys=['○ '+(hide&&!human?'建议已隐藏':human?'未人工分群':'未自动分群'),'× 人工误检','◇ 人工拒判','◎ 当前选中'];
- if(compare&&!hide)keys.push('□ 紫框 · 分群不一致');
- $('plotKey').replaceChildren(...keys.map((t,i)=>{const el=document.createElement('span');el.textContent=t;el.style.color=['#405461','#9b5400','#ac252c','#4e5465','#405461','#8151bd'][i];return el}));
- let palette=['#ffc45e','#61dbbf','#63baff','#ff956b','#e7a6da','#b6baff','#9caebb'];
- const X=x=>55+(W-82)*Math.asinh(x)/6.35,Y=y=>H-53-(H-113)*Math.asinh(y)/6.35;
- ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillStyle='#d1dfeb';ctx.fillText('ch00 · 原始均值 (a.u.)',W/2,H-10);ctx.fillText('ch01 (a.u.)',56,24);
- for(let t of [0,1,3,10,30,100,255]){
-  ctx.strokeStyle='#253846';ctx.beginPath();ctx.moveTo(X(t),53);ctx.lineTo(X(t),Y(0));ctx.lineTo(X(0),Y(0));ctx.moveTo(X(0),Y(t));ctx.lineTo(W-19,Y(t));ctx.stroke();
-  ctx.fillText(t,X(t),H-33);ctx.fillText(t,32,Y(t)+4);
- }
- function dot(x,y,i){
-  ctx.fillStyle=ctx.strokeStyle=palette[i];ctx.beginPath();
-  if(i===0)ctx.arc(x,y,4,0,tau);
-  else if(i===6){ctx.arc(x,y,3,0,tau);ctx.stroke();return}
-  else if(i===5){ctx.moveTo(x-4,y);ctx.lineTo(x+4,y);ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);ctx.stroke();return}
-  else{let n=i===1||i===4?3:4;for(let j=0;j<n;j++){let t=j*tau/n+[0,-1.57,.785,0,1.57][i];ctx.lineTo(x+5*Math.cos(t),y+5*Math.sin(t))}ctx.closePath()}
-  ctx.fill();
- }
- plots=queue.map(p=>{
-  const [a,b]=metrics.get(p.id).mean,x=X(a),y=Y(b),auto=hide?'':automatic(p);
-  const group=human?p.code:compare?(p.code||(p.state?'':auto)):auto;
-  const g=groups.slice(0,6).indexOf(group);
-  ctx.lineWidth=1.25;
-  if(p.state==='误检'){
-   ctx.strokeStyle='#ff676e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-4,y-4);ctx.lineTo(x+4,y+4);ctx.moveTo(x-4,y+4);ctx.lineTo(x+4,y-4);ctx.stroke()
-  }else if(p.code==='拒判'){
-   ctx.strokeStyle='#c8ced4';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y-5);ctx.lineTo(x+5,y);ctx.lineTo(x,y+5);ctx.lineTo(x-5,y);ctx.closePath();ctx.stroke()
-  }else dot(x,y,g<0?6:g);
 
-  if(compare&&!hide&&mismatch(p)){
-   ctx.strokeStyle='#cd97ff';ctx.lineWidth=2;ctx.strokeRect(x-8,y-8,16,16)
+// Reference labels are batch-specific. Original group/code values are never mutated.
+const letters=[...'ABCDEF'], colors=['#975e14','#00866c','#006eb0','#c95200','#994d96','#273b60'],
+ symbols=['●','▲','■','◆','▼','✚'];
+const bundledReference=null;
+let anchors=[],traits=[],fixedSet=null,activeReference=null;
+const transform=v=>v.map(Math.asinh);
+const separation=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+
+let refSet='',refGroups=[],allSpots=[],batchCounts=[],mappingCheck=false,fieldCache=new WeakMap(),spotIndex=new WeakMap(),savedView=null;
+const legacy=p=>!!p&&letters.includes(p.code)&&(mappingCheck&&p.reviewScheme!==fixedSet||
+ !activeReference&&!!p.reviewScheme&&p.reviewScheme!=='package');
+const humanCode=p=>legacy(p)?'':p.code||'';
+function rankMeans(mean){
+ const z=transform(mean);
+ return refGroups.map(r=>({...r,d:separation(z,r.z)})).sort((a,b)=>a.d-b.d);
+}
+function referencePoint(p,mean){
+ if(!mean||mean.length!==2||!mean.every(Number.isFinite))return {group:'',ranking:[]};
+ const ranking=rankMeans(mean),[best,second]=ranking;
+ if(refSet!==fixedSet)return {group:p.moved?'':p.group||'',ranking};
+ const clear=best&&mean.some(x=>x>0)&&best.d<=best.limit&&second.d-best.d>.14;
+ return {group:clear?best.group:'',ranking};
+}
+function getSpot(o){
+ const existing=spotIndex.get(o);
+ if(existing)return existing;
+ const mean=metrics?.get(o.id)?.mean||o.prior;
+ return {...referencePoint(o,mean),p:o,mean,z:mean&&transform(mean),i:idx};
+}
+function matchesBatch(proj,r){
+ if(!r||r.format!=='bead-reference-1'||typeof r.scheme!=='string'||!r.scheme||r.scheme==='package'||!Array.isArray(r.keys))return false;
+ if(!r.keys.includes(proj.key)&&proj.config?.reference!==r.scheme)return false;
+ return Array.isArray(r.anchors)&&r.anchors.length===letters.length&&r.anchors.every(a=>Array.isArray(a)&&a.length===2&&a.every(v=>Number.isFinite(v)&&v>=0))&&
+  new Set(r.anchors.map(a=>a.join(','))).size===letters.length&&Array.isArray(r.traits)&&r.traits.length===letters.length&&r.traits.every(t=>typeof t==='string')&&typeof r.name==='string';
+}
+function referenceKey(proj){return 'bead-reference-3:'+proj.key}
+function localReference(proj){
+ if(matchesBatch(proj,bundledReference))return bundledReference;
+ try{
+  const r=JSON.parse(localStorage.getItem(referenceKey(proj)));
+  if(matchesBatch(proj,r))return r;
+ }catch{}
+ return null;
+}
+function initializeReference(proj,r=localReference(proj)){
+ activeReference=r;
+ anchors=r?.anchors||[];traits=r?.traits||[];fixedSet=r?.scheme||null;
+ refSet=fixedSet||'package';
+ mappingCheck=!!r&&!!proj.studio&&proj.config?.reference!==fixedSet;
+ const refs=refSet===fixedSet?anchors.map((mean,j)=>({mean,group:letters[j]})):referenceGroups(proj);
+ refGroups=refs.map(r=>({...r,z:transform(r.mean),limit:1}));
+ for(const r of refGroups)r.limit=Math.min(.97,Math.min(...refGroups.filter(t=>t!==r).map(t=>separation(r.z,t.z)))*.68);
+ fieldCache=new WeakMap();spotIndex=new WeakMap();batchCounts=[];allSpots=[];
+ proj.fields.forEach((g,i)=>indexField(g,i));
+ resetPlot(false);
+ $('scheme').textContent=refSet===fixedSet?r.name:proj.key.startsWith('practice')?'合成练习':'按原包分群 · 未导入参考';
+ $('importReference').hidden=!!r||proj.key.startsWith('practice');
+ $('scheme').title=mappingCheck?'旧人工标签须逐项确认，未确认的原值保留在备份中':'暂定群，尚未对应真实编码';
+}
+function indexField(g,i){
+ const old=fieldCache.get(g),ps=[];
+ for(const p of g.points){
+  const mean=p.currentMean||((p.moved||!p.prior)&&g===f?metrics?.get(p.id)?.mean:!p.moved&&p.prior);
+  if(!mean)continue;
+  let t=spotIndex.get(p);
+  if(!t){t={...referencePoint(p,mean),p,mean,i,z:transform(mean)};spotIndex.set(p,t)}
+  ps.push(t);
+ }
+ fieldCache.set(g,ps);
+ if(old)allSpots=allSpots.filter(a=>a.i!==i);
+ allSpots.push(...ps.filter(t=>!t.p.duplicate));
+ batchCounts[i]=g.points.reduce((a,p)=>{if(!p.duplicate){a.total++;if(reviewed(p))a.done++;if(legacy(p))a.old++}return a},{total:0,done:0,old:0});
+}
+function updateTotals(){
+ const sum=k=>batchCounts.reduce((n,a)=>n+a[k],0),n=sum('total'),d=sum('done'),old=sum('old');
+ txt('batchProgress','全批磁珠 '+d.toLocaleString()+' / '+n.toLocaleString()+' · 剩余 '+(n-d).toLocaleString());
+ $('oldReview').hidden=!old;txt('oldReview','核对旧编号 · '+old);
+}
+function meanPair(v){return v.map(x=>x.toFixed(2)).join(' / ')}
+function reviewAdvice(p,m,l){
+ const advice=beadAdvice(p,m,f,l,[]),t=getSpot(p),[first,second]=t.ranking;
+ const g=t.group,blocked=m.truncated||['误检','聚集','待定'].includes(p.state);
+ const selected=refGroups.find(a=>a.group===g)||first;
+ const box=$('advice'),line=(s,tag='div',cls='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=s;box.append(e)};
+ const title=blocked?(m.truncated?'拒判':'暂不分群'):g?g+' 群'+(refSet===fixedSet?' · '+traits[letters.indexOf(g)]:''):'待复核';
+ line('建议 · '+advice.shape+'　/　'+title,'b');
+ if(legacy(p))line('请先核对旧标注','div','risk');
+ if(!blocked&&selected){
+  line('当前 '+meanPair(m.mean)+'　'+selected.group+' 群 '+meanPair(selected.mean));
+  const alt=selected.group===first?.group?second:first;
+  if(alt)line('距离 '+separation(transform(m.mean),selected.z).toFixed(2)+'　'+(g?'次近':'另一参考')+' '+alt.group+' 群 '+alt.d.toFixed(2),'div','muted');
+  if(!g)line('距离过远或两群接近，请核对原图','div','risk');
+ }
+ txt('basis',advice.evidence.join(' · ')+(!activeReference&&Number.isFinite(p.prob)&&!p.moved?'。旧模型 '+p.group+' 群归属概率 '+(100*p.prob).toFixed(2)+'%':'')+(refSet===fixedSet?'。按双通道 asinh 距离比较，未标定真实编码。':'。沿用包内自动建议。'));
+}
+function canAdopt(){
+ if(!sel||!isBead()||blind()||!automatic(sel)||legacy(sel)||sel.state||sel.flag||sel.duplicate||metrics.get(sel.id).truncated||links.assign.get(sel.id)?.risk)return false;
+ if(draft.state&&draft.state!=='独立珠'||draft.code&&draft.code!==automatic(sel))return false;
+ return beadAdvice(sel,metrics.get(sel.id),f,links.assign.get(sel.id),[]).shape==='独立珠';
+}
+function adopt(){
+ if(!canAdopt())return;
+ if(!$('reviewer').value.trim()){toast('请填写审核人代号');$('reviewer').focus();return}
+ draft.state='独立珠';draft.code=automatic(sel);dirty=true;stash();choices();jointControls();
+ if(activeUnit.drop&&!(pending.get(activeUnit.drop)?.state||activeUnit.drop.state)){
+  toast('已填入建议，请确认滴界再保存');return;
+ }
+ commit();
+}
+function nextPending(onlyOld=false){
+ if(!okLeave())return;
+ const candidates=project.fields.flatMap((g,i)=>g.points.filter(p=>onlyOld?legacy(p):!p.duplicate&&(!p.state||legacy(p))).map(p=>({p,i})));
+ const hit=candidates.find(a=>a.i===idx&&f.points.indexOf(a.p)>f.points.indexOf(sel))||candidates.find(a=>a.i>idx)||candidates[0];
+ if(!hit)return toast(onlyOld?'旧编号均已核对':'没有未审核磁珠');
+ if(hit.i===idx){$('filter').value=onlyOld?'旧编号待核':'全部任务';$('query').value='';filterList();choose(hit.p,true)}
+ else task(async()=>{await field(hit.i,null,hit.p);if(onlyOld){$('filter').value='旧编号待核';filterList();panel();render()}});
+}
+const viewIDs=['channel','fourth','gain','opacity','preset','bshow','dshow','roi','blind','plotScope','plotType','contours',...[0,1,2,3].flatMap(i=>['light','contrast','mix','color'].map(s=>s+i))];
+function viewKey(p){return 'bead-view-3:'+p.key}
+function rememberView(){
+ if(!project||!f||busy||!sel)return;
+ const settings=Object.fromEntries(viewIDs.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value]));
+ try{localStorage.setItem(viewKey(project),JSON.stringify({idx,id:sel.id,cx,cy,scale,mode,settings,filter:$('filter').value}))}catch{}
+}
+function readView(p){
+ try{const v=JSON.parse(localStorage.getItem(viewKey(p)));return p.fields[v?.idx]?v:null}catch{return null}
+}
+function resumeView(v){
+ if(!v)return;
+ for(const id of viewIDs)if(v.settings[id]!=null){
+  let e=$(id);if(e.type==='checkbox')e.checked=v.settings[id];else e.value=v.settings[id];
+ }
+ for(const i of [0,1,2,3]){$('lv'+i).value=$('light'+i).value;$('cv'+i).value=+(2**+$('contrast'+i).value).toFixed(2)+'×'}
+ $('alpha').value=$('opacity').value+'%';$('gainVal').value=+(2**+$('gain').value).toFixed(2)+'×';
+ cache.clear();mode=v.mode;cx=v.cx;cy=v.cy;scale=v.scale;
+ $('filter').value=v.filter;filterList();
+ if(!visibleUnits.includes(activeUnit)){$('filter').value='全部任务';filterList()}
+ panel();render();
+}
+
+
+let zoomBox,boxDrag,miniSpots=[],graphFrame;
+function resetPlot(draw=true){zoomBox=[-.14,6.43,-.14,6.43];boxDrag=null;if(draw)render()}
+function dot3(c,x,y,k,size){
+ c.beginPath();c.fillStyle=c.strokeStyle=colors[k]||'#818f9b';c.lineWidth=1.2;
+ if(k===0||k<0)c.arc(x,y,size,0,tau);
+ else if(k===5){c.moveTo(x-size,y);c.lineTo(x+size,y);c.moveTo(x,y-size);c.lineTo(x,y+size);c.lineWidth=size*.62;c.stroke();return}
+ else{
+  const n=k===2||k===3?4:3;
+  for(let i=0;i<n;i++){const t=tau*i/n+[0,-Math.PI/2,Math.PI/4,0,Math.PI/2][k];c.lineTo(x+1.22*size*Math.cos(t),y+1.22*size*Math.sin(t))}c.closePath();
+ }
+ if(k<0)c.stroke();else c.fill();
+}
+function ellipse95(c,items,X,Y,color){
+ if(items.length<20)return;
+ const n=items.length,avg=fn=>items.reduce((s,a)=>s+fn(a.z),0)/n;
+ const x=avg(v=>v[0]),y=avg(v=>v[1]),xx=avg(v=>(v[0]-x)**2),yy=avg(v=>(v[1]-y)**2),xy=avg(v=>(v[0]-x)*(v[1]-y));
+ const u=Math.sqrt(xx),v=xy/u,w=Math.sqrt(yy-v*v);
+ if(!(u>0&&w>0))return;
+ const radii=items.map(({z})=>{let a=(z[0]-x)/u;return Math.hypot(a,(z[1]-y-v*a)/w)}).sort((a,b)=>a-b);
+ const r=radii[Math.ceil(n*.95)-1];
+ c.beginPath();for(let i=0;i<=100;i++){let a=Math.cos(tau*i/100)*r,b=Math.sin(tau*i/100)*r;c.lineTo(X(x+u*a),Y(y+v*a+w*b))}
+ c.strokeStyle=color;c.lineWidth=1.5;c.setLineDash([5,3]);c.stroke();c.setLineDash([]);
+}
+function plotGraph(c,w,h,mini){
+ const scope=mini?'all':$('plotScope').value,method=$('plotType').value,hide=blind();
+ const [x0,x1,y0,y1]=mini?[-.18,6.4,-.18,6.4]:zoomBox;
+ const L=mini?26:55,T=mini?9:29,R=w-(mini?12:22),B=h-(mini?21:47);
+ if(R-L<20||B-T<20)return [];
+ const X=v=>L+(v-x0)/(x1-x0)*(R-L),Y=v=>B-(v-y0)/(y1-y0)*(B-T);
+ if(!mini)graphFrame={L,T,R,B};
+ c.fillStyle='#fff';c.fillRect(0,0,w,h);
+ c.lineWidth=1;c.fillStyle='#536b79';c.font=mini?'10px sans-serif':'12px sans-serif';
+ const ticks=(s,t)=>{let z=[0,.5,1,2,5,10,20,50,100,200,255].filter(n=>Math.asinh(n)>=s&&Math.asinh(n)<=t);
+ if(t-s<1.35){const a=Math.max(0,Math.sinh(s)),b=Math.sinh(t);z=Array.from({length:5},(_,i)=>+(a+(b-a)*i/4).toPrecision(3))}return z};
+ for(let i=0;i<2;i++){
+  let last=-Infinity;
+  for(const n of ticks(i?y0:x0,i?y1:x1)){
+   const a=i?Y(Math.asinh(n)):X(Math.asinh(n));
+   if(Math.abs(a-last)<(i?(mini?14:21):(mini?27:39)))continue;last=a;
+   c.strokeStyle='#e3ebef';c.beginPath();c.moveTo(i?L:a,i?a:T);c.lineTo(i?R:a,i?a:B);c.stroke();c.textAlign=i?'right':'center';c.fillText(n,i?L-5:a,i?a+4:B+(mini?14:19));
   }
-  return {p,x,y};
- });
- ctx.lineWidth=1.4;
- if(!hide||human||compare)for(let i=0;i<6;i++){let x=119+i*(W-154)/5;dot(x,20,i);ctx.fillStyle=palette[i];ctx.fillText(groups[i],x+12,24)}
- const s=plots.find(a=>a.p===sel);if(s){ctx.strokeStyle='white';ctx.lineWidth=2;ctx.beginPath();ctx.arc(s.x,s.y,11,0,tau);ctx.stroke()}
+ }
+ if(!mini){c.fillText('ch00 · 全珠均值 (a.u.)',(L+R)/2,h-6);c.textAlign='left';c.fillText('ch01 (a.u.)',L,17)}
+ const fieldItems=queue.map(p=>getSpot(p)).filter(a=>a.mean),items=scope==='all'?allSpots:fieldItems;
+ const result=[],buckets=letters.map(()=>[]);
+ const cat=t=>hide?'':method==='human'?humanCode(t.p):method==='compare'?(humanCode(t.p)||(t.p.state?'':t.group)):t.group;
+ c.save();c.beginPath();c.rect(L,T,R-L,B-T);c.clip();
+ function draw(a,background){
+  const p=a.p,x=X(a.z[0]),y=Y(a.z[1]),k=letters.indexOf(cat(a));
+  if(!background&&k>=0&&p.state!=='误检'&&p.code!=='拒判')buckets[k].push(a);
+  if(x<L||x>R||y<T||y>B)return;
+  result.push({x,y,p,i:a.i,background});
+  c.globalAlpha=background?.13:mini?.32:scope==='all'?.52:.9;
+  const r=mini?1.15:background?2:scope==='all'?2.65:4.7;
+  if(!hide&&p.state==='误检'){
+   c.strokeStyle='#b62d21';c.beginPath();c.moveTo(x-r,y-r);c.lineTo(x+r,y+r);c.moveTo(x-r,y+r);c.lineTo(x+r,y-r);c.stroke()
+  }else if(!hide&&p.code==='拒判'){
+   c.strokeStyle='#62727b';c.strokeRect(x-r,y-r,2*r,2*r);
+  }else dot3(c,x,y,k,r);
+  if(!hide&&!mini&&!background&&method==='compare'&&mismatch(p)){c.strokeStyle='#8329a7';c.lineWidth=1.4;c.strokeRect(x-7,y-7,14,14)}
+ }
+ if(scope==='overlay')for(const a of allSpots)if(a.i!==idx)draw(a,true);
+ for(const a of items)draw(a,false);
+ c.globalAlpha=1;
+ if(!mini&&!hide&&$('contours').checked){
+  for(let j=0;j<6;j++){
+   const cloud=scope==='overlay'?allSpots.filter(t=>cat(t)===letters[j]&&t.p.state!=='误检'&&t.p.code!=='拒判'):buckets[j];
+   ellipse95(c,cloud,X,Y,colors[j]);
+  }
+ }
+ if(sel&&isBead()){
+  const [a,b]=transform(metrics.get(sel.id).mean),x=X(a),y=Y(b);
+  if(x>=L&&x<=R&&y>=T&&y<=B){
+   c.strokeStyle='#112f40';c.lineWidth=1;c.setLineDash([3,3]);c.beginPath();c.moveTo(L,y);c.lineTo(R,y);c.moveTo(x,T);c.lineTo(x,B);c.stroke();c.setLineDash([]);
+   c.beginPath();c.arc(x,y,mini?5:10,0,tau);c.strokeStyle='white';c.lineWidth=5;c.stroke();c.strokeStyle='#102e3d';c.lineWidth=2;c.stroke();
+  }
+ }
+ if(boxDrag&&!mini){const {x,y,u,v}=boxDrag;c.fillStyle='#08786d22';c.fillRect(x,y,u-x,v-y);c.strokeStyle='#08786d';c.strokeRect(x,y,u-x,v-y)}
+ c.restore();
+ if(!mini){
+  txt('plotCount',(scope==='overlay'?'全批 '+allSpots.length+' · 当前 ':scope==='all'?'全批去重 ':'当前筛选 ')+items.length+' 颗'+(scope==='all'?'':'（含副本）'));
+  $('plotKey').replaceChildren();
+  if(!hide)letters.forEach((g,i)=>{const e=document.createElement('span');e.style.color=colors[i];e.textContent=symbols[i]+' '+g+' '+(refSet===fixedSet?traits[i]+' ':'')+buckets[i].length;$('plotKey').append(e)});
+  $('plotKey').append(hide?'盲审 · 已隐藏群别':'○ 未分群　× 误检　□ 拒判'+(method==='compare'?'　紫框 分歧':''));
+  txt('hint','asinh 坐标 · 滚轮缩放 · 拖框放大 · 双击定位原图');
+ }
+ return result;
 }
+function scatter(){plots=plotGraph(ctx,W,H,false)||[]}
+function miniPlot(){
+ $('miniBox').hidden=!isBead()||!sel||mode===3;
+ if($('miniBox').hidden)return;
+ const c=$('mini'),w=c.clientWidth,h=c.clientHeight,dpr=window.devicePixelRatio||1;
+ if(!w||!h)return;
+ c.width=w*dpr;c.height=h*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);miniSpots=plotGraph(g,w,h,true)||[];
+}
+function plotHit(a,p){
+ let best=null,d=10;
+ for(const t of a){const v=dist(t,p)+(t.background?3:0);if(v<d){best=t;d=v}}
+ if(!best)return;
+ if(best.i===idx)jump(best.p,'points',mode===0);
+ else if(okLeave())task(async()=>{await field(best.i,null,best.p);if(mode===0)focusOn(best.p)});
+}
+$('mini').onclick=e=>plotHit(miniSpots,position(e));
+$('miniOpen').onclick=()=>{mode=3;resetPlot()};
+$('plotReset').onclick=()=>resetPlot();
+$('plotScope').onchange=()=>resetPlot();
+$('contours').onchange=render;
+function graphZoom(e){
+ const {L,T,R,B}=graphFrame,[a,b,c,d]=zoomBox;
+ const r=Math.exp(clamp(e.deltaY*.002,-.6,.6)),x=a+(e.offsetX-L)/(R-L)*(b-a),y=c+(B-e.offsetY)/(B-T)*(d-c);
+ if(r>1&&b-a>6.55)return resetPlot();
+ if(r<1&&Math.min(b-a,d-c)<.035)return;
+ zoomBox=[x+(a-x)*r,x+(b-x)*r,y+(c-y)*r,y+(d-y)*r];render();
+}
+function graphRelease(e){
+ if(!boxDrag)return;
+ const {x,y}=boxDrag;boxDrag=null;
+ const {L,T,R,B}=graphFrame,[a,b,c,d]=zoomBox,u=e.offsetX,v=e.offsetY;
+ if(Math.min(Math.abs(u-x),Math.abs(v-y))<9){plotHit(plots,position(e));render();return}
+ const X=t=>a+(clamp(t,L,R)-L)/(R-L)*(b-a),Y=t=>c+(B-clamp(t,T,B))/(B-T)*(d-c);
+ if(Math.min(Math.abs(X(x)-X(u)),Math.abs(Y(y)-Y(v)))>.015)zoomBox=[X(Math.min(x,u)),X(Math.max(x,u)),Y(Math.max(y,v)),Y(Math.min(y,v))];
+ render();
+}
+$('skipNext').onclick=()=>nextPending();
+$('oldReview').onclick=()=>nextPending(true);
+$('adopt').onclick=adopt;
+window.addEventListener('pagehide',rememberView);
 
-function showAdvice(p,m,l){
- const a=beadAdvice(p,m,f,l,referenceGroups(project)),box=$('advice');
- const add=(t,tag='div',risk=false)=>{const el=document.createElement(tag);el.textContent=t;if(risk)el.className='risk';box.append(el)};
- add('形态建议 · '+a.shape,'b');
- add(a.evidence.join(' · '));
- add('编码建议 · '+a.code,'b',a.code==='拒判'||a.code==='待复核');
- if(a.warnings.length)add(a.warnings.join(' · '),'div',true);
- for(const t of a.basis)add(t);
+function promptReference(){
+ if(project.studio&&!activeReference&&!$('referenceChoice').open)$('referenceChoice').showModal();
 }
+$('importReference').onclick=$('pickReference').onclick=()=>{
+ if(dirty||unsaved)return toast('请先保存当前组，再导入参考');
+ $('localReference').click();
+};
+$('keepPackage').onclick=()=>$('referenceChoice').close();
+$('localReference').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';
+ if(!file||busy)return;
+ const proj=project;
+ try{
+  if(file.size>65536)throw Error();
+  const r=JSON.parse(await file.text());
+  if(project!==proj||!matchesBatch(proj,r))throw Error();
+  if(dirty||unsaved||busy)return;
+  let cached=true;
+  try{localStorage.setItem(referenceKey(proj),JSON.stringify(r))}catch{cached=false}
+  $('referenceChoice').close();
+  initializeReference(proj,r);
+  refresh();choose(sel||primary(visibleUnits[0]));render();rememberView();
+  toast(cached?'已启用本机参考 · '+r.name:'本次已启用，重新打开需再次导入');
+ }catch{
+  const msg='请选择与当前预标注包匹配的分群参考 JSON';
+  if($('referenceChoice').open)txt('referenceError',msg);else toast(msg);
+ }
+};
 
 function position(e){return {x:e.offsetX,y:e.offsetY}}
 function world(p,t){return {x:(p.x-t.dx)/t.z,y:(p.y-t.dy)/t.z}}
 function zoom(x,y,ratio){
  const z=clamp(scale*ratio,.04,65);cx+=(x-W/2)*(1/scale-1/z);cy+=(y-H/2)*(1/scale-1/z);scale=z;render()
 }
-screenEl.onwheel=e=>{if(mode===0){e.preventDefault();zoom(e.offsetX,e.offsetY,Math.exp(-e.deltaY*.0025))}};
+screenEl.onwheel=e=>{if(mode===3){e.preventDefault();graphZoom(e);return}if(mode===0){e.preventDefault();zoom(e.offsetX,e.offsetY,Math.exp(-e.deltaY*.0025))}};
 function move(o,x,y){
  return {...o,x:o.x+x,y:o.y+y,poly:o.poly.map(([a,b])=>[a+x,b+y]),moved:true}
 }
@@ -795,8 +1060,7 @@ screenEl.onpointerdown=e=>{
  if(e.button!==0||busy)return;
  const start=position(e);
  if(mode===3){
-  let a=plots.filter(v=>dist(start,v)<11).sort((a,b)=>dist(start,a)-dist(start,b))[0];
-  if(a)jump(a.p,kind,false);return;
+  boxDrag={...start,u:start.x,v:start.y};screenEl.setPointerCapture(e.pointerId);return;
  }
  const t=tiles.find(t=>start.x>=t.x&&start.y>=t.y&&start.x<t.x+t.w&&start.y<t.y+t.h);
  if(!t)return;
@@ -816,6 +1080,7 @@ screenEl.onpointerdown=e=>{
  drag={t,start,p,cx,cy,handle};screenEl.setPointerCapture(e.pointerId);
 };
 screenEl.onpointermove=e=>{
+ if(mode===3&&boxDrag){boxDrag.u=e.offsetX;boxDrag.v=e.offsetY;render();return}
  if(!drag)return;
  let q=position(e),p=world(q,drag.t);
  if(dist(q,drag.start)<2&&!drag.moved)return;
@@ -826,8 +1091,9 @@ screenEl.onpointermove=e=>{
  else{drag.preview=structuredClone(sel);drag.preview.reshaped=true;drag.preview.poly[drag.handle]=[p.x,p.y]}
  render();
 };
-screenEl.onpointercancel=()=>{drag=null;render()};
+screenEl.onpointercancel=()=>{drag=null;boxDrag=null;render()};
 screenEl.onpointerup=e=>{
+ if(mode===3){graphRelease(e);return}
  if(!drag)return;
  const {p,t,moved,preview}=drag;drag=null;
  if(preview){geometry(preview);render();return}
@@ -836,7 +1102,7 @@ screenEl.onpointerup=e=>{
  let d=f.drops.find(a=>liveDrop(a)&&inside(p,a.poly));
  if(d&&!b)jump(d,'drops',false);else if(b)jump(b,'points',false);
 };
-screenEl.ondblclick=e=>{if(mode===3)focusOn(sel);else if(mode===0)zoom(e.offsetX,e.offsetY,2.5)};
+screenEl.ondblclick=e=>{if(mode===3&&isBead())focusOn(sel);else if(mode===0)zoom(e.offsetX,e.offsetY,2.5)};
 $('plus').onclick=()=>zoom(W/2,H/2,1.6);$('minus').onclick=()=>zoom(W/2,H/2,1/1.6);$('fit').onclick=()=>{fit();render()};
 $('channel').onchange=render;$('gain').oninput=()=>{$('gainVal').value=+(2**Number($('gain').value)).toFixed(2)+'×';changedDisplay()};
 for(let id of ['bshow','dshow','roi','tool','blind'])$(id).onchange=()=>{panel();render()};
@@ -872,6 +1138,8 @@ document.onkeydown=e=>{
  if(/INPUT|SELECT/.test(e.target.tagName)){if(e.key==='Enter'&&['reviewer','note'].includes(e.target.id))commit();return}
  let k=e.key.toUpperCase();
  if(e.ctrlKey||e.metaKey){if(k==='Z'){e.preventDefault();undo(e.shiftKey)}return}
+ if(e.repeat&&['S','ENTER'].includes(k))return;
+ if(k==='S'){e.preventDefault();adopt();return}
  if(k==='H'&&mode<2){$('marks').click();return}
  if(k==='ENTER'){if(e.target.tagName==='BUTTON'&&!e.target.closest('#decide,#codes'))return;e.preventDefault();commit()}
  else if('1234'.includes(k))$('decide').children[+k-1]?.click();
@@ -886,13 +1154,13 @@ $('help').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').c
 $('open').onclick=()=>{if(unsaved)return toast('请先导出备份，或等本机保存完成');if(okLeave())$('file').click()};
 let source;
 $('file').onchange=e=>{let file=e.target.files[0];e.target.value='';if(file)task(async()=>{
- const p=await unpack(file);mode=0;await load(p);source=file;if(!p.version)toast('这是旧版数据包。新滴界请打开 v2 包。')
+ const p=await unpack(file);mode=0;await load(p);source=file;txt('referenceError','');promptReference();if(location.hash.startsWith('#'+p.key+'-')){const id=decodeURIComponent(location.hash.slice(p.key.length+2)),i=p.fields.findIndex(g=>g.points.some(o=>o.id===id));if(i>=0){const o=p.fields[i].points.find(q=>q.id===id);await field(i,null,o);focusOn(o)}}if(!p.version)toast('这是旧版数据包。新滴界请打开 v2 包。')
 })};
 $('export').onclick=()=>{if(dirty)return toast('请先保存当前判断');$('downloads').showModal()};$('cancel').onclick=()=>$('downloads').close();
 const quote=v=>{let s=String(v??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
 async function output(type){
  $('downloads').close();
- const result={format:'bead-review-1',batch:project.batch,key:project.key,created:new Date().toISOString(),coordinate:'zero-based pixel centers, x right, y down',method:'diameter 6um; 8x8 area weights; raw; saturation at max with weight >0.5',ch02:'不适用',true_code_map:null,events:log,fields:[]};
+ const result={local_reference:activeReference,reference_scheme:refSet,format:'bead-review-1',batch:project.batch,key:project.key,created:new Date().toISOString(),coordinate:'zero-based pixel centers, x right, y down',method:'diameter 6um; 8x8 area weights; raw; saturation at max with weight >0.5',ch02:'不适用',true_code_map:null,events:log,fields:[]};
  let lines=[];
  for(let i=0;i<project.fields.length;i++){
   txt('veil','核对并导出 '+(i+1)+' / '+project.fields.length);
@@ -902,7 +1170,7 @@ async function output(type){
    for(let o of g[k]){
     let b=k==='points',m=b?measure(g,o,pixels):null,l=a.assign.get(o.id),ids=a.members.get(o.id)||[];
     let v={batch:project.batch,field:g.id,id:o.id,x:o.x,y:o.y,review:reviewName(o)||'未审核',reviewer:o.by,time:o.at,note:o.note,ch02:'不适用',source:o.source||'brightfield_ring',pixel_um:g.px};
-    if(b)Object.assign(v,{duplicate_of:o.duplicate,suggestion:o.moved?'':o.group,human_group:o.code||'',true_code:'',droplet_id:l?.id,link_risk:l?.risk,ch00:m.mean[0],ch01:m.mean[1],top00:m.top[0],top01:m.top[1],sat00:m.sat[0],sat01:m.sat[1],roi_truncated:m.truncated,roi_um:6,original_qc:o.qc,original_status:o.status,original_flag:o.flag,possible_duplicates:o.links?.join('|')});
+    if(b)Object.assign(v,{duplicate_of:o.duplicate,suggestion:referencePoint(o,m.mean).group,reference_scheme:refSet,original_group:o.group||'',legacy_review:legacy(o),legacy_group:legacy(o)?o.code:'',human_group:humanCode(o),true_code:'',droplet_id:l?.id,link_risk:l?.risk,ch00:m.mean[0],ch01:m.mean[1],top00:m.top[0],top01:m.top[1],sat00:m.sat[0],sat01:m.sat[1],roi_truncated:m.truncated,roi_um:6,original_qc:o.qc,original_status:o.status,original_flag:o.flag,possible_duplicates:o.links?.join('|')});
     else Object.assign(v,{diameter_um:diameter(o,g),included:liveDrop(o),new_candidate:!!o.new,bead_candidates:ids.join('|'),candidate_count:ids.length});
     const occ=a.occupancy.get(b?l?.id:o.id);
     Object.assign(v,{droplet_type:occ?.type||'',bead_count:occ?.count??'',count_status:occ?.level||'',aggregate_count:occ?.clusters??''});
@@ -938,7 +1206,10 @@ $('restore').onchange=e=>{
   }
   if(!confirm(migrate?'迁入旧版 '+r.events.length+' 次磁珠修订？滴界已更新，旧版液滴标注只保留在旧包和原备份中。':'用备份中的 '+r.events.length+' 次修订替换当前项目进度？建议先导出当前进度。'))return;
   let i=r.events.at(-1)?.field||0,data=await p.read(p.fields[i]);
-  project=p;log=r.events;undos=[];redos=[];persist(true);await field(i,data);toast('已从修订记录恢复');
+  const profile=localReference(p)||r.local_reference;
+  if(r.reference_scheme&&r.reference_scheme!=='package'&&(!matchesBatch(p,profile)||profile.scheme!==r.reference_scheme))throw Error('请先导入备份对应的分群参考');
+  if(profile&&matchesBatch(p,profile))try{localStorage.setItem(referenceKey(p),JSON.stringify(profile))}catch{}
+  project=p;initializeReference(p,matchesBatch(p,profile)?profile:null);log=r.events;undos=[];redos=[];persist(true);await field(i,data);toast('已从修订记录恢复');
  });
 };
 window.onbeforeunload=e=>{if(dirty||unsaved){e.preventDefault();e.returnValue=''}};
