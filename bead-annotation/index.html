@@ -33,7 +33,7 @@
 <section id="review"><div class="row spread"><h2 id="decision">形态审核</h2><small id="reviewInfo"></small></div><div class="row" id="decide"></div><p id="shapeHelp" class="muted"></p>
 <div id="coding"><div class="row spread"><b>人工分群</b><small id="suggest"></small></div><div class="row" id="codes" style="margin:8px 0"></div><small>暂定群与真实编码分开记录</small></div>
 <input id="note" placeholder="备注或拒判依据" maxlength="240"><input id="reviewer" placeholder="审核人代号（必填）" maxlength="32"><button id="commit" class="primary">保存并下一项　↵</button><div class="row spread"><button id="back">← 上一项</button><button id="forward">下一项 →</button></div><p id="tip">快捷键 1–4 选形态，A–F 选群，R 拒判。修改后按回车保存。</p></section>
-<section><small>ch02 产物检测　不适用<br>虚线为测量圆，实线为明场轮廓。<br>原图与标注仅在本机处理，请定期备份。</small></section></aside></main></div>
+<section><small id="pixelNote" style="display:block;font-size:11px;color:#697c87"></small><small>ch02 产物检测　不适用<br>虚线为测量圆，实线为明场轮廓。<br>原图与标注仅在本机处理，请定期备份。</small></section></aside></main></div>
 <div id="toast" hidden role="status"></div><div id="veil" hidden></div>
 <dialog id="mixDialog"><div class="row spread"><h2>通道设置</h2><select id="preset"><option>Leica</option><option>青色＋洋红</option><option disabled value="custom">自选颜色</option></select></div>
 <p>勾选自定义合并使用的通道，点击色块更换伪彩色。亮度和对比度也应用到单通道灰度图。原始测量不变。</p>
@@ -44,8 +44,8 @@
 <p><b>① 整图查漏</b>　滚轮缩放，拖动平移，双击定位。按 H 隐藏或恢复标注。绿色实线标珠界，蓝线标滴界，黄色虚线为 6 μm 测量圆。补点后切到调整模式，拖中心移动对象，拖顶点贴合明场外缘，方向键微调 0.1 px。修改几何后需重新审核。</p>
 <p><b>② 逐项审核</b>　左列可切换磁珠和液滴。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。磁珠按 1–4，液滴按 1–3。A–F 选群，R 拒判，回车保存。原图截断的液滴不纳入，保留其内完整磁珠。空滴也要检查。确认是杂质、背景或阴影时选误检（3），存疑选待定（4）。误检保留记录，可重新判定。</p>
 <p><b>同滴多珠</b>　能分清珠心和边界时，每颗分别选「独立珠」。无法逐颗分开的珠团才选「聚集」。液滴按当前视野内唯一关联的非误检对象自动统计。含聚集时可判为多珠滴，确切珠数留空。待定或归属冲突需复核。审核完整滴和所有关联对象后，候选标记才会消失。空滴仍需查漏。</p>
-<p><b>推荐依据</b>　形态提示参考明场轮廓支持度、珠心间距及液滴归属。编码采用原包双通道模型建议，并展示同包各暂定群的双通道中位数作比较。同群参考至少需 5 个样本，比较按 asinh 转换后的中位数距离排序。参考统计剔除副本、已知饱和和原模型疑难点。概率只代表模型归属，建议不会自动保存为人工结果。</p>
-<p><b>③ 处理歧义</b>　先核对液滴边界，再核对其内磁珠。自动归属取珠心所在的唯一滴，触壁或多重归属需复核。无证据时选待定或拒判。饱和时保留通道和饱和像素数，允许人工选择 A–F 或拒判。测量圆被图像边缘截断时须拒判。重叠副本保留追溯，汇总时排除。</p>
+<p><b>推荐依据</b>　形态提示参考明场轮廓支持度、珠心间距及液滴归属。编码采用原包双通道模型建议，并展示同包各暂定群的双通道中位数作比较。同群参考至少需 5 个样本，比较按 asinh 转换后的中位数距离排序。参考统计使用同包初筛后的样本。概率只代表模型归属，建议不会自动保存为人工结果。</p>
+<p><b>③ 处理歧义</b>　先核对液滴边界，再核对其内磁珠。自动归属取珠心所在的唯一滴，触壁或多重归属需复核。无证据时选待定或拒判。测量圆被图像边缘截断时须拒判。重叠副本保留追溯，汇总时排除。</p>
 <p><b>④ 查看分群</b>　自动模式展示原建议，人工模式展示已存判断。对比模式以人工结果为主，未审核时展示原建议。紫色方框表示两者分群不一致。</p><p><b>⑤ 保留进度</b>　在同一浏览器重新打开同一预标注包即可恢复。定期下载 JSON 备份，换设备时先打开对应包，再恢复。旧版 JSON 可在空白 v2 项目中迁入磁珠修订。滴界已重算，旧版液滴审核留在旧包。请避免同时打开多个标注页。</p>
 <button class="primary" id="close">开始使用</button></dialog>
 <dialog id="downloads"><h2>导出到本机</h2><p>JSON 包含整批轮廓、珠心、测量、关联、原图指纹与修订记录，可配合相同预标注包恢复。CSV 用于筛选和统计。JSON 保留全部对象，液滴 CSV 排除误检和旧版不完整滴，磁珠表保留副本。</p><button class="primary" id="json">完整备份 JSON</button> <button id="beads">磁珠 CSV</button> <button id="droplets">液滴 CSV</button> <button id="cancel">关闭</button></dialog>
@@ -191,17 +191,17 @@ function beadAdvice(p,m,f,assign,refs){
  if(assign?.risk)evidence.push(assign.risk+'，请核对归属');
  if(outside)evidence.push('检查失焦或滴间阴影');
  const group=automatic(p),hasGroup=groups.slice(0,6).includes(group);
- if(m.sat.some(Boolean))warnings.push(m.sat.map((v,i)=>v?'ch0'+i+' 饱和 '+v+' 像素':'').filter(Boolean).join('、'));
+
  if(m.truncated)warnings.push('测量圆截断');
  if(p.moved)warnings.push('珠心移动后原分群失效');
- else if(!hasGroup)warnings.push(p.duplicate?'重叠副本未单独分群':'原包未给出 A–F 分群');
+ else if(!hasGroup&&p.duplicate)warnings.push('重叠副本未单独分群');
  if(p.flag&&!p.moved)warnings.push('原模型标记疑难');
  if(Number.isFinite(p.md)&&!p.moved&&p.md>3.717)warnings.push('距群中心较远，马氏距离 '+p.md.toFixed(2));
  if(p.state==='误检'||p.state==='聚集'||p.state==='待定')warnings.push('当前形态为'+p.state);
- const saturated=m.sat.some(Boolean);
+
  const blocked=m.truncated||p.state==='聚集'||p.state==='误检';
- if(saturated&&!blocked)warnings.push('强度可能偏低，可人工选群或拒判');
- const unsure=saturated||shape!=='独立珠'||p.state==='待定'||p.flag||!hasGroup||p.prob!=null&&p.prob<.90;
+
+ const unsure=shape!=='独立珠'||p.state==='待定'||p.flag||!hasGroup||p.prob!=null&&p.prob<.90;
  let code=p.state==='误检'||p.state==='聚集'?'不适用':blocked?'拒判':unsure?(hasGroup?'待复核（'+group+' 群候选）':'待复核'):group+' 群';
  const basis=[];
  if(hasGroup){
@@ -213,11 +213,11 @@ function beadAdvice(p,m,f,assign,refs){
  basis.push('ch00 / ch01　'+format(m.mean));
  const ranked=refs.map(r=>({...r,d:Math.hypot(...r.mean.map((v,i)=>Math.asinh(v)-Math.asinh(m.mean[i])))})).sort((a,b)=>a.d-b.d);
  const ref=ranked.find(r=>r.group===group);
- if(!blocked&&saturated&&!hasGroup&&!p.moved&&!p.state?.includes('待定')&&ranked.length>=2&&shape==='独立珠'){
+ if(!blocked&&!hasGroup&&!p.moved&&p.state!=='待定'&&ranked.length>=2&&shape==='独立珠'&&m.mean.some(v=>v>0)){
   const near=ranked[0];
-  code='人工复核 · 参考 '+near.group+' 群';
+  code='参考 '+near.group+' 群';
   basis.push('双通道最接近 '+near.group+' 群中位数　'+format(near.mean));
-  basis.push('仅按实测强度比较，饱和部分未校正');
+  basis.push('按同包中位数比较，供人工分群参考');
  }
  if(ref)basis.push(group+' 群中位数　'+format(ref.mean));
  if(!blocked&&hasGroup&&ranked.length&&ref&&(p.flag||ranked[0]!==ref)){
@@ -313,7 +313,7 @@ async function field(i,pixels,target,k='points'){
 }
 function setFilters(){
  $('kind').value=kind;
- $('filter').replaceChildren(...(isBead()?['去重候选','未审核','疑难珠','饱和','滴归属风险','初筛风险','未自动分群','分群不一致','人工拒判','待定','已审核','重叠副本','全部观测']:['全部液滴','新增候选','未审核','无珠候选','单珠候选','多珠候选','珠数待定','待定','已审核']).map(t=>new Option(t,t)));
+ $('filter').replaceChildren(...(isBead()?['去重候选','未审核','疑难珠','滴归属风险','初筛风险','未自动分群','分群不一致','人工拒判','待定','已审核','重叠副本','全部观测']:['全部液滴','新增候选','未审核','无珠候选','单珠候选','多珠候选','珠数待定','待定','已审核']).map(t=>new Option(t,t)));
  if(!isBead()&&mode===3)mode=0;
 }
 function refresh(){
@@ -327,7 +327,7 @@ function filterList(){
   switch(s){
    case '未审核':return !p.state;case '已审核':return p.state&&p.state!=='待定';case '待定':return p.state==='待定';
    case '重叠副本':return !!p.duplicate;case '疑难珠':return p.flag&&p.status==='主分析';
-   case '饱和':return metrics.get(p.id).sat.some(Boolean);case '滴归属风险':return !!links.assign.get(p.id)?.risk;
+   case '滴归属风险':return !!links.assign.get(p.id)?.risk;
    case '未自动分群':return !automatic(p);case '分群不一致':return mismatch(p);case '人工拒判':return p.code==='拒判';case '新增候选':return p.new;
    case '初筛风险':return p.status?.includes('未通过');
    case '无珠候选':return links.occupancy.get(p.id).type==='空滴';
@@ -497,14 +497,14 @@ function panel(){
  let l=$('list'),active;
  l.replaceChildren(...queue.map(o=>{
   const b=btn(o.id.replace(/^R1_/,''),()=>jump(o)),s=document.createElement('span');
-  s.textContent=reviewName(o)||(o.duplicate?'副本':o.flag?'疑难':isBead()&&metrics.get(o.id).sat.some(Boolean)?'饱和':'未审');
+  s.textContent=reviewName(o)||(o.duplicate?'副本':o.flag?'疑难':'未审');
   s.className=o.state&&o.state!=='待定'?'good':s.textContent==='未审'?'muted':'risk';b.append(s);
   if(sel===o){active=b;b.className='on'}return b;
  }));
  if(active){const y=active.getBoundingClientRect().top-l.getBoundingClientRect().top;if(y<0||y>l.clientHeight-38)l.scrollTop+=y-l.clientHeight/2}
  txt('title',sel?.id||'没有匹配项');txt('state',reviewName(sel)||'未审核');
  $('review').hidden=!sel;
- for(let id of ['pos','chips','stats','flags','related','occupancy','advice'])$(id).replaceChildren();
+ for(let id of ['pos','chips','stats','flags','related','occupancy','advice','pixelNote'])$(id).replaceChildren();
  if(!sel)return;
  txt('pos','X '+sel.x.toFixed(2)+'　Y '+sel.y.toFixed(2)+' px　·　'+f.px.toFixed(4)+' μm/px');
  [3,0,1,+$('fourth').value].forEach((ch,i)=>{let a=document.createElement('div');a.append(chip(sel,ch),['明场','ch00','ch01',['双荧光','Merge','自定义'][ch-4]][i]);$('chips').append(a)});
@@ -515,15 +515,16 @@ function panel(){
   for(let v of ['原始均值','ch00','ch01','全珠',...m.mean.map(x=>x.toFixed(3)),'亮 20%',...m.top.map(x=>x.toFixed(3))]){
    const el=document.createElement('span');el.textContent=v;$('stats').append(el)
   }
-  if(blind()&&m.sat.some(Boolean))flags.push('饱和 '+m.sat.map((n,i)=>n?'ch0'+i:'').filter(Boolean).join('、'));
+  txt('pixelNote',m.sat.map((n,i)=>n?'ch0'+i+' 饱和 '+n+' 像素':'').filter(Boolean).join(' · '));
   if(blind()&&m.truncated)flags.push('测量圆截断');
   if(l?.risk&&blind())flags.push(l.risk);
   if(sel.duplicate)flags.push('重叠副本 → '+sel.duplicate);
   if(sel.links?.length)flags.push('可能重复 '+sel.links.join('、'));
   
   if(!blind()&&mismatch(sel))flags.push('人工 '+sel.code+' · 原模型 '+automatic(sel)+' · 分群不一致');
-  if(sel.shape&&!sel.moved&&!sel.reshaped&&!m.sat.some(Boolean))flags.push('初筛提示 '+sel.shape);
-  if(sel.status?.includes('未通过')&&!sel.shape)flags.push(sel.status);
+  const otherQC=(sel.shape||'').split(/[、;；|]/).map(t=>t.trim()).filter(t=>t&&!/饱和|saturated/i.test(t)).join('、');
+  if(otherQC&&!sel.moved&&!sel.reshaped)flags.push('初筛提示 '+otherQC);
+  if(sel.status?.includes('未通过')&&!sel.shape&&sel.qc!=='saturated')flags.push(sel.status);
 
   if(sel.moved)flags.push('珠心已修改，原建议失效');
   risk=!!flags.length;
@@ -609,7 +610,7 @@ function scatter(){
  const style=$('plotType').value,human=style==='human',compare=style==='compare',hide=blind();
  const count=queue.filter(mismatch).length;
  txt('plotCount',hide?'已隐藏模型建议':compare?'人工优先 · 分群不一致 '+count+' 项':human?'仅显示已保存的人工判断':'原模型建议 · 暂定群');
- const keys=['○ '+(hide&&!human?'建议已隐藏':human?'未人工分群':'未自动分群'),'○ 橙框 · 饱和','× 人工误检','◇ 人工拒判','◎ 当前选中'];
+ const keys=['○ '+(hide&&!human?'建议已隐藏':human?'未人工分群':'未自动分群'),'× 人工误检','◇ 人工拒判','◎ 当前选中'];
  if(compare&&!hide)keys.push('□ 紫框 · 分群不一致');
  $('plotKey').replaceChildren(...keys.map((t,i)=>{const el=document.createElement('span');el.textContent=t;el.style.color=['#405461','#9b5400','#ac252c','#4e5465','#405461','#8151bd'][i];return el}));
  let palette=['#ffc45e','#61dbbf','#63baff','#ff956b','#e7a6da','#b6baff','#9caebb'];
@@ -637,9 +638,7 @@ function scatter(){
   }else if(p.code==='拒判'){
    ctx.strokeStyle='#c8ced4';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x,y-5);ctx.lineTo(x+5,y);ctx.lineTo(x,y+5);ctx.lineTo(x-5,y);ctx.closePath();ctx.stroke()
   }else dot(x,y,g<0?6:g);
-  if(metrics.get(p.id).sat.some(Boolean)){
-   ctx.strokeStyle='#ff962e';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(x,y,6.6,0,tau);ctx.stroke()
-  }
+
   if(compare&&!hide&&mismatch(p)){
    ctx.strokeStyle='#cd97ff';ctx.lineWidth=2;ctx.strokeRect(x-8,y-8,16,16)
   }
