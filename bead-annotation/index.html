@@ -51,12 +51,27 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 #review{padding:0;border:none}
 @media(max-height:835px) and (min-width:901px){#inspector>*+*,#review>*+*{margin-top:5px}#chips canvas{height:43px}#mini{height:104px}#joint{gap:3px}#shapeHelp{display:none}#inspector{padding:9px 12px}}
 @media(max-width:900px){#right{overflow:visible}#inspector{overflow:visible}#saveBar{position:sticky;bottom:0;z-index:2}#mini{height:160px}}
+
+#fieldNotice{width:min(400px,90vw);padding:22px;border:1px solid #ccdedf;border-radius:15px;color:#193345;box-shadow:0 18px 60px #0f293b30}
+#fieldNotice::backdrop{background:rgba(14,39,54,.34)}
+#fieldNotice h2{font-size:21px;margin:7px 0}
+#fieldNotice p{font-size:14px;line-height:1.6;margin:8px 0 16px;overflow-wrap:anywhere}
+#fieldNotice small{color:#006d68;font-weight:600}
+#fieldNotice .row{justify-content:flex-end;flex-wrap:wrap;gap:8px}
+#fieldNotice button{padding:7px 12px}
+#done.complete{font-weight:650;color:#006d68}
 </style>
-<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 3.1 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
+<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 3.2 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
 <button id="help">操作指南</button><button id="resume">恢复备份</button><button id="export">导出</button><button class="primary" id="open">打开预标注包</button>
 <input type="file" hidden id="file" accept=".beads"><input type="file" hidden id="restore" accept=".json"></header>
 <main><aside id="left"><section><div class="row spread"><h2>视野</h2><small id="num"></small></div><select id="fields" aria-label="选择视野"></select><div class="row spread"><button id="prevF">上一个</button><button id="nextF">下一个</button></div>
 <div id="scheme"></div><button hidden id="importReference">导入分群参考</button><input hidden type="file" id="localReference" accept=".json">
+<dialog id="fieldNotice" aria-labelledby="fieldNoticeTitle" aria-describedby="fieldSummary">
+<small id="fieldLabel"></small>
+<h2 id="fieldNoticeTitle"></h2>
+<p id="fieldSummary"></p>
+<div class="row"><button id="stayHere" autofocus>留在本图</button><button id="fieldRemaining">继续本图</button><button class="primary" id="fieldAdvance">下一视野 →</button></div>
+</dialog>
 <dialog id="referenceChoice"><h3>选择本项目的分群依据</h3><p>不同项目的 A–F 编号可能不同。有固定参考时，请导入与原包配套的分群参考 JSON。旧人工编号将保留，供逐颗核对。</p><p id="referenceError" role="alert" class="risk"></p><button id="pickReference" class="primary">导入分群参考</button> <button id="keepPackage">沿用原包编号</button></dialog><div id="batchProgress"></div><button id="oldReview" hidden></button><div class="muted" id="counts"></div><progress id="progress" value="0" max="1"></progress><p id="done" class="muted"></p><button id="diameters" style="width:100%">液滴直径分布</button></section>
 <section><div class="row spread"><h2>联合审核</h2><small id="length"></small></div><select id="filter"></select><input id="query" placeholder="编号，回车跨视野找" aria-label="搜索编号"><div class="row"><button id="skipNext">下一未审珠</button><button id="priority">疑难珠</button></div></section><div id="list"></div></aside>
 <article><nav id="modes"><button>整图</button><button>逐珠</button><button>图册</button><button>散点图</button><span class="grow"></span><button id="undo">↶ 撤销</button><button id="redo">↷ 重做</button></nav>
@@ -84,7 +99,7 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 <div id="layers"></div><p><label>合并图明场不透明度　<input id="opacity" type="range" min="0" max="100"><output id="alpha"></output></label></p><small>Leica 配色按本批 LUT 设置。ch02 仅供查看，产物检测不适用。</small><div class="risk" id="mixMsg"></div><div class="row spread"><button id="resetMix">重置</button><button id="applyMix" class="primary">显示自定义合并</button></div></dialog>
 <dialog id="distribution"><div class="row spread"><h2>液滴等效直径（μm）</h2><select id="scope"><option value="field">当前视野</option><option value="all">全部视野</option></select></div><p id="diamInfo"></p><div id="hist"></div><p class="muted">按轮廓面积换算。各区间含下限、不含上限。排除误检和已标记的不完整滴，含未审候选。跨视野未去重。</p><button class="primary" id="histClose">关闭</button></dialog>
 <dialog id="guide"><h2>从核对珠心开始</h2>
-<p>珠镜 3.1 支持导入本机分群参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。正常滴界预选「完整」，保存本组时生效。按 S 采纳当前珠建议，按 A–F 指定群，正常珠同时确认独立珠。多珠时逐颗选择，组内齐全即保存并前进。鼠标选群后可手动保存。散点图拖框放大，点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
+<p>珠镜 3.2 支持导入本机分群参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。正常滴界预选「完整」，保存本组时生效。按 S 采纳当前珠建议，按 A–F 指定群，正常珠同时确认独立珠。多珠时逐颗选择，组内齐全即保存并前进。磁珠审完时会提示本图剩余任务。所有组通过审核后显示视野完成，可选择留在本图或进入下一视野。鼠标选群后可手动保存。散点图拖框放大，点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
 <p><b>① 整图查漏</b>　滚轮缩放，拖动平移，双击定位。按 H 隐藏或恢复标注。绿色实线标珠界，蓝线标滴界，黄色虚线为 6 μm 测量圆。补点后切到调整模式，拖中心移动对象，拖顶点贴合明场外缘，方向键微调 0.1 px。修改几何后需重新审核。</p>
 <p><b>② 逐项审核</b>　每个液滴和滴内磁珠共用一个任务。需要修改默认值或滴界有风险时，请手选滴界。空滴请先查漏再按回车。切换同组标签会保留草稿，整组填完后一次保存。未关联的磁珠单独列在同一队列内。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。磁珠按 1–4，液滴按 1–3。A–F 选群，R 拒判，回车保存。原图截断的液滴不纳入，保留其内完整磁珠。空滴也要检查。确认是杂质、背景或阴影时选误检（3），存疑选待定（4）。误检保留记录，可重新判定。</p>
 <p><b>同滴多珠</b>　能分清珠心和边界时，每颗分别选「独立珠」。无法逐颗分开的珠团才选「聚集」。液滴按当前视野内唯一关联的非误检对象自动统计。含聚集时可判为多珠滴，确切珠数留空。待定或归属冲突需复核。审核完整滴和所有关联对象后，候选标记才会消失。空滴仍需查漏。</p>
@@ -423,7 +438,9 @@ function jointPanel(){
  updateTotals();const done=units.filter(unitDone).length;
  txt('counts',f.points.filter(o=>!o.duplicate).length+' 去重候选珠 · '+f.drops.length+' 候选滴');
  txt('length',visibleUnits.length+' 组');
- txt('done','本视野已审 '+done+' / '+units.length+' 组');
+ const complete=units.length>0&&done===units.length;
+ $('done').classList.toggle('complete',complete);
+ txt('done',(complete?'✓ 本视野已完成 ':'本视野已审 ')+done+' / '+units.length+' 组');
  $('progress').max=units.length||1;$('progress').value=done;
  $('undo').disabled=!undos.length;$('redo').disabled=!redos.length;
  const l=$('list');let active;
@@ -515,6 +532,37 @@ function undo(reverse){
   persist(false,group.length);await field(i,pixels,v.after,v.kind);
  });
 }
+// Count the complete field, independently of the active filter and text search.
+function fieldMilestone(){
+ const remaining=units.filter(u=>!unitDone(u));
+ const main=f.points.filter(p=>!p.duplicate);
+ return {remaining,complete:units.length>0&&!remaining.length,
+  beadsDone:main.length>0&&main.every(reviewed),beadCount:main.length};
+}
+function showFieldNotice(status){
+ const n=status.remaining.length,done=units.length-n;
+ const pending=status.remaining.filter(u=>u.items.some(o=>o.state==='待定'||legacy(o))).length;
+ const empty=status.remaining.filter(u=>u.drop&&!u.beads.length&&links.occupancy.get(u.key)?.type==='空滴').length;
+ txt('fieldLabel',f.id+'　·　第 '+(idx+1)+' / '+project.fields.length+' 个视野');
+ txt('fieldNoticeTitle',status.complete?'本视野审核完成':status.beadsDone?'本视野去重磁珠已审完':'本视野还有任务待核对');
+ const details=[empty?'空滴候选 '+empty+' 组':'',pending?'待定或旧编号待核 '+pending+' 组':''].filter(Boolean);
+ txt('fieldSummary',status.complete?'已审核全部 '+done+' 组。'+(idx===project.fields.length-1?'这是最后一个视野。':'')+'建议导出完整 JSON 备份。':
+  (status.beadsDone?'已审 '+status.beadCount+' 个去重磁珠候选。':'')+'本图还剩 '+n+' 组。'+(details.length?details.join('，')+'。':''));
+ $('fieldRemaining').hidden=status.complete;
+ $('fieldAdvance').hidden=idx+1>=project.fields.length;
+ $('fieldNotice').showModal();
+}
+$('stayHere').onclick=()=>$('fieldNotice').close();
+$('fieldRemaining').onclick=()=>{
+ $('fieldNotice').close();
+ $('filter').value='全部任务';$('query').value='';filterList();
+ const u=visibleUnits.find(u=>!unitDone(u));
+ if(u)choose(u.beads.find(p=>!reviewed(p))||u.drop,true);
+};
+$('fieldAdvance').onclick=()=>{
+ $('fieldNotice').close();
+ if(idx+1<project.fields.length)go(idx+1);
+};
 function commit(){
  if(!sel||!activeUnit)return toast('请先选择一组');
  const by=$('reviewer').value.trim();if(!by){toast('请填写审核人代号');$('reviewer').focus();return}
@@ -534,19 +582,27 @@ function commit(){
   events.push({field:idx,kind:bead?'points':'drops',id:o.id,before:o,after,action:'联合审核',by,at});
  }
  if(!events.length){dirty=false;step(1);return}
+ const before=fieldMilestone();
  const keys=visibleUnits.map(a=>a.key),i=keys.indexOf(u.key);
  saveEvents(events);
  const remaining=new Map(visibleUnits.map(v=>[v.key,v]));
  const order=keys.slice(i+1).concat(keys.slice(0,i)).map(k=>remaining.get(k)).filter(Boolean);
  const next=order.find(v=>v.beads.some(p=>!p.state||legacy(p)))||order.find(v=>v.items.some(o=>!o.state))||order[0];
+ const after=fieldMilestone();
+ if((after.complete&&!before.complete)||(after.beadsDone&&!before.beadsDone)){
+  choose(primary(after.complete?(remaining.get(u.key)||visibleUnits[0]):next||visibleUnits[0]),false);
+  showFieldNotice(after);
+  return;
+ }
  if(!$('query').value&&!order.some(v=>v.beads.some(p=>!p.state||legacy(p)))&&['全部任务','有珠液滴','未审核','旧编号待核'].includes($('filter').value)&&u.beads.length){
   const filter=$('filter').value;
   const oldOnly=filter==='旧编号待核';
   const nextField=project.fields.map((_,j)=>(j+idx+1)%project.fields.length).find(i=>i!==idx&&project.fields[i].points.some(p=>!p.duplicate&&(legacy(p)||!oldOnly&&!p.state)&&(filter!=='有珠液滴'||p.drop||!project.studio)));
-  if(nextField!=null){
+  if(nextField!=null&&!after.complete&&!after.beadsDone){
    choose(primary(next||visibleUnits[0]),true);
-   task(async()=>{await field(nextField);$('filter').value=filter;filterList();choose(primary(visibleUnits.find(u=>u.beads.some(p=>legacy(p)||!p.state))||visibleUnits[0]),true)});
-   return
+   showFieldNotice(after);
+   return;
+
   }
  }
  choose(primary(next||visibleUnits[0]),true);
