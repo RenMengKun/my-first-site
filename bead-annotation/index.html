@@ -188,8 +188,14 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 #left section{flex-shrink:0}
 #left #batchProgress,#left #counts{line-height:1.3}
 #joint button{white-space:normal}
+#left #passOrdinary,#left #passedOrdinary{width:100%;font-size:12px}
+#left #passOrdinary{background:#e5f6ef;color:#00645b;border-color:#76b9ad;font-weight:600}
+#left #passedOrdinary{color:#00645b;padding:1px;border:none}
+#signalButtons #unreadable{grid-column:1/-1;padding:3px 4px}
+#signalHint{display:block;color:#80500d;margin:3px 0}
+#signalStats{width:min(640px,95vw)}
 </style>
-<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 4.2 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
+<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 4.3 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
 <button id="help">操作指南</button><button id="resume">恢复备份</button><button id="export">导出</button><button class="primary" id="open">打开预标注包</button>
 <input type="file" hidden id="file" accept=".beads"><input type="file" hidden id="restore" accept=".json"></header>
 <main><aside id="left"><section><div class="row spread"><h2>视野</h2><small id="num"></small></div><select id="fields" aria-label="选择视野"></select><div class="row spread"><button id="prevF">上一个</button><button id="nextF">下一个</button></div>
@@ -201,7 +207,8 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 <div class="row"><button id="stayHere" autofocus>留在本图</button><button id="checkImage">查看整图</button><button id="fixLinks"></button><button id="fieldRemaining">继续本图</button><button id="emptyFromNotice">批量审核空滴</button><button class="primary" id="fieldAdvance">下一视野 →</button></div>
 </dialog>
 <dialog id="referenceChoice"><h3>选择本项目的分群依据</h3><p>不同项目的 A–F 编号可能不同。有固定参考时，请导入与原包配套的分群参考 JSON。旧人工编号将保留，供逐颗核对。</p><p id="referenceError" role="alert" class="risk"></p><button id="pickReference" class="primary">导入分群参考</button> <button id="patchStart">导入补检与参考</button> <button id="keepPackage">沿用原包编号</button> <button id="enableFromChoice">原包编号＋启用 ch02</button></dialog><div id="batchProgress"></div><button id="oldReview" hidden></button><div class="muted" id="counts"></div><progress id="progress" value="0" max="1"></progress><p id="done" class="muted"></p><div id="checks" aria-label="本视野待处理"></div>
-<button id="scanField">本图自动查漏</button><button id="finishField" class="primary" disabled>完成本视野</button><button id="diameters" style="width:100%">液滴直径分布</button></section>
+<button id="scanField">本图自动查漏</button>
+<button id="passOrdinary" hidden></button><button id="passedOrdinary" hidden></button><button id="finishField" class="primary" disabled>完成本视野</button><button id="diameters" style="width:100%">液滴直径分布</button></section>
 <section><div class="row spread"><h2>联合审核</h2><small id="length"></small></div><div class="row"><button id="emptyLaunch">批审空滴</button><button id="addDrops" title="载入本项目的补检与参考 JSON">导入补检</button></div><input hidden type="file" id="patchFile" accept=".json">
 <dialog id="patchChoice"><h3>追加液滴候选</h3><p id="patchCount"></p><p id="patchInfo"></p><p>橙色轮廓需核对。保留原编号和人工记录，重新计算珠滴关联。撤销仅移除本次追加的轮廓。</p><button id="patchCancel">取消</button> <button id="patchOne">仅当前视野</button> <button id="patchAll" class="primary">全部视野</button></dialog><select id="reviewScope" aria-label="审核范围"><option value="field">本视野</option><option value="all">全部视野</option></select>
 <select id="filter" aria-label="联合审核筛选"></select><button id="moreFilter">更多筛选…</button>
@@ -217,7 +224,7 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 <div class="row spread"><h2 id="title"></h2><small id="state"></small></div>
 <div id="joint"></div><section id="signalBox" hidden><div class="row spread"><b>液滴信号 · ch02</b><span id="signalAdvice"></span></div>
 <div id="signalThumbs"></div><div id="signalValues" title="同视野扣背景。详见下方测量数据与判定依据"><span id="signalRaw"></span><strong id="signalNet"></strong><span id="signalZ"></span></div>
-<div id="signalButtons"></div><div id="signalOwner"></div></section>
+<div id="signalButtons"></div><small id="signalHint" hidden></small><div id="signalOwner"></div></section>
 <div id="chips"></div>
 <div id="legacy"></div>
 <section id="review"><div class="row spread"><b id="decision">磁珠形态</b><small id="reviewInfo"></small></div>
@@ -237,13 +244,14 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 <dialog id="distribution"><div class="row spread"><h2>液滴等效直径（μm）</h2><select id="scope"><option value="field">当前视野</option><option value="all">全部视野</option></select></div><p id="diamInfo"></p><div id="hist"></div><p class="muted">按轮廓面积换算。各区间含下限、不含上限。排除误检和已标记的不完整滴，含未审候选。跨视野未去重。</p><button class="primary" id="histClose">关闭</button></dialog>
 <dialog id="signalStats"><div class="row spread"><h2>ch02 · 液滴信号</h2><button id="closeSignals">关闭</button></div>
 <p id="signalTotal"></p><table id="signalTable"></table>
-<p class="muted">单珠阳性率只计完整滴内一颗已确认分群的独立珠，剔除重叠副本、假阳性与待定。多珠滴和空滴单列。液滴类型按当前关联统计，未审滴仍是候选。</p></dialog>
+<p class="muted">单珠阳性率只计完整滴内一颗已确认分群的独立珠，剔除重叠副本、假阳性、待定和无法判断。多珠滴和空滴单列。液滴类型按当前关联统计，未审滴仍是候选。</p></dialog>
 <dialog id="guide"><h2>从核对珠心开始</h2>
-<p><b>ch02 液滴信号</b>　有产物信号的项目请勾选左侧 ch02。P 阳性、N 阴性、X 假阳性、T 待定。S 可同时采纳明确的单珠与滴内信号建议。点击信号图可定位原图。背景按本视野估计，初筛未经对照标定，假阳性需人工判断。混合编码无法归给单珠。无珠高信号及临界滴请逐个核对。</p><p>珠镜 4.2 自动读取包内固定参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。普通滴和补检小滴默认完整。初筛明确阴性时，按回车确认滴界与阴性信号并进入下一组。切换对象不会自动保存。需要修正时可重画当前滴或改选信号。按 S 采纳当前珠建议，按 A–F 指定群，正常珠同时确认独立珠。多珠时逐颗选择，组内齐全即保存并前进。磁珠审完时会提示本图剩余任务。未关联的有效磁珠可先保存分类，再补画液滴或确认滴外、边缘截断。多个滴界交叠时请修正轮廓。全部候选审完后，检查整张图并点击「确认查漏并完成」。旧备份也需要确认。鼠标选群后可手动保存。散点图拖框放大，选择全部视野后点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
+<p><b>ch02 液滴信号</b>　有产物信号的项目请勾选左侧 ch02。P 阳性、N 阴性、X 假阳性、T 待定留待复核，U 无法判断可结束该滴审核并单列统计。测区不足时可以看原图人工判断，此时不计算 ΔI 和 Z。S 可同时采纳明确的单珠与滴内信号建议。点击信号图可定位原图。背景按本视野估计，初筛未经对照标定，假阳性需人工判断。混合编码无法归给单珠。无珠高信号及临界滴请逐个核对。</p><p>珠镜 4.3 自动读取包内固定参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。普通滴和补检小滴默认完整。初筛明确阴性时，按回车确认滴界与阴性信号并进入下一组。切换对象不会自动保存。需要修正时可重画当前滴或改选信号。按 S 采纳当前珠建议，按 A–F 指定群，正常珠同时确认独立珠。多珠时逐颗选择，组内齐全即保存并前进。磁珠审完时会提示本图剩余任务。未关联的有效磁珠可先保存分类，再补画液滴或确认滴外、边缘截断。多个滴界交叠时请修正轮廓。全部候选审完后，检查整张图并点击「确认查漏并完成」。旧备份也需要确认。鼠标选群后可手动保存。散点图拖框放大，选择全部视野后点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
 <p><b>① 整图查漏</b>　滚轮缩放，拖动平移，双击定位。按 H 隐藏或恢复标注。绿色实线标珠界，蓝线标滴界，黄色虚线为 6 μm 测量圆。选「智能补滴 G」后点在滴内，或用「拖拽画圆 O」从滴心拖到滴壁。拖圆心移动，拖圆周调整大小。预览时按 Esc 取消，按回车确认完整滴界，再核对信号。点击「重画当前滴」可保留原编号，确认后需重新审核信号。⌘Z 或 Ctrl+Z 撤销。需要不规则轮廓时用「精细调整」拖动顶点，方向键微调 0.1 px。</p>
 <p><b>② 逐项审核</b>　每个液滴和滴内磁珠共用一个任务。需要修改默认值或滴界需要修正时，可重画当前滴或手选滴界。空滴请先查漏再按回车。切换同组标签会保留草稿，整组填完后一次保存。未关联的磁珠单独列在同一队列内。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。磁珠按 1–4，液滴按 1–3。A–F 选群，R 拒判，回车保存。原图截断的液滴不纳入，保留其内完整磁珠。空滴也要检查。确认是杂质、背景或阴影时选误检（3），存疑选待定（4）。误检保留记录，可重新判定。</p>
 <p><b>本图自动查漏</b>　在本机搜索当前视野的明场滴壁，可取消选择后再追加。点击「补检」逐个确认。补检不代表已审完，整图仍需检查。切换「全部视野」后可按筛选结果选择视野，点击对应视野后返回本图审核。</p><p><b>小滴补检</b>　旧包先导出完整 JSON。使用「导入补检」选择该包配套的补检与参考 JSON，可按当前视野或全批追加。原记录保留，重叠轮廓跳过。橙色为待核小滴，筛选「补检待核」逐个检查明场和 ch02。注意密集区滴间隙。撤销追加会保留分群参考与信号设置。</p>
 <p><b>多颗靠壁</b>　双零仍需核对明场。选择「本滴全部磁珠误检」后可以还原，手动确认滴界和信号后再保存。</p>
+<p><b>一键通过普通空滴</b>　点击左侧按钮处理本视野符合条件的未审空滴，含轮廓可靠的补检滴。启用 ch02 时仅通过初筛明确阴性的空滴。异常信号、疑似漏珠、手动修改及留待核对的对象需另审。可按「撤销」撤回整个批次。已通过的空滴可点击数量回看。最后仍需整图查漏。</p>
 <p><b>批量审核空滴</b>　仅处理当前视野。每页最多 36 滴，切换明场、双荧光和 Merge 检查。点击可疑滴留待复核，再点可取消。按回车确认其余空滴，整批可撤销。点「原图」可单独核对、补珠。通过「空滴待复核」找回暂留及风险对象。</p><p><b>同滴多珠</b>　能分清珠心和边界时，每颗分别选「独立珠」。无法逐颗分开的珠团才选「聚集」。液滴按当前视野内唯一关联的非误检对象自动统计。含聚集时可判为多珠滴，确切珠数留空。待定或归属冲突需复核。审核完整滴和所有关联对象后，候选标记才会消失。空滴仍需查漏。</p>
 <p><b>推荐依据</b>　形态提示参考明场轮廓支持度、珠心间距及液滴归属。已匹配的项目采用本机六群参考，其他包沿用原建议。固定参考按 asinh 转换后的中位数距离排序。过远或两群相近时留待复核。普通包采用原模型建议，群中位数至少需 5 个参考点。概率只代表模型归属，建议不会自动保存为人工结果。</p>
 <p><b>③ 处理歧义</b>　先核对液滴边界，再核对其内磁珠。自动归属取珠心所在的唯一滴，触壁或多重归属需复核。无证据时选待定或拒判。测量圆被图像边缘截断时须拒判。重叠副本保留追溯，汇总时排除。</p>
@@ -602,6 +610,7 @@ function qualityPanel(){
   if(opt&&opt.textContent!==name)opt.textContent=name;
  }
  const box=$('checks');box.replaceChildren();
+ ordinaryPanel();
  for(const [label,name,n] of [
   ['未审珠','磁珠未审',f.points.filter(p=>!reviewed(p)).length],
   ['未审滴','滴界未审',f.drops.filter(d=>!reviewed(d)).length],
@@ -869,7 +878,7 @@ function pickFilter(name){
 }
 function setFilters(){
  const advice=blind()?[]:[...(signalOn?['建议阳性','临界信号','高信号无珠滴']:[]),'编码异常','疑似滴壁误检'];
- extraFilters=['磁珠未审','滴界未审',...(signalOn?['信号需核']:[]),'未审核','补检待核',...advice,...(signalOn?['信号未审','信号待定','阳性','阴性','假阳性','混合编码滴','同编码多珠滴']:[]),'旧编号待核','有珠液滴','未关联磁珠','无珠候选','空滴待复核','单珠候选','多珠候选','珠数待定','新增候选','疑难珠','滴归属风险','初筛风险','未自动分群','分群不一致','人工拒判','待定','重叠副本','已排除'];
+ extraFilters=['磁珠未审','滴界未审',...(signalOn?['信号需核']:[]),'未审核','补检待核',...advice,...(signalOn?['信号未审','信号待定','阳性','阴性','假阳性','无法判断','混合编码滴','同编码多珠滴']:[]),'旧编号待核','有珠液滴','未关联磁珠','一键通过的空滴','无珠候选','空滴待复核','单珠候选','多珠候选','珠数待定','新增候选','疑难珠','滴归属风险','初筛风险','未自动分群','分群不一致','人工拒判','待定','重叠副本','已排除'];
  $('filter').replaceChildren(...commonFilters.map(t=>new Option(t,t)));
 }
 function beadMatch(p,s){
@@ -898,7 +907,8 @@ function unitMatch(u,s){
  switch(s){
  case '信号未审':return d&&!signalValue(d);
  case '信号待定':return d&&signalValue(d)==='待定';
- case '阳性':case '阴性':case '假阳性':return d&&signalValue(d)===s;
+ case '阳性':case '阴性':case '假阳性':case '无法判断':return d&&signalValue(d)===s;
+ case '一键通过的空滴':return autoPassed(u);
  case '混合编码滴':case '同编码多珠滴':return d&&assignSignal(d,u.beads,o,signalValue(d)).category===s;
  case '补检待核':return pendingSupplement(u);
  case '疑似滴壁误检':return !blind()&&wallCluster(u);
@@ -988,6 +998,7 @@ function jointPanel(){
   s.textContent=level;s.className=level==='已审'?'good':level==='未审'?'muted':'risk';
   const small=document.createElement('small');
   small.textContent=u.drop?links.occupancy.get(u.key).desc:u.beads[0].state==='误检'?'误检':u.beads[0].duplicate?'重叠副本':'单独核对';
+  if(autoPassed(u))small.textContent+=' · 一键通过';
   if(signalOn&&u.drop&&liveDrop(u.drop))small.textContent+=' · '+(signalValue(u.drop)||'信号未审');
   b.append(name,s,small);
   if(u===activeUnit){active=b;b.className='on'}return b;
@@ -995,12 +1006,13 @@ function jointPanel(){
  if(active){let y=active.getBoundingClientRect().top-l.getBoundingClientRect().top;if(y<0||y>l.clientHeight-53)l.scrollTop+=y-l.clientHeight/2}
 }
 // Keep suggestions out of the draft, history and progress until the group is committed.
-function boundaryRisk(u){
+function boundaryRisk(u,allowSupplement=false){
  const d=u?.drop;
  if(!d)return '未关联液滴';
  if(d.truncated||d.poly.some(([x,y])=>x<=0||y<=0||x>=f.w-1||y>=f.h-1))return '滴界触及图像边缘';
- if(['supplement','small_ring'].includes(d.source))return '小滴候选，请核对滴壁与间隙';
- if(d.moved||d.reshaped||d.source==='manual'||d.new)return '新增或调整过滴界';
+ const supplemental=['supplement','small_ring'].includes(d.source);
+ if(supplemental&&!allowSupplement)return '小滴候选，请核对滴壁与间隙';
+ if(d.moved||d.reshaped||d.source==='manual'||d.new&&!supplemental)return '新增或调整过滴界';
  if(d.flag||d.risk||(!Number.isFinite(d.support)&&d.source!=='synthetic'&&!project.key.startsWith('practice'))||d.support<.8||!valid(d,f))return '滴界轮廓需核对';
  if(links.occupancy.get(d.id)?.type==='待定'||u.beads.some(p=>links.assign.get(p.id)?.risk))return '滴内归属需核对';
  return '';
@@ -1108,7 +1120,8 @@ function showFieldNotice(status){
  const empty=status.remaining.filter(u=>u.drop&&!u.beads.length&&links.occupancy.get(u.key)?.type==='空滴').length;
  txt('fieldLabel',f.id+'　·　第 '+(idx+1)+' / '+project.fields.length+' 个视野');
  txt('fieldNoticeTitle',status.complete?'本视野审核完成':status.ready?'候选已审完，请检查整图':status.missing.length?'本视野仍有磁珠待关联':status.beadsDone?'本视野去重磁珠已审完':'本视野还有任务待核对');
- const details=[status.missing.length?'待关联磁珠 '+status.missing.length+' 个':'',empty?'空滴候选 '+empty+' 组':'',pending?'待定或旧编号待核 '+pending+' 组':''].filter(Boolean);
+ const signalCount=status.remaining.filter(pendingSignal).length;
+ const details=[signalCount?'信号需核 '+signalCount+' 滴':'',status.missing.length?'待关联磁珠 '+status.missing.length+' 个':'',empty?'空滴候选 '+empty+' 组':'',pending?'待定或旧编号待核 '+pending+' 组':''].filter(Boolean);
  txt('fieldSummary',status.complete?'已审核全部 '+done+' 组。'+(idx===project.fields.length-1?'这是最后一个视野。':'')+'建议导出完整 JSON 备份。':
   status.ready?'请核对是否漏掉空滴或磁珠。检查后点击左侧「确认查漏并完成」。':(status.beadsDone?'已审 '+status.beadCount+' 个去重磁珠候选。':'')+'本图还剩 '+n+' 组。'+(details.length?details.join('，')+'。':''));
  $('fieldRemaining').hidden=status.ready;
@@ -1139,7 +1152,7 @@ function commit(allowSuggested=true){
  const signalToSave=signalDraft||(allowSuggested&&negativeOffer(u));
  if(need&&!signalToSave&&!readDecision(u.drop)){
   signalPanel();$('signalBox').scrollIntoView({block:'nearest'});
-  return toast('请选择液滴信号 · P 阳性 / N 阴性 / X 假阳性 / T 待定');
+  return toast('请选择液滴信号 · P 阳性 / N 阴性 / X 假阳性 / T 待定 / U 无法判断');
  }
  for(const o of u.items){
   const v=pending.get(o)||{state:reviewName(o),code:humanCode(o),note:o.note||''},bead=o!==u.drop;
@@ -1172,7 +1185,7 @@ function commit(allowSuggested=true){
    const rawM=insideSignal(f,raw,u.drop,remaining);
    const prior=change.after.signal;
    const {delta,z,suggestion}=signalMetrics(rawM,prior.background,prior.scale);
-   change.after.signal={...prior,key:rawM.key,median:rawM.med,delta,z,suggestion};
+   change.after.signal={...prior,measurementValid:rawM.valid,key:rawM.key,median:rawM.med,delta,z,suggestion};
   }
  }
  const before=fieldMilestone();
@@ -1736,8 +1749,8 @@ window.addEventListener('pagehide',rememberView);
 
 // ch02 belongs to one droplet. Never transfer a label to a bead event.
 const signalProjectKey=null;
-const signalKeys={P:'阳性',N:'阴性',X:'假阳性',T:'待定'};
-const signalMarks={'阳性':['+','#ff7855'],'阴性':['−','#c1d0d6'],'假阳性':['×','#ffbd36'],'待定':['?','#c794ff']};
+const signalKeys={P:'阳性',N:'阴性',X:'假阳性',T:'待定',U:'无法判断'};
+const signalMarks={'阳性':['+','#ff7855'],'阴性':['−','#c1d0d6'],'假阳性':['×','#ffbd36'],'待定':['?','#c794ff'],'无法判断':['∅','#c8d6e4']};
 let signalOn=false, signalDraft=null,signalMap=new Map();
 const signalCache=new WeakMap();
 const signalPref=p=>'bead-ch02-v1:'+p.key;
@@ -1770,7 +1783,7 @@ function middle(values){
 }
 const signalKey=beads=>beads.map(p=>[p.id,p.x,p.y].join(':')).join('|');
 const savedSignal=(d,ps)=>d.signal&&d.signal.key===signalKey(ps)?d.signal.value:'';
-const finalSignal=value=>['阳性','阴性','假阳性'].includes(value);
+const finalSignal=value=>['阳性','阴性','假阳性','无法判断'].includes(value);
 function insideSignal(g,pixels,d,beads){
  const key=signalKey(beads);
  const prev=signalCache.get(d);
@@ -1809,7 +1822,7 @@ function signalField(g,pixels,a){
   if((!['supplement','small_ring'].includes(d.source)||d.state==='完整')&&m.valid&&d.state!=='待定'&&!d.truncated&&!(d.support<.8)){
    base.push(m.med);
    // Audit only. Do not feed human outcomes back into predictions or training features.
-   if(d.state==='完整'&&savedSignal(d,beads)==='阴性')negatives.push(m.med);
+   if(d.state==='完整'&&d.signal?.source!=='auto_empty'&&savedSignal(d,beads)==='阴性')negatives.push(m.med);
   }
  }
  const bg=base.length>=20?middle(base):null;
@@ -1825,24 +1838,25 @@ const signalValue=(d,map=signalMap)=>signalOn&&d?.signal&&d.signal.key===map.get
 const needsSignal=u=>signalOn&&u?.drop&&liveDrop(u.drop)&&!finalSignal(signalValue(u.drop));
 const readDecision=d=>signalDraft?.value||signalValue(d);
 function decision(value,source,m){
- return {value,source,key:m.key,median:m.med,background:m.bg,delta:m.delta,scale:m.scale,z:m.z,backgroundCount:m.reference.count,suggestion:m.suggestion};
+ return {value,source,measurementValid:m.valid,key:m.key,median:m.med,background:m.bg,delta:m.delta,scale:m.scale,z:m.z,backgroundCount:m.reference.count,suggestion:m.suggestion};
 }
 function draftSignal(value,source='manual'){
  const d=activeUnit?.drop,m=signalMap.get(d?.id);
  if(!signalOn||!d||!m||!liveDrop(d)||!liveDrop(boundaryChoice(activeUnit)))return;
- if(!m.valid&&value!=='待定')return toast('有效测区不足，请核对滴界或选待定');
+ if(!m.valid&&source!=='manual')return;
  signalDraft=decision(value,source,m);dirty=true;choices();signalPanel();
 }
 function assignSignal(d,ps,occ,value){
  const beads=ps.filter(p=>p.state!=='误检');
  const codes=beads.map(p=>reviewName(p)==='独立珠'&&letters.includes(humanCode(p))?p.code:'?');
  const composition=codes.slice().sort().join(' + ')||'无珠';
- const uncertain=!liveDrop(d)||occ?.type==='待定'||beads.some(p=>['待定','聚集'].includes(p.state));
- const category=!liveDrop(d)?'已排除':uncertain?'归属待核':!beads.length?'空滴':beads.length===1?'单珠滴':
+ const aggregate=beads.some(p=>p.state==='聚集');
+ const uncertain=!liveDrop(d)||occ?.type==='待定'||beads.some(p=>p.state==='待定');
+ const category=!liveDrop(d)?'已排除':uncertain?'归属待核':aggregate?'多珠滴含聚集':!beads.length?'空滴':beads.length===1?'单珠滴':
     codes.includes('?')?'多珠编码待核':new Set(codes).size===1?'同编码多珠滴':'混合编码滴';
- const group=!uncertain&&codes.length&&!codes.includes('?')&&new Set(codes).size===1?codes[0]:'';
+ const group=!uncertain&&!aggregate&&codes.length&&!codes.includes('?')&&new Set(codes).size===1?codes[0]:'';
  const eligible=!!group&&d.state==='完整'&&category==='单珠滴'&&!beads[0].duplicate&&['阳性','阴性'].includes(value);
- const owner=!group?'无法归属':codes.length>1?group+' 类，无法定位单珠':group+' 类';
+ const owner=value==='无法判断'?'信号未归属':!group?'无法归属':codes.length>1?group+' 类，无法定位单珠':group+' 类';
  return {composition,category,owner,eligible,group:eligible?group:''};
 }
 // A suggestion remains outside the draft and project until the reviewer saves.
@@ -1850,7 +1864,7 @@ function negativeOffer(u){
  const d=u?.drop;
  if(!signalOn||!d||blind()||signalDraft||d.signal||!liveDrop(d)||boundaryChoice(u).state!=='完整')return null;
  const m=signalMap.get(d.id);
- if(!m?.valid||m.bg==null||m.spot||m.suggestion!=='阴性'||u.occupancy?.type==='待定')return null;
+ if(!m?.valid||m.bg==null||m.spot||(!u.beads.length&&hasLocalSpot(d,m))||m.suggestion!=='阴性'||u.occupancy?.type==='待定')return null;
  // Removing a bead changes the pixels used for ch02.
  if(u.beads.some(p=>(p===sel?draft:pending.get(p))?.state==='误检'))return null;
  return decision('阴性','accepted',m);
@@ -1863,18 +1877,23 @@ function signalPanel(){
  $('signalBasis').hidden=box.hidden;
  if(box.hidden)return;
  const val=readDecision(d),fmt=v=>v==null?'—':v.toFixed(1);
- txt('signalAdvice',offer?'推荐阴性 · 回车保存':blind()?'已隐藏建议':!m.valid?'测区不足':m.bg==null?'背景样本不足':m.spot?'局部亮点 · 复核':m.suggestion?'初筛 '+m.suggestion:'请复核');
+ txt('signalAdvice',offer?'推荐阴性 · 回车保存':blind()?'已隐藏建议':!m.valid?'测区不足 · 可人工判读':m.bg==null?'背景样本不足':(m.spot||!u.beads.length&&m.suggestion==='阴性'&&hasLocalSpot(d,m))?'局部亮点 · 复核':m.suggestion?'初筛 '+m.suggestion:'请复核');
  txt('signalRaw','滴内 '+fmt(m.med)+'　背景 '+fmt(m.bg));
  txt('signalNet','净信号 ΔI '+fmt(m.delta));
  txt('signalZ','稳健 Z '+(m.z==null?'—':m.z.toFixed(2)));
  const ref=m.reference;
  txt('signalBasis','背景取本视野 '+ref.count+' 个合格液滴的中位数，至少需 20 个。净信号 ΔI = 滴内中位数 − 背景。稳健 Z = ΔI ÷ 波动尺度（'+(m.scale==null?'—':m.scale.toFixed(3))+'）。'+
-  (blind()?'':'已审阴性 '+ref.negativeCount+' 滴'+(ref.negativeMedian==null?'，不足 20 滴。':'，中位数 '+fmt(ref.negativeMedian)+'，仅供核对背景。')));
+  (blind()?'':'复核阴性 '+ref.negativeCount+' 滴'+(ref.negativeMedian==null?'，不足 20 滴。':'，中位数 '+fmt(ref.negativeMedian)+'，仅供核对背景。')));
  $('signalButtons').replaceChildren(...Object.entries(signalKeys).map(([key,value])=>{
   const b=btn(value+' '+key,()=>draftSignal(value));
   if(offer&&value==='阴性'){b.className='suggested';b.title='回车采纳阴性，保存前可改选其他信号'}
-  b.disabled=!m.valid&&value!=='待定';b.classList.toggle('on',val===value);b.setAttribute('aria-pressed',String(val===value));return b
+  if(key==='U'){b.id='unreadable';b.title='保存为无法判断，可完成审核，不计入单珠阳性率'}
+  if(key==='T')b.title='暂时搁置，仍需复核';
+  b.classList.toggle('on',val===value);b.setAttribute('aria-pressed',String(val===value));return b
  }));
+ const hint=$('signalHint');
+ hint.textContent=val==='待定'?'待定仍需复核。若无法判读，选「无法判断」后保存。':val==='无法判断'?'保存后可完成审核，不计入单珠阳性率。':!m.valid?'请看原图判断。测区不足，ΔI 和 Z 留空。':d.signal?.source==='auto_empty'&&!signalDraft?'普通空滴 · 一键通过':'';
+ hint.hidden=!hint.textContent;
  const ps=u.beads.map(p=>({...p,...(p===sel?draft:pending.get(p))}));
  const info=assignSignal({...d,state:boundaryChoice(u).state},ps,links.occupancy.get(d.id),val);
  txt('signalOwner',(info.composition.includes('?')?'编码待核':info.composition)+' · '+info.category+' · '+info.owner+(info.eligible?' · 纳入单珠统计':' · 不纳入单珠统计'));
@@ -1903,8 +1922,8 @@ function tallySignals(fields=project.fields){
    const ps=a.members.get(d.id).map(id=>by.get(id));
    const value=savedSignal(d,ps);
    const info=assignSignal(d,ps,a.occupancy.get(d.id),value);
-   if(!types.has(info.category))types.set(info.category,[0,0,0,0,0]);
-   types.get(info.category)[['阳性','阴性','假阳性','待定',''].indexOf(value)]++;total++;
+   if(!types.has(info.category))types.set(info.category,[0,0,0,0,0,0]);
+   types.get(info.category)[['阳性','阴性','假阳性','待定','','无法判断'].indexOf(value)]++;total++;
    if(info.eligible)tally[info.group][value==='阳性'?0:1]++;
   }
  }
@@ -1914,7 +1933,7 @@ function summaryRows(fields){
  const {tally,types,total}=tallySignals(fields);
  const rows=[['单珠暂定群','阳性','阴性','分母','阳性率']];
  for(const [l,[p,n]] of Object.entries(tally))rows.push([l,p,n,p+n,p+n?(100*p/(p+n)).toFixed(2)+'%':'—']);
- rows.push(['液滴类型','阳性','阴性','假阳性','待定','未审']);
+ rows.push(['液滴类型','阳性','阴性','假阳性','待定','未审','无法判断']);
  for(const [t,counts] of types)rows.push([t,...counts]);
  return {rows,total};
 }
@@ -1967,7 +1986,7 @@ function emptyCandidate(u){
 function emptyReason(u){
  const d=u.drop;
  if(d.state)return d.signal?.value==='待定'?'信号待定':'已审滴界或待定';
- if(signalOn&&(blind()||signalMap.get(d.id)?.suggestion!=='阴性'||signalValue(d)))return 'ch02 需单独复核';
+ if(signalOn&&(blind()||signalMap.get(d.id)?.suggestion!=='阴性'||signalValue(d)||hasLocalSpot(d,signalMap.get(d.id))))return 'ch02 需单独复核';
  if(links.occupancy.get(d.id)?.type!=='空滴')return '归属需核对';
  return boundaryRisk(u)||emptySignal(d);
 }
@@ -2000,7 +2019,7 @@ function emptyStats(){
  $('emptySubmit').hidden=!s.items.length;
  $('emptyReview').disabled=!manual;
  const last=undos.at(-1)?.[0];
- $('emptyUndo').disabled=last?.field!==idx||last.action!=='批量审核空滴';
+ $('emptyUndo').disabled=last?.field!==idx||!['批量审核空滴','一键通过普通空滴'].includes(last.action);
 }
 function paintEmpty(){
  const s=emptySession,ids=s.pageIDs.slice(s.page*emptySize,(s.page+1)*emptySize);
@@ -2083,6 +2102,7 @@ async function commitEmpty(){
 }
 $('emptyLaunch').onclick=$('emptyFromNotice').onclick=openEmpty;
 $('emptyClose').onclick=()=>{if(!emptySession.saving)emptyDialog.close()};
+emptyDialog.onclose=()=>ordinaryPanel();
 emptyDialog.oncancel=e=>{if(emptySession.saving)e.preventDefault()};
 $('emptyReview').onclick=()=>{if(!emptySession.saving)locateEmpty(null)};
 $('emptyUndo').onclick=()=>{
@@ -2100,6 +2120,94 @@ emptyDialog.onkeydown=e=>{
  if(e.repeat)return;
  if(e.target===$('emptyBy')){$('emptyHeading').tabIndex=-1;$('emptyHeading').focus();return}
  commitEmpty();
+};
+
+// Re-evaluate the current field only. Keep the 36-tile manual review available.
+function autoPassed(u){
+ const d=u?.drop;
+ return !!d&&d.state==='完整'&&d.boundarySource==='auto_empty'&&u.occupancy?.type==='空滴'&&
+  (!signalOn||d.signal?.source==='auto_empty'&&signalValue(d)==='阴性');
+}
+const ordinaryGeometry=new WeakMap();
+function clearEmptyOutline(u){
+ const d=u.drop;
+ if(ordinaryGeometry.has(d))return ordinaryGeometry.get(d);
+ const supplemental=['supplement','small_ring'].includes(d.source);
+ const clean=!boundaryRisk(u,true)&&(!supplemental||d.support>=.85)&&!emptySignal(d);
+ ordinaryGeometry.set(d,clean);
+ return clean;
+}
+// A compact bright spot may occupy less than 5% of the core and escape
+// the percentile check. Route it to visual review before bulk acceptance.
+const corePeak=new WeakMap();
+function localSignalPeak(d){
+ if(corePeak.has(d))return corePeak.get(d);
+ const x=Math.round(d.x),y=Math.round(d.y),r=Math.floor(.8*edgeDist(d,d.poly))-1;
+ let peak=0;
+ for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){
+  if(i*i+j*j>r*r)continue;
+  const k=2*f.w*f.h+(y+j)*f.w+x+i;
+  const avg=(raw[k]+raw[k-1]+raw[k+1]+raw[k-f.w]+raw[k+f.w])/5;
+  peak=Math.max(peak,avg);
+ }
+ corePeak.set(d,peak);return peak;
+}
+function hasLocalSpot(d,m){
+ return m?.spot||m?.valid&&m.scale>0&&localSignalPeak(d)-m.med>Math.max(15,6*m.scale);
+}
+function ordinaryDrops(){
+ if(blind())return [];
+ let hold;
+ try{hold=new Set(JSON.parse(localStorage.getItem(emptyDraftKey())||'[]'))}catch{return []}
+ const loose=f.points.filter(p=>p.state!=='误检'&&!links.assign.get(p.id)?.id);
+ return units.filter(u=>{
+  const d=u.drop;
+  if(!d||u.beads.length||u.occupancy.type!=='空滴'||d.state||d.signal||d.note||d.by||d.boundarySource||hold.has(d.id))return false;
+  if(signalOn){
+   const m=signalMap.get(d.id);
+   if(!m?.valid||m.bg==null||hasLocalSpot(d,m)||m.suggestion!=='阴性')return false;
+  }
+  if(!clearEmptyOutline(u))return false;
+  if(loose.length){
+   const [l,t,r,b]=bounds(d),margin=3/f.px;
+   if(loose.some(p=>p.x>=l-margin&&p.x<=r+margin&&p.y>=t-margin&&p.y<=b+margin&&edgeDist(p,d.poly)<=margin))return false;
+  }
+  return true;
+ }).map(u=>u.drop);
+}
+function ordinaryPanel(){
+ const n=ordinaryDrops().length,passed=units.filter(autoPassed).length;
+ $('passOrdinary').hidden=!n;
+ txt('passOrdinary','一键通过普通空滴 · '+n);
+ $('passOrdinary').title='仅本图，包含可靠补检滴。'+(signalOn?'仅通过初筛阴性空滴。':'只确认滴界。')+'可整批撤销。';
+ $('passedOrdinary').hidden=!passed;
+ txt('passedOrdinary','查看已一键通过的 '+passed+' 滴');
+}
+$('passedOrdinary').onclick=()=>{if(okLeave())selectLocal('一键通过的空滴')};
+$('passOrdinary').onclick=()=>{
+ if(dirty||busy||unsaved)return toast('请先保存当前组');
+ const by=$('reviewer').value.trim();
+ if(!by){$('reviewer').focus();return toast('请填写审核人代号')}
+ const drops=ordinaryDrops();
+ if(!drops.length){ordinaryPanel();return toast('本图没有符合条件的普通空滴')}
+ const remaining=units.filter(emptyCandidate).length-drops.length;
+ if(!confirm(f.id+' · 仅本视野，忽略列表筛选。\n通过 '+drops.length+' 个普通空滴，记录为'+(signalOn?'完整、阴性':'完整，ch02 不适用')+'。另有 '+remaining+' 个无关联珠的候选需核对。\n将单独记录一键通过来源，可整批撤销。请保留整图查漏。'))return;
+ task(async()=>{
+  const at=new Date().toISOString(),emptyBatchId=crypto.randomUUID();
+  const events=drops.map(d=>{
+   const after={...d,state:'完整',reviewScheme:refSet,by,at,boundarySource:'auto_empty',emptyBatchId};
+   if(signalOn)after.signal={...decision('阴性','auto_empty',signalMap.get(d.id)),by,at};
+   return {field:idx,kind:'drops',id:d.id,before:d,after,by,at,action:'一键通过普通空滴'};
+  });
+  await storeLog(project.key,log.concat(events),false,events.length);
+  for(const e of events){apply(project,e);log.push(e)}
+  undos.push(events);redos=[];txt('saved','已存本机 · '+log.length+' 次修订');
+  refresh();
+  const status=fieldMilestone();
+  if(status.ready){choose(primary(visibleUnits[0]));showFieldNotice(status)}
+  else selectLocal('未完成');
+  toast('本图已通过 '+events.length+' 个普通空滴，可整批撤销');
+ });
 };
 
 // Evaluate the entire field, regardless of the visible queue. Reuse the
@@ -2557,7 +2665,7 @@ async function output(type,scope,indices){
      else{
       const m=sm.get(o.id),value=signalValue(o,sm),info=assignSignal(o,ids.map(id=>byID.get(id)),occ,value);
       Object.assign(v,{ch02_bg_method:result.signal_correction.method,ch02_bg_count:m?.reference.count,ch02_mad:m?.reference.mad,ch02_scale:m?.scale,ch02_z:m?.z});
-      Object.assign(v,{ch02:liveDrop(o)?value||'未审核':'不适用',signal_source:value?o.signal.source:'',ch02_median:m?.med,ch02_mean:m?.mean,ch02_background:m?.bg,ch02_delta:m?.delta,ch02_pixels:m?.n,ch02_suggestion:m?.suggestion,composition:info.composition,signal_category:info.category,signal_owner:info.owner,single_eligible:info.eligible,single_group:info.group});
+      Object.assign(v,{ch02:liveDrop(o)?value||'未审核':'不适用',signal_source:value?o.signal.source:'',ch02_median:m?.med,ch02_mean:m?.mean,ch02_background:m?.bg,ch02_delta:m?.delta,ch02_pixels:m?.n,ch02_measurement_valid:m?.valid,ch02_quality:m?.valid===false?'测区不足':'',ch02_suggestion:m?.suggestion,composition:info.composition,signal_category:info.category,signal_owner:info.owner,single_eligible:info.eligible,single_group:info.group});
      }
     }
     if(type!=='json'&&!b&&!liveDrop(o))continue;
