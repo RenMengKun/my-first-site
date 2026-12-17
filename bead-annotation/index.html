@@ -41,7 +41,7 @@
 #legacy:not(:empty){background:#fff0d6;color:#854807;padding:7px;font-size:13px;border-radius:5px}
 #legacy:empty,#related:empty,#shapeHelp:empty{display:none}
 #chips canvas{max-height:64px;object-fit:contain}
-#joint .suggested{color:#00645b;background:#e0f5ee;border:1px dashed #188578;font-weight:600}
+#joint .suggested,#signalButtons .suggested{color:#00645b;background:#e0f5ee;border:1px dashed #188578;font-weight:600}
 #joint{padding:5px 7px}#joint button{padding:4px 6px}
 #shapeHelp{font-size:11px;line-height:1.4}
 #basis,details{font-size:12px;color:#486171}
@@ -239,9 +239,9 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 <p id="signalTotal"></p><table id="signalTable"></table>
 <p class="muted">单珠阳性率只计完整滴内一颗已确认分群的独立珠，剔除重叠副本、假阳性与待定。多珠滴和空滴单列。液滴类型按当前关联统计，未审滴仍是候选。</p></dialog>
 <dialog id="guide"><h2>从核对珠心开始</h2>
-<p><b>ch02 液滴信号</b>　有产物信号的项目请勾选左侧 ch02。P 阳性、N 阴性、X 假阳性、T 待定。S 可同时采纳明确的单珠与滴内信号建议。点击信号图可定位原图。背景按本视野估计，初筛未经对照标定，假阳性需人工判断。混合编码无法归给单珠。无珠高信号及临界滴请逐个核对。</p><p>珠镜 4.2 自动读取包内固定参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。正常滴界预选「完整」，保存本组时生效。按 S 采纳当前珠建议，按 A–F 指定群，正常珠同时确认独立珠。多珠时逐颗选择，组内齐全即保存并前进。磁珠审完时会提示本图剩余任务。未关联的有效磁珠可先保存分类，再补画液滴或确认滴外、边缘截断。多个滴界交叠时请修正轮廓。全部候选审完后，检查整张图并点击「确认查漏并完成」。旧备份也需要确认。鼠标选群后可手动保存。散点图拖框放大，选择全部视野后点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
+<p><b>ch02 液滴信号</b>　有产物信号的项目请勾选左侧 ch02。P 阳性、N 阴性、X 假阳性、T 待定。S 可同时采纳明确的单珠与滴内信号建议。点击信号图可定位原图。背景按本视野估计，初筛未经对照标定，假阳性需人工判断。混合编码无法归给单珠。无珠高信号及临界滴请逐个核对。</p><p>珠镜 4.2 自动读取包内固定参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。普通滴和补检小滴默认完整。初筛明确阴性时，按回车确认滴界与阴性信号并进入下一组。切换对象不会自动保存。需要修正时可重画当前滴或改选信号。按 S 采纳当前珠建议，按 A–F 指定群，正常珠同时确认独立珠。多珠时逐颗选择，组内齐全即保存并前进。磁珠审完时会提示本图剩余任务。未关联的有效磁珠可先保存分类，再补画液滴或确认滴外、边缘截断。多个滴界交叠时请修正轮廓。全部候选审完后，检查整张图并点击「确认查漏并完成」。旧备份也需要确认。鼠标选群后可手动保存。散点图拖框放大，选择全部视野后点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
 <p><b>① 整图查漏</b>　滚轮缩放，拖动平移，双击定位。按 H 隐藏或恢复标注。绿色实线标珠界，蓝线标滴界，黄色虚线为 6 μm 测量圆。选「智能补滴 G」后点在滴内，或用「拖拽画圆 O」从滴心拖到滴壁。拖圆心移动，拖圆周调整大小。预览时按 Esc 取消，按回车确认完整滴界，再核对信号。点击「重画当前滴」可保留原编号，确认后需重新审核信号。⌘Z 或 Ctrl+Z 撤销。需要不规则轮廓时用「精细调整」拖动顶点，方向键微调 0.1 px。</p>
-<p><b>② 逐项审核</b>　每个液滴和滴内磁珠共用一个任务。需要修改默认值或滴界有风险时，请手选滴界。空滴请先查漏再按回车。切换同组标签会保留草稿，整组填完后一次保存。未关联的磁珠单独列在同一队列内。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。磁珠按 1–4，液滴按 1–3。A–F 选群，R 拒判，回车保存。原图截断的液滴不纳入，保留其内完整磁珠。空滴也要检查。确认是杂质、背景或阴影时选误检（3），存疑选待定（4）。误检保留记录，可重新判定。</p>
+<p><b>② 逐项审核</b>　每个液滴和滴内磁珠共用一个任务。需要修改默认值或滴界需要修正时，可重画当前滴或手选滴界。空滴请先查漏再按回车。切换同组标签会保留草稿，整组填完后一次保存。未关联的磁珠单独列在同一队列内。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。磁珠按 1–4，液滴按 1–3。A–F 选群，R 拒判，回车保存。原图截断的液滴不纳入，保留其内完整磁珠。空滴也要检查。确认是杂质、背景或阴影时选误检（3），存疑选待定（4）。误检保留记录，可重新判定。</p>
 <p><b>本图自动查漏</b>　在本机搜索当前视野的明场滴壁，可取消选择后再追加。点击「补检」逐个确认。补检不代表已审完，整图仍需检查。切换「全部视野」后可按筛选结果选择视野，点击对应视野后返回本图审核。</p><p><b>小滴补检</b>　旧包先导出完整 JSON。使用「导入补检」选择该包配套的补检与参考 JSON，可按当前视野或全批追加。原记录保留，重叠轮廓跳过。橙色为待核小滴，筛选「补检待核」逐个检查明场和 ch02。注意密集区滴间隙。撤销追加会保留分群参考与信号设置。</p>
 <p><b>多颗靠壁</b>　双零仍需核对明场。选择「本滴全部磁珠误检」后可以还原，手动确认滴界和信号后再保存。</p>
 <p><b>批量审核空滴</b>　仅处理当前视野。每页最多 36 滴，切换明场、双荧光和 Merge 检查。点击可疑滴留待复核，再点可取消。按回车确认其余空滴，整批可撤销。点「原图」可单独核对、补珠。通过「空滴待复核」找回暂留及风险对象。</p><p><b>同滴多珠</b>　能分清珠心和边界时，每颗分别选「独立珠」。无法逐颗分开的珠团才选「聚集」。液滴按当前视野内唯一关联的非误检对象自动统计。含聚集时可判为多珠滴，确切珠数留空。待定或归属冲突需复核。审核完整滴和所有关联对象后，候选标记才会消失。空滴仍需查漏。</p>
@@ -1010,8 +1010,10 @@ function boundaryChoice(u){
  if(!d)return {state:''};
  const state=(sel===d?draft.state:pending.get(d)?.state)||d.state;
  if(state)return {state};
- const risk=boundaryRisk(u)||(emptyCandidate(u)&&emptySignal(d));
- return risk?{state:'',risk}:{state:'完整',suggested:true};
+ // A reviewer sees each candidate here. Batch approval retains the stricter boundaryRisk checks.
+ if(d.truncated||d.poly.some(([x,y])=>x<=0||y<=0||x>=f.w-1||y>=f.h-1))return {state:'',risk:'滴界触及图像边缘'};
+ if(!valid(d,f))return {state:'',risk:'滴界轮廓无效'};
+ return {state:'完整',suggested:true};
 }
 let falseDraft=null;
 function toggleFalse(){
@@ -1046,7 +1048,8 @@ function jointControls(){
    b.setAttribute('aria-pressed',String(state===choice.state));line.append(b);
   }
   box.append(line);
-  if(emptyCandidate(u)&&!choice.risk&&emptyReason(u)){const msg=document.createElement('small');msg.className='risk';msg.textContent=emptyReason(u)+'，请核对原图';box.append(msg)}
+  const warning=emptyCandidate(u)&&!choice.risk&&(u.occupancy?.type==='待定'?'滴内归属需核对':emptySignal(d));
+  if(warning){const msg=document.createElement('small');msg.className='risk';msg.textContent=warning+'，请核对原图';box.append(msg)}
   if(choice.risk){const msg=document.createElement('small');msg.className='risk';msg.textContent=choice.risk+'，请手选滴界';box.append(msg)}
  }
  const row=document.createElement('div');row.className='row';
@@ -1064,7 +1067,7 @@ function jointControls(){
  }
  box.append(row);
  if(!d)linkControls(box,u);
- txt('commit',d?'保存本组并下一组　↵':'保存并下一组　↵');
+
 }
 function saveEvents(events){
  for(const e of events){apply(project,e);log.push(e)}
@@ -1127,13 +1130,14 @@ $('fieldAdvance').onclick=()=>{
  $('fieldNotice').close();
  if(idx+1<project.fields.length)go(idx+1);
 };
-function commit(){
+function commit(allowSuggested=true){
  if(!sel||!activeUnit)return toast('请先选择一组');
  const by=$('reviewer').value.trim();if(!by){toast('请填写审核人代号');$('reviewer').focus();return}
  stash();
  const u=activeUnit,events=[],at=new Date().toISOString(),boundary=boundaryChoice(u);
  const need=signalOn&&u.drop&&liveDrop(boundary)&&boundary.state;
- if(need&&!readDecision(u.drop)){
+ const signalToSave=signalDraft||(allowSuggested&&negativeOffer(u));
+ if(need&&!signalToSave&&!readDecision(u.drop)){
   signalPanel();$('signalBox').scrollIntoView({block:'nearest'});
   return toast('请选择液滴信号 · P 阳性 / N 阴性 / X 假阳性 / T 待定');
  }
@@ -1145,12 +1149,12 @@ function commit(){
    if(bead)choose(o,true,true);
    return toast(!bead?'请先在上方核对滴界':!v.state?'请判断本组第 '+(1+u.beads.indexOf(o))+' 颗珠的形态':!v.code?'请选择人工群或拒判':'测量圆截断，请选择拒判');
   }
-  if(!pending.has(o)&&!useDefault&&!(!bead&&signalDraft))continue;
+  if(!pending.has(o)&&!useDefault&&!(!bead&&signalToSave))continue;
   const after={...o,reviewScheme:refSet,state,code:single?v.code:'',note:v.note,by,at};
   if(bead&&(!['独立珠','聚集'].includes(state)||u.drop))delete after.linkException;
   if(!bead&&signalOn){
    if(!liveDrop(after))delete after.signal;
-   else if(signalDraft)after.signal={...signalDraft,at,by};
+   else if(signalToSave)after.signal={...signalToSave,at,by};
   }
   if(!bead&&v.boundarySource==='manual')delete after.emptyBatchId;
   if(!bead)after.boundarySource=useDefault?'group_default':v.boundarySource||o.boundarySource||'legacy';
@@ -1543,7 +1547,8 @@ function reviewAdvice(p,m,l){
 }
 function quickReady(){
  if(!sel||!isBead()||legacy(sel)||sel.state||sel.flag||sel.duplicate||sel.links?.length||sel.moved||sel.reshaped||metrics.get(sel.id).truncated||links.assign.get(sel.id)?.risk)return false;
- if(draft.state&&draft.state!=='独立珠'||draft.code||boundaryChoice(activeUnit).state!=='完整')return false;
+ const boundary=boundaryChoice(activeUnit);
+ if(draft.state&&draft.state!=='独立珠'||draft.code||boundary.state!=='完整'||boundary.suggested&&boundaryRisk(activeUnit))return false;
  if(project.key.startsWith('practice'))return true;
  return beadAdvice(sel,metrics.get(sel.id),f,links.assign.get(sel.id),[]).shape==='独立珠';
 }
@@ -1557,7 +1562,7 @@ function quickClassify(code){
  }
  if(!$('reviewer').value.trim()){toast('请填写审核人代号');$('reviewer').focus();return}
  draft.state='独立珠';draft.code=code;dirty=true;
- commit();
+ commit(false);
 }
 function adopt(){
  if(!canAdopt())return toast(blind()?'盲审时请手选分群':'当前珠需手动核对');
@@ -1840,13 +1845,25 @@ function assignSignal(d,ps,occ,value){
  const owner=!group?'无法归属':codes.length>1?group+' 类，无法定位单珠':group+' 类';
  return {composition,category,owner,eligible,group:eligible?group:''};
 }
+// A suggestion remains outside the draft and project until the reviewer saves.
+function negativeOffer(u){
+ const d=u?.drop;
+ if(!signalOn||!d||blind()||signalDraft||d.signal||!liveDrop(d)||boundaryChoice(u).state!=='完整')return null;
+ const m=signalMap.get(d.id);
+ if(!m?.valid||m.bg==null||m.spot||m.suggestion!=='阴性'||u.occupancy?.type==='待定')return null;
+ // Removing a bead changes the pixels used for ch02.
+ if(u.beads.some(p=>(p===sel?draft:pending.get(p))?.state==='误检'))return null;
+ return decision('阴性','accepted',m);
+}
 function signalPanel(){
  const u=activeUnit,d=u?.drop,box=$('signalBox'),m=signalMap.get(d?.id);
+ const offer=negativeOffer(u);
+ txt('commit',offer?(u.beads.length?'保存本组 · 阴性 ↵':'保存完整＋阴性并下一组 ↵'):d?'保存本组并下一组　↵':'保存并下一组　↵');
  box.hidden=!signalOn||!d||!m||!liveDrop(boundaryChoice(u));
  $('signalBasis').hidden=box.hidden;
  if(box.hidden)return;
  const val=readDecision(d),fmt=v=>v==null?'—':v.toFixed(1);
- txt('signalAdvice',blind()?'已隐藏建议':!m.valid?'测区不足':m.bg==null?'背景样本不足':m.spot?'局部亮点 · 复核':m.suggestion?'初筛 '+m.suggestion:'请复核');
+ txt('signalAdvice',offer?'推荐阴性 · 回车保存':blind()?'已隐藏建议':!m.valid?'测区不足':m.bg==null?'背景样本不足':m.spot?'局部亮点 · 复核':m.suggestion?'初筛 '+m.suggestion:'请复核');
  txt('signalRaw','滴内 '+fmt(m.med)+'　背景 '+fmt(m.bg));
  txt('signalNet','净信号 ΔI '+fmt(m.delta));
  txt('signalZ','稳健 Z '+(m.z==null?'—':m.z.toFixed(2)));
@@ -1855,6 +1872,7 @@ function signalPanel(){
   (blind()?'':'已审阴性 '+ref.negativeCount+' 滴'+(ref.negativeMedian==null?'，不足 20 滴。':'，中位数 '+fmt(ref.negativeMedian)+'，仅供核对背景。')));
  $('signalButtons').replaceChildren(...Object.entries(signalKeys).map(([key,value])=>{
   const b=btn(value+' '+key,()=>draftSignal(value));
+  if(offer&&value==='阴性'){b.className='suggested';b.title='回车采纳阴性，保存前可改选其他信号'}
   b.disabled=!m.valid&&value!=='待定';b.classList.toggle('on',val===value);b.setAttribute('aria-pressed',String(val===value));return b
  }));
  const ps=u.beads.map(p=>({...p,...(p===sel?draft:pending.get(p))}));
@@ -2478,12 +2496,12 @@ $('priority').onclick=()=>{
  if(!a.length)return toast('没有未审核的主分析疑难珠');
  const hit=a[(a.findIndex(o=>o.p===sel)+1)%a.length];go(hit.i,hit.p,'points');
 };
-$('note').oninput=()=>{dirty=true;choices()};$('commit').onclick=commit;$('forward').onclick=()=>step(1);$('back').onclick=()=>step(-1);
+$('note').oninput=()=>{dirty=true;choices()};$('commit').onclick=()=>commit();$('forward').onclick=()=>step(1);$('back').onclick=()=>step(-1);
 $('undo').onclick=()=>undo(false);$('redo').onclick=()=>undo(true);
 document.onkeydown=e=>{
  if(busy||document.querySelector('dialog[open]')||e.isComposing)return;
  if(drawKey(e)||!sel)return;
- if(/INPUT|SELECT/.test(e.target.tagName)){if(e.key==='Enter'&&['reviewer','note'].includes(e.target.id))commit();return}
+ if(/INPUT|SELECT/.test(e.target.tagName)){if(e.key==='Enter'&&['reviewer','note'].includes(e.target.id)&&!e.repeat)commit();return}
  let k=e.key.toUpperCase();
  if(e.ctrlKey||e.metaKey){if(k==='Z'){e.preventDefault();undo(e.shiftKey)}return}
  if(e.altKey)return;
