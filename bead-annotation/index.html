@@ -147,6 +147,14 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
  #right #signalBox #signalThumbs canvas{height:36px}
  #right #decide button,#right #codes button{padding-block:3px}
 }
+#downloads .row{flex-wrap:wrap;gap:7px}
+#downloads button{margin-top:0}
+#downloads h2{margin:0}#downloads .row:first-child{margin-bottom:18px}
+#downloads #exportScope{display:block;width:100%;padding:8px;margin-top:6px}
+#exportCount{color:var(--teal);font-size:13px}
+#exportNames{max-height:16vh;overflow:auto;overflow-wrap:anywhere;font-size:13px;background:#eef7f6;color:#075d59;padding:8px 10px;border-radius:6px;margin-top:7px}
+#downloads p{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 14px}
+#backupRow{border-top:1px solid var(--line);padding-top:15px}
 </style>
 <div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 4.1 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
 <button id="help">操作指南</button><button id="resume">恢复备份</button><button id="export">导出</button><button class="primary" id="open">打开预标注包</button>
@@ -201,7 +209,7 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 <p><b>批量审核空滴</b>　仅处理当前视野。每页最多 36 滴，切换明场、双荧光和 Merge 检查。点击可疑滴留待复核，再点可取消。按回车确认其余空滴，整批可撤销。点「原图」可单独核对、补珠。通过「空滴待复核」找回暂留及风险对象。</p><p><b>同滴多珠</b>　能分清珠心和边界时，每颗分别选「独立珠」。无法逐颗分开的珠团才选「聚集」。液滴按当前视野内唯一关联的非误检对象自动统计。含聚集时可判为多珠滴，确切珠数留空。待定或归属冲突需复核。审核完整滴和所有关联对象后，候选标记才会消失。空滴仍需查漏。</p>
 <p><b>推荐依据</b>　形态提示参考明场轮廓支持度、珠心间距及液滴归属。已匹配的项目采用本机六群参考，其他包沿用原建议。固定参考按 asinh 转换后的中位数距离排序。过远或两群相近时留待复核。普通包采用原模型建议，群中位数至少需 5 个参考点。概率只代表模型归属，建议不会自动保存为人工结果。</p>
 <p><b>③ 处理歧义</b>　先核对液滴边界，再核对其内磁珠。自动归属取珠心所在的唯一滴，触壁或多重归属需复核。无证据时选待定或拒判。测量圆被图像边缘截断时须拒判。重叠副本保留追溯，汇总时排除。</p>
-<p><b>④ 查看分群</b>　自动模式展示当前参考建议，人工模式展示已存判断。对比模式以人工结果为主，未审核时展示原建议。紫色方框表示两者分群不一致。</p><p><b>⑤ 保留进度</b>　在同一浏览器重新打开同一预标注包即可恢复。定期下载 JSON 备份，换设备时先打开对应包，再恢复。旧版 JSON 可在空白 v2 项目中迁入磁珠修订。滴界已重算，旧版液滴审核留在旧包。请避免同时打开多个标注页。</p>
+<p><b>④ 查看分群</b>　自动模式展示当前参考建议，人工模式展示已存判断。对比模式以人工结果为主，未审核时展示原建议。紫色方框表示两者分群不一致。</p><p><b>⑤ 保留进度</b>　在同一浏览器重新打开同一预标注包即可恢复。在「导出」中可选已完成、有标注、当前或全部视野。视野 JSON 只替换所选视野的修订。定期下载完整备份 JSON，换设备时先打开对应包，再恢复。旧版 JSON 可在空白 v2 项目中迁入磁珠修订。滴界已重算，旧版液滴审核留在旧包。请避免同时打开多个标注页。</p>
 <button class="primary" id="close">开始使用</button></dialog>
 <dialog id="emptyDialog" aria-labelledby="emptyHeading">
  <div class="emptyTop">
@@ -214,7 +222,15 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
  <div id="emptyMessage" role="status"></div>
  <div class="emptyFoot"><button id="emptyUndo">↶ 撤销上批</button><button id="emptyReview">逐个复核</button><span class="grow"></span><label>审核人 <input id="emptyBy" maxlength="32" placeholder="代号"></label><button class="primary" id="emptySubmit">确认本页 ↵</button></div>
 </dialog>
-<dialog id="downloads"><h2>导出到本机</h2><p>JSON 包含整批轮廓、珠心、测量、关联、原图指纹与修订记录，可配合相同预标注包恢复。CSV 用于筛选和统计。JSON 保留全部对象，液滴 CSV 排除误检和旧版不完整滴，磁珠表保留副本。</p><button class="primary" id="json">完整备份 JSON</button> <button id="beads">磁珠 CSV</button> <button id="droplets">液滴 CSV</button><button id="signalCSV" hidden>信号统计 CSV</button> <button id="cancel">关闭</button></dialog>
+<dialog id="downloads" aria-labelledby="exportTitle">
+<div class="row spread"><h2 id="exportTitle">导出到本机</h2><button id="cancel">关闭</button></div>
+<div class="row spread"><label for="exportScope">导出范围</label><strong id="exportCount" aria-live="polite"></strong></div>
+<select id="exportScope" aria-describedby="exportRule"></select>
+<div id="exportNames"></div><p id="exportRule"></p>
+<div class="row"><button class="primary" id="fieldJSON">视野 JSON</button><button id="beads">磁珠 CSV</button><button id="droplets">液滴 CSV</button><button id="signalCSV" hidden>信号统计 CSV</button></div>
+<p>视野 JSON 可在同一预标注包中按视野恢复。液滴 CSV 排除误检和不完整滴，磁珠 CSV 保留副本。</p>
+<div id="backupRow" class="row spread"><div><b id="allFields"></b><br><small>始终包含全部视野和修订记录</small></div><button id="json">完整备份 JSON</button></div>
+</dialog>
 <script>
 'use strict';
 const tau=Math.PI*2, clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -395,7 +411,7 @@ function openDB(){
  r.onsuccess=()=>{db=r.result;ok()};r.onerror=()=>no(r.error);
  });
 }
-function storeLog(key,value,replace=false,amount=1){
+function storeLog(key,value,replace=false,amount=1,expectedLength=null){
  return new Promise((ok,no)=>{
   if(!db)return no(Error('浏览器存储不可用'));
   const t=db.transaction('history',value?'readwrite':'readonly'),s=t.objectStore('history');
@@ -407,6 +423,7 @@ function storeLog(key,value,replace=false,amount=1){
    if(!value){
     const all=s.getAll(range);all.onsuccess=()=>{result=all.result;if(result.length!==length)t.abort()};return;
    }
+   if(expectedLength!==null&&length!==expectedLength){conflict=true;t.abort();return}
    if(replace){
     s.delete(range);value.forEach((e,i)=>s.put(e,[key,i]));
    }else{
@@ -1335,8 +1352,11 @@ function middle(values){
  if(!values.length)return null;
  values.sort((a,b)=>a-b);return (values[Math.floor(values.length/2)]+values[(values.length-1)>>1])/2;
 }
+const signalKey=beads=>beads.map(p=>[p.id,p.x,p.y].join(':')).join('|');
+const savedSignal=(d,ps)=>d.signal&&d.signal.key===signalKey(ps)?d.signal.value:'';
+const finalSignal=value=>['阳性','阴性','假阳性'].includes(value);
 function insideSignal(g,pixels,d,beads){
- const key=beads.map(p=>[p.id,p.x,p.y].join(':')).join('|');
+ const key=signalKey(beads);
  const prev=signalCache.get(d);
  if(prev&&prev.key===key)return prev;
  const radius=.80*edgeDist(d,d.poly),rr=radius*radius,mask=(4/g.px)**2,offset=2*g.w*g.h;
@@ -1375,7 +1395,7 @@ function signalField(g,pixels,a){
  return data;
 }
 const signalValue=(d,map=signalMap)=>signalOn&&d?.signal&&d.signal.key===map.get(d.id)?.key?d.signal.value:'';
-const needsSignal=u=>signalOn&&u?.drop&&liveDrop(u.drop)&&!['阳性','阴性','假阳性'].includes(signalValue(u.drop));
+const needsSignal=u=>signalOn&&u?.drop&&liveDrop(u.drop)&&!finalSignal(signalValue(u.drop));
 const readDecision=d=>signalDraft?.value||signalValue(d);
 function decision(value,source,m){
  return {value,source,key:m.key,median:m.med,background:m.bg,delta:m.delta,scale:m.scale,suggestion:m.suggestion};
@@ -1427,15 +1447,15 @@ function signalPanel(){
 function signalStyle(d){
  return signalOn&&$('signalOverlay').checked&&signalMarks[signalValue(d)];
 }
-function tallySignals(){
+function tallySignals(fields=project.fields){
  const tally=Object.fromEntries(letters.map(l=>[l,[0,0]])),types=new Map();
  let total=0;
- for(const g of project.fields){
+ for(const g of fields){
   const a=associate(g),by=new Map(g.points.map(p=>[p.id,p]));
   for(const d of g.drops){
    if(!liveDrop(d))continue;
    const ps=a.members.get(d.id).map(id=>by.get(id));
-   const value=d.signal&&d.signal.key===ps.map(p=>[p.id,p.x,p.y].join(':')).join('|')?d.signal.value:'';
+   const value=savedSignal(d,ps);
    const info=assignSignal(d,ps,a.occupancy.get(d.id),value);
    if(!types.has(info.category))types.set(info.category,[0,0,0,0,0]);
    types.get(info.category)[['阳性','阴性','假阳性','待定',''].indexOf(value)]++;total++;
@@ -1444,8 +1464,8 @@ function tallySignals(){
  }
  return {tally,types,total};
 }
-function summaryRows(){
- const {tally,types,total}=tallySignals();
+function summaryRows(fields){
+ const {tally,types,total}=tallySignals(fields);
  const rows=[['单珠暂定群','阳性','阴性','分母','阳性率']];
  for(const [l,[p,n]] of Object.entries(tally))rows.push([l,p,n,p+n,p+n?(100*p/(p+n)).toFixed(2)+'%':'—']);
  rows.push(['液滴类型','阳性','阴性','假阳性','待定','未审']);
@@ -1462,10 +1482,6 @@ $('signalSummary').onclick=()=>{
  $('signalStats').showModal();
 };
 $('closeSignals').onclick=()=>$('signalStats').close();
-$('signalCSV').onclick=()=>{
- const {rows}=summaryRows(),blob=new Blob(['\ufeff',rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
- const a=document.createElement('a');a.download=project.batch+'-ch02.csv';a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-};
 
 $('enableFromChoice').onclick=()=>{$('referenceChoice').close();$('enableSignal').checked=true;$('enableSignal').onchange()};
 
@@ -1640,6 +1656,86 @@ emptyDialog.onkeydown=e=>{
  commitEmpty();
 };
 
+// Evaluate the entire field, regardless of the visible queue. Reuse the
+// saved membership key to detect stale ch02 decisions without decoding pixels.
+function exportStatus(g){
+ const marked=o=>!!(o.state||o.signal||o.note||o.source==='manual'||o.moved||o.reshaped);
+ const annotated=g.points.some(marked)||g.drops.some(marked);
+ let complete=annotated&&g.points.every(reviewed)&&g.drops.every(reviewed);
+ if(complete&&signalOn){
+  const members=associate(g).members,points=new Map(g.points.map(p=>[p.id,p]));
+  complete=g.drops.every(d=>!liveDrop(d)||finalSignal(savedSignal(d,members.get(d.id).map(id=>points.get(id)))));
+ }
+ return {annotated,complete};
+}
+const scopeNames={complete:'已完成视野',annotated:'有标注的视野',current:'当前视野',all:'全部视野'};
+let exportSets;
+function previewExport(){
+ const scope=$('exportScope').value,indices=exportSets[scope],fields=indices.map(i=>project.fields[i]);
+ const names=fields.map(g=>g.id);
+ txt('exportNames',names.join('、'));
+ txt('exportCount','选中 '+fields.length+' / '+project.fields.length+' 个视野');
+ txt('exportRule',{
+  complete:'仅含联合审核全部完成的视野。待定、旧编号待核和未审信号均按未完成处理。',
+  annotated:'含已完成和部分标注的视野。仅导入补检不计入。每个入选视野会保留未审对象。',
+  current:'导出当前视野，包含未审对象，不受左侧队列筛选影响。',
+  all:'导出本项目所有视野，包含尚未开始审核的视野。'
+ }[scope]);
+ $('fieldJSON').hidden=scope==='all';
+ $('beads').disabled=!fields.some(g=>g.points.length);
+ $('droplets').disabled=!fields.some(g=>g.drops.some(liveDrop));
+ $('signalCSV').disabled=$('droplets').disabled;
+ $('fieldJSON').disabled=!fields.length;
+}
+$('export').onclick=()=>{
+ if(dirty)return toast('请先保存当前判断');
+ const status=project.fields.map(exportStatus),all=project.fields.map((g,i)=>i);
+ exportSets={complete:all.filter(i=>status[i].complete),annotated:all.filter(i=>status[i].annotated),current:[idx],all};
+ const options=Object.entries(exportSets).map(([key,list])=>{
+  const option=new Option(scopeNames[key]+' · '+list.length,key);
+  option.disabled=!list.length;return option;
+ });
+ $('exportScope').replaceChildren(...options);
+ $('exportScope').value=options.find(o=>!o.disabled).value;
+ txt('allFields','整批备份 · '+all.length+' 个视野');
+ previewExport();$('downloads').showModal();
+};
+$('exportScope').onchange=previewExport;
+$('cancel').onclick=()=>$('downloads').close();
+
+function exportFile(type,scope,indices,blob){
+ const a=document.createElement('a');
+ const label=scope==='all'?'全部视野':scopeNames[scope]+'-'+(indices.length===1?project.fields[indices[0]].id:indices.length+'个');
+ a.download=[project.batch,label,type,Date.now()].join('-').replace(/[\\/:*?"<>|]/g,'_')+(type==='json'?'.json':'.csv');
+ a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+for(const [id,type] of [['fieldJSON','json'],['json','json'],['beads','points'],['droplets','drops'],['signalCSV','ch02']]){
+ $(id).onclick=()=>task(async()=>{
+  const scope=id==='json'?'all':$('exportScope').value,indices=exportSets[scope];
+  if(!indices.length)return;
+  $('downloads').close();
+  if(type==='ch02'){
+   const {rows}=summaryRows(indices.map(i=>project.fields[i]));
+   exportFile(type,scope,indices,new Blob(['\ufeff',rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  }else await output(type,scope,indices);
+ });
+}
+
+// Partial backups use the original package indices. Never replay them as a
+// whole-project backup, including in older workbenches.
+function fieldRestore(r){
+ const ids=r.field_indices;
+ if(r.key!==project.key||!Array.isArray(ids)||!ids.length||!Array.isArray(r.fields)||ids.length!==r.fields.length||
+  ids.some((i,j)=>!Number.isInteger(i)||!project.fields[i]||project.fields[i].id!==r.fields[j]?.id||project.fields[i].digest!==r.fields[j]?.digest))throw Error('视野备份与当前项目不匹配');
+ const chosen=new Set(ids);
+ if(chosen.size!==ids.length||!Array.isArray(r.events)||r.events.some(e=>!chosen.has(e.field)))throw Error('视野备份的修订范围不匹配');
+ const keep=log.filter(e=>!chosen.has(e.field));
+ if(keep.length&&(r.reference_scheme!==refSet||r.signal_enabled!==signalOn))throw Error('请先将分群参考与 ch02 设置切换到与视野备份一致，再恢复');
+ const names=r.fields.slice(0,3).map(g=>g.id).join('、')+(ids.length>3?' 等':'');
+ const message='恢复 '+names+' 共 '+ids.length+' 个视野？将替换这些视野现有的 '+(log.length-keep.length)+' 条修订，其他视野的修订保留。';
+ return {events:keep.concat(r.events),message,index:ids[0]};
+}
+
 function promptReference(){
  if(project.studio&&!signalOn&&!activeReference&&!$('referenceChoice').open)$('referenceChoice').showModal();
 }
@@ -1790,14 +1886,17 @@ let source;
 $('file').onchange=e=>{let file=e.target.files[0];e.target.value='';if(file)task(async()=>{
  const p=await unpack(file);mode=0;await load(p);source=file;txt('referenceError','');promptReference();if(location.hash.startsWith('#'+p.key+'-')){const id=decodeURIComponent(location.hash.slice(p.key.length+2)),i=p.fields.findIndex(g=>g.points.some(o=>o.id===id));if(i>=0){const o=p.fields[i].points.find(q=>q.id===id);await field(i,null,o);focusOn(o)}}if(!p.version)toast('这是旧版数据包。新滴界请打开 v2 包。')
 })};
-$('export').onclick=()=>{if(dirty)return toast('请先保存当前判断');$('downloads').showModal()};$('cancel').onclick=()=>$('downloads').close();
 const quote=v=>{let s=String(v??'');if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
-async function output(type){
- $('downloads').close();
+async function output(type,scope,indices){
+ const selected=new Set(indices);
  const result={local_reference:activeReference,reference_scheme:refSet,format:'bead-review-1',batch:project.batch,key:project.key,created:new Date().toISOString(),coordinate:'zero-based pixel centers, x right, y down',method:'diameter 6um; 8x8 area weights; raw; saturation at max with weight >0.5',ch02:signalOn?'启用':'不适用',signal_enabled:signalOn,signal_method:signalOn?'ch02-core-v1; r=0.80*edge; exclude 4um radius; field median; MAD scaled 1.4826 floor 1; negative<=2; positive>=5; exploratory':null,true_code_map:null,events:log,fields:[]};
+ if(type==='json'&&scope!=='all'){
+  result.format='bead-review-fields-1';result.scope=scope;result.field_indices=indices;
+  result.events=log.filter(e=>selected.has(e.field));
+ }
  let lines=[];
- for(let i=0;i<project.fields.length;i++){
-  txt('veil','核对并导出 '+(i+1)+' / '+project.fields.length);
+ for(const [j,i] of indices.entries()){
+  txt('veil','核对并导出 '+(j+1)+' / '+indices.length);
   const g=project.fields[i],pixels=await project.read(g),a=associate(g),row={...g,points:[],drops:[]};
   const sm=signalOn?signalField(g,pixels,a):null,byID=new Map(g.points.map(p=>[p.id,p]));
   for(let k of types){
@@ -1827,16 +1926,18 @@ async function output(type){
   if(type==='json')result.fields.push(row);
  }
  const blob=type==='json'?new Blob([JSON.stringify(result)],{type:'application/json'}):new Blob(['\ufeff',lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
- const a=document.createElement('a');a.download=project.batch+'-'+type+'-'+Date.now()+(type==='json'?'.json':'.csv');a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ exportFile(type,scope,indices,blob);
 }
-for(let [id,k] of [['json','json'],['beads','points'],['droplets','drops']])$(id).onclick=()=>task(()=>output(k));
 $('resume').onclick=()=>{if(okLeave())$('restore').click()};
 $('restore').onchange=e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
  task(async()=>{
   const r=JSON.parse(await file.text());
-  const migrate=!!project.previous&&project.previous===r.key;
-  if(r.format!=='bead-review-1'||(!migrate&&r.key!==project.key)||!Array.isArray(r.events))throw Error('备份指纹不匹配，请先打开相同预标注包');
+  const partial=r.format==='bead-review-fields-1'?fieldRestore(r):null;
+  if(partial&&(unsaved||!db))throw Error('本机进度尚未保存，无法合并视野。请先导出完整备份。');
+  if(partial)r.events=partial.events;
+  const migrate=!partial&&!!project.previous&&project.previous===r.key;
+  if((!partial&&r.format!=='bead-review-1')||(!migrate&&r.key!==project.key)||!Array.isArray(r.events))throw Error('备份指纹不匹配，请先打开相同预标注包');
   if(migrate){
    if(log.length)throw Error('新版已有进度，为避免覆盖，无法迁入旧版。旧包可独立打开。');
    r.events=r.events.filter(e=>e.kind==='points');
@@ -1849,12 +1950,15 @@ $('restore').onchange=e=>{
    if(JSON.stringify(g[e.kind].find(o=>o.id===e.id)||null)!==JSON.stringify(e.before))throw Error('备份修订链不完整');
    apply(p,e);
   }
-  if(!confirm(migrate?'迁入旧版 '+r.events.length+' 次磁珠修订？滴界已更新，旧版液滴标注只保留在旧包和原备份中。':'用备份中的 '+r.events.length+' 次修订替换当前项目进度？建议先导出当前进度。'))return;
-  let i=r.events.at(-1)?.field||0,data=await p.read(p.fields[i]);
+  if(!confirm(partial?partial.message:migrate?'迁入旧版 '+r.events.length+' 次磁珠修订？滴界已更新，旧版液滴标注只保留在旧包和原备份中。':'用备份中的 '+r.events.length+' 次修订替换当前项目进度？建议先导出当前进度。'))return;
+  let i=partial?.index??r.events.at(-1)?.field??0,data=await p.read(p.fields[i]);
   const profile=localReference(p)||r.local_reference;
   if(r.reference_scheme&&r.reference_scheme!=='package'&&(!matchesBatch(p,profile)||profile.scheme!==r.reference_scheme))throw Error('请先导入备份对应的分群参考');
+  if(partial)await storeLog(p.key,r.events,true,1,log.length);
   if(profile&&matchesBatch(p,profile))try{localStorage.setItem(referenceKey(p),JSON.stringify(profile))}catch{}
-  project=p;configureSignal(p,r.signal_enabled);initializeReference(p,matchesBatch(p,profile)?profile:null);log=r.events;undos=[];redos=[];persist(true);await field(i,data);toast('已从修订记录恢复');
+  project=p;configureSignal(p,r.signal_enabled);initializeReference(p,matchesBatch(p,profile)?profile:null);log=r.events;undos=[];redos=[];
+  if(partial)txt('saved','已存本机 · '+log.length+' 次修订');else persist(true);
+  await field(i,data);toast(partial?'已恢复所选视野 · 其他视野修订保留':'已从修订记录恢复');
  });
 };
 window.onbeforeunload=e=>{if(dirty||unsaved){e.preventDefault();e.returnValue=''}};
