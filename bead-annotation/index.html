@@ -160,7 +160,7 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 #downloads p{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 0 14px}
 #backupRow{border-top:1px solid var(--line);padding-top:15px}
 #drawTools,#editTools{width:100%;gap:6px}
-#smartDrop,#redrawDrop{color:#00695e;border-color:#70aea5}
+#smartDrop,#redrawDrop,#redrawBead{color:#00695e;border-color:#70aea5}
 #ringSize{color:#00665f;font-variant-numeric:tabular-nums}
 #drawTools{background:#edf7f5;padding:5px 7px;border-radius:8px}
 #drawTools b{overflow-wrap:anywhere}
@@ -200,7 +200,7 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 #thresholdInput input{display:block;width:100%;margin-top:5px;font-size:18px}
 #thresholdPreview{padding:10px 12px;border-radius:8px;background:#edf7f5;white-space:pre-line;line-height:1.75}
 </style>
-<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 4.4 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
+<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 4.5 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
 <button id="help">操作指南</button><button id="resume">恢复备份</button><button id="export">导出</button><button class="primary" id="open">打开预标注包</button>
 <input type="file" hidden id="file" accept=".beads"><input type="file" hidden id="restore" accept=".json"></header>
 <main><aside id="left"><section><div class="row spread"><h2>视野</h2><small id="num"></small></div><select id="fields" aria-label="选择视野"></select><div class="row spread"><button id="prevF">上一个</button><button id="nextF">下一个</button></div>
@@ -221,9 +221,10 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 <article><nav id="modes"><button>整图</button><button>逐珠</button><button>图册</button><button>散点图</button><span class="grow"></span><button id="undo">↶ 撤销</button><button id="redo">↷ 重做</button></nav>
 <div class="row tools" id="tools"><select id="channel" aria-label="显示通道"><option value="3">明场 ch03</option><option value="0">编码 ch00</option><option value="1">编码 ch01</option><option value="5">Merge · 明场＋双荧光</option><option value="4">双荧光合并</option><option value="6">自定义合并</option><option value="2">ch02 · 不适用</option><option value="7">明场＋ch02</option></select><select id="fourth" aria-label="逐珠第四窗"><option value="5">第四窗 · Merge</option><option value="4">第四窗 · 双荧光</option><option value="6">第四窗 · 自定义</option></select><button id="configure">通道设置</button><label>荧光增益 <input type="range" min="-2" max="7" value="0" step=".5" id="gain"><output id="gainVal">1×</output></label><span class="grow"></span><button id="fit">适配</button><button id="minus">−</button><button id="plus">＋</button></div>
 <div id="edits" class="row tools" style="padding-top:0"><div id="editTools" class="row"><select id="tool" aria-label="标注工具"><option value="view">选择 / 平移</option><option value="edit">精细调整</option><option value="points">＋ 补磁珠</option></select>
+<button id="redrawBead" hidden title="单击定位珠心，拖珠缘调整大小">重画磁珠 M</button><button id="addBead" title="补画磁珠 Shift+M">＋ 补珠</button>
 <button id="smartDrop" title="点击滴内，在明场寻找滴壁">智能补滴 G</button><button id="dragDrop" title="从滴心拖至滴壁">拖拽画圆 O</button><button id="redrawDrop" hidden>重画当前滴</button>
 <button id="marks" aria-pressed="false">隐藏标注</button><label><input type="checkbox" id="bshow" checked>珠界</label><label><input type="checkbox" id="dshow" checked>滴界</label><label><input type="checkbox" id="roi" checked>6 μm</label><label><input type="checkbox" id="blind">隐藏建议</label><label id="signalOverlayLabel" hidden><input type="checkbox" id="signalOverlay" checked>信号标记</label></div>
-<div class="row" id="drawTools" hidden><b id="drawTitle"></b><button id="smartMode">智能 G</button><button id="circleMode">画圆 O</button><strong id="ringSize" aria-live="polite"></strong><span class="grow"></span><button id="cancelDrop">取消 Esc</button><button class="primary" id="acceptDrop">确认完整滴界 ↵</button></div></div>
+<div class="row" id="drawTools" hidden><b id="drawTitle"></b><button id="smartMode">智能 G</button><button id="circleMode">画圆 O</button><button id="moveBead" hidden>调整</button><button id="newBeadCircle" hidden>画圆 O</button><button id="fitBead" hidden title="在当前珠心附近寻找明场暗环，确认后才保存">贴合珠缘 M</button><button id="resetBead" hidden>重置</button><strong id="ringSize" aria-live="polite"></strong><span class="grow"></span><button id="cancelDrop">取消 Esc</button><button class="primary" id="acceptDrop">确认完整滴界 ↵</button></div></div>
 <div class="row tools" id="plotTools" hidden><select id="plotScope"><option value="overlay">全批叠加</option><option value="all">全部视野</option><option value="field">当前视野</option></select><label><input type="checkbox" id="contours">95% 轮廓</label><button id="plotReset">重置范围</button><select id="plotType" aria-label="散点图显示"><option value="auto">自动分群</option><option value="human">人工标注</option><option value="compare">对比模式</option></select><label><input type="checkbox" id="plotBlind">隐藏建议</label><small id="plotCount"></small></div><div id="plotKey" hidden></div><div id="stage"><canvas id="screen"></canvas><div hidden id="grid"></div></div><footer><span id="hint"></span><span id="zoom"></span></footer></article>
 <aside id="right"><div id="inspector">
 <div class="row spread"><h2 id="title"></h2><small id="state"></small></div>
@@ -262,8 +263,9 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 <p id="signalTotal"></p><table id="signalTable"></table>
 <p class="muted">单珠阳性率只计完整滴内一颗已确认分群的独立珠，剔除重叠副本、假阳性、待定和无法判断。多珠滴和空滴单列。液滴类型按当前关联统计，未审滴仍是候选。</p></dialog>
 <dialog id="guide"><h2>从核对珠心开始</h2>
-<p><b>ch02 液滴信号</b>　有产物信号的项目请勾选左侧 ch02。左侧「ch02 阈值」可调整本项目的稳健 Z 初筛范围。P 阳性、N 阴性、X 假阳性、T 待定留待复核，U 无法判断可结束该滴审核并单列统计。测区不足时可以看原图人工判断，此时不计算 ΔI 和 Z。S 可同时采纳明确的单珠与滴内信号建议。点击信号图可定位原图。背景按本视野估计，初筛未经对照标定，假阳性需人工判断。混合编码无法归给单珠。无珠高信号及临界滴请逐个核对。</p><p>珠镜 4.4 自动读取包内固定参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。明确独立珠和阳性信号会预选，保存前可改。上一组按本视野实际审核顺序回看，下一组可返回原目标。普通滴和补检小滴默认完整。初筛明确阴性时，按回车确认滴界与阴性信号并进入下一组。切换对象不会自动保存。需要修正时可重画当前滴或改选信号。按 S 采纳当前珠建议，按 A–F 指定群，正常珠同时确认独立珠。多珠时逐颗选择，组内齐全即保存并前进。磁珠审完时会提示本图剩余任务。未关联的有效磁珠可先保存分类，再补画液滴或确认滴外、边缘截断。多个滴界交叠时请修正轮廓。全部候选审完后，检查整张图并点击「确认查漏并完成」。旧备份也需要确认。鼠标选群后可手动保存。散点图拖框放大，选择全部视野后点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
+<p><b>ch02 液滴信号</b>　有产物信号的项目请勾选左侧 ch02。左侧「ch02 阈值」可调整本项目的稳健 Z 初筛范围。P 阳性、N 阴性、X 假阳性、T 待定留待复核，U 无法判断可结束该滴审核并单列统计。测区不足时可以看原图人工判断，此时不计算 ΔI 和 Z。S 可同时采纳明确的单珠与滴内信号建议。点击信号图可定位原图。背景按本视野估计，初筛未经对照标定，假阳性需人工判断。混合编码无法归给单珠。无珠高信号及临界滴请逐个核对。</p><p>珠镜 4.5 自动读取包内固定参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。明确独立珠和阳性信号会预选，保存前可改。上一组按本视野实际审核顺序回看，下一组可返回原目标。普通滴和补检小滴默认完整。初筛明确阴性时，按回车确认滴界与阴性信号并进入下一组。切换对象不会自动保存。需要修正时可重画当前滴或改选信号。按 S 采纳当前珠建议，按 A–F 指定群，正常珠同时确认独立珠。多珠时逐颗选择，组内齐全即保存并前进。磁珠审完时会提示本图剩余任务。未关联的有效磁珠可先保存分类，再补画液滴或确认滴外、边缘截断。多个滴界交叠时请修正轮廓。全部候选审完后，检查整张图并点击「确认查漏并完成」。旧备份也需要确认。鼠标选群后可手动保存。散点图拖框放大，选择全部视野后点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
 <p><b>① 整图查漏</b>　滚轮缩放，拖动平移，双击定位。按 H 隐藏或恢复标注。绿色实线标珠界，蓝线标滴界，黄色虚线为 6 μm 测量圆。选「智能补滴 G」后点在滴内，或用「拖拽画圆 O」从滴心拖到滴壁。拖圆心移动，拖圆周调整大小。预览时按 Esc 取消，按回车确认完整滴界，再核对信号。点击「重画当前滴」可保留原编号，确认后需重新审核信号。⌘Z 或 Ctrl+Z 撤销。需要不规则轮廓时用「精细调整」拖动顶点，方向键微调 0.1 px。</p>
+<p><b>重画磁珠 M</b>　单珠滴可直接按 M，多珠滴先在右侧选珠。单击定位珠心，拖动内部平移，拖珠缘缩放。方向键微调珠心，[ 和 ] 微调半径，按住 Shift 加大步进。再按 M 尝试贴合明场珠缘，或按 O 从珠心拖到珠缘画圆。Shift+M 补珠。回车确认，Esc 取消。只改珠界保留原判断，移动珠心会带动固定直径 6 μm 的测量圆，需核对分群及受影响的液滴信号。</p>
 <p><b>② 逐项审核</b>　每个液滴和滴内磁珠共用一个任务。需要修改默认值或滴界需要修正时，可重画当前滴或手选滴界。空滴请先查漏再按回车。切换同组标签会保留草稿，整组填完后一次保存。未关联的磁珠单独列在同一队列内。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。磁珠按 1–4，液滴按 1–3。A–F 选群，R 拒判，回车保存。原图截断的液滴不纳入，保留其内完整磁珠。空滴也要检查。确认是杂质、背景或阴影时选误检（3），存疑选待定（4）。误检保留记录，可重新判定。</p>
 <p><b>本图自动查漏</b>　在本机搜索当前视野的明场滴壁，可取消选择后再追加。点击「补检」逐个确认。补检不代表已审完，整图仍需检查。切换「全部视野」后可按筛选结果选择视野，点击对应视野后返回本图审核。</p><p><b>小滴补检</b>　旧包先导出完整 JSON。使用「导入补检」选择该包配套的补检与参考 JSON，可按当前视野或全批追加。原记录保留，重叠轮廓跳过。橙色为待核小滴，筛选「补检待核」逐个检查明场和 ch02。注意密集区滴间隙。撤销追加会保留分群参考与信号设置。</p>
 <p><b>多颗靠壁</b>　双零仍需核对明场。选择「本滴全部磁珠误检」后可以还原，手动确认滴界和信号后再保存。</p>
@@ -1482,7 +1484,8 @@ function render(){
   tile(0,0,W,H,channel(),cx,cy,scale);
   txt('zoom',Math.round(100*scale)+'% · '+f.w+' × '+f.h);
  }else if(sel){
-  [3,0,1,+$('fourth').value].forEach((ch,i)=>tile((i%2)*W/2,(i>>1)*H/2,W/2,H/2,ch,sel.x,sel.y,Math.min(W,H)/(isBead()?66:224),['明场 ch03','ch00','ch01',['ch00 + ch01','Merge','自定义合并'][ch-4]][i]));
+  const focus=drawing?.bead&&drawing.before||sel;
+  [3,0,1,+$('fourth').value].forEach((ch,i)=>tile((i%2)*W/2,(i>>1)*H/2,W/2,H/2,ch,focus.x,focus.y,Math.min(W,H)/(isBead()||focus!==sel?66:224),['明场 ch03','ch00','ch01',['ch00 + ch01','Merge','自定义合并'][ch-4]][i]));
  }
 }
 function tile(x,y,w,h,ch,u,v,z,label){
@@ -2503,6 +2506,10 @@ function startDrawing(tool,before=null){
  document.activeElement?.blur();render();
 }
 function stopDrawing(){
+ if(drawing?.bead){
+  const v=drawing.view;
+  cx=v.cx;cy=v.cy;scale=v.scale;$('tool').value=v.tool;
+ }
  drawing=null;drag=null;
  for(const el of document.querySelectorAll('header,#left,#right,#modes'))el.inert=false;
  $('hint').classList.remove('risk');$('editTools').hidden=false;$('drawTools').hidden=true;render();
@@ -2524,7 +2531,12 @@ function ringProblem(ring){
 function drawControls(){
  const s=drawing;
  $('redrawDrop').hidden=!activeUnit?.drop;
+ $('redrawBead').hidden=!beadTarget();
  if(!s)return;
+ for(const id of ['moveBead','newBeadCircle','fitBead','resetBead'])$(id).hidden=!s.bead;
+ $('smartMode').hidden=$('circleMode').hidden=!!s.bead;
+ if(s.bead)return beadControls(s);
+ txt('acceptDrop','确认完整滴界 ↵');
  const a=s.ring;
  $('smartMode').classList.toggle('on',s.tool==='drops');
  $('circleMode').classList.toggle('on',s.tool==='circle');
@@ -2542,6 +2554,7 @@ function drawControls(){
  txt('hint',s.error||hint);$('hint').classList.toggle('risk',!!s.error);
 }
 function showRing(dx,dy,z){
+ if(drawing?.bead)return showBeadRing(dx,dy,z);
  const a=drawing?.ring;if(!a)return;
  const x=dx+a.x*z,y=dy+a.y*z,r=a.r*z;
  ctx.save();ctx.strokeStyle=drawing.error?'#ff7661':'#ffda55';ctx.lineWidth=2;
@@ -2555,6 +2568,7 @@ function showRing(dx,dy,z){
 function ringDown(e,t,p,start){
  if(drag)return;
  document.activeElement?.blur();
+ if(drawing.bead)return beadDown(e,t,p,start);
  const a=drawing.ring;
  let handle='new';
  if(a){
@@ -2568,6 +2582,7 @@ function ringDown(e,t,p,start){
 }
 function ringMove(e,end=false){
  if(!drag||drag.pointer!==e.pointerId)return;
+ if(drawing.bead)return beadMove(e,end);
  const {t,p,start,handle,original}=drag,q=position(e),v=world(q,t);
  if(dist(q,start)>=3)drag.moved=true;
  let a=original;
@@ -2584,6 +2599,7 @@ function ringMove(e,end=false){
 }
 function acceptDrop(){
  if(!drawing||drag||!drawing.ring||drawing.error)return;
+ if(drawing.bead)return acceptBead();
  const {before,ring}=drawing,{x,y,r}=ring;
  const poly=circle(x,y,r,48);
  const next={...(before||{id:'D-'+crypto.randomUUID().slice(0,12),source:'manual',new:true}),
@@ -2608,17 +2624,205 @@ $('cancelDrop').onclick=stopDrawing;
 $('tool').onchange=()=>{document.activeElement?.blur();panel();render()};
 function drawKey(e){
  const k=e.key.toUpperCase();
- if(!drawing&&(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||mode>1||!['G','O'].includes(k)))return false;
+ if(!drawing&&(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||mode>1||!['G','O','M'].includes(k)))return false;
  if(k==='TAB')return true;
- if(drawing&&k==='ENTER'&&e.target.closest('#cancelDrop,#smartMode,#circleMode'))return true;
+ if(drawing&&k==='ENTER'&&e.target.closest('#drawTools button:focus-visible')&&!e.repeat)return true;
  e.preventDefault();
+ if(drawing?.bead){beadKey(e,k);return true}
  if(e.repeat)return true;
+ if(!drawing&&k==='M'){startBead(e.shiftKey);return true}
  if(k==='ESCAPE'||((e.metaKey||e.ctrlKey)&&k==='Z'))stopDrawing();
  else if(e.metaKey||e.ctrlKey||e.altKey)return true;
  else if(k==='ENTER')acceptDrop();
  else if(k==='G'||k==='O')startDrawing(k==='G'?'drops':'circle');
  return true;
 }
+
+// The outline and the 6 μm photometry disk share a centre only.
+function beadOutline(a){
+ const s=drawing;
+ if(a.circle||!s.before)return circle(a.x,a.y,a.r,32);
+ const p=s.before,k=a.r/s.initial.r;
+ return p.poly.map(([x,y])=>[a.x+(x-p.x)*k,a.y+(y-p.y)*k]);
+}
+function beadTarget(){
+ return isBead()?sel:activeUnit?.beads.length===1?activeUnit.beads[0]:null;
+}
+function startBead(add=false){
+ if(drawing||drag||busy||mode>1||!f)return;
+ const before=add?null:beadTarget();
+ if(!add&&!before)return toast(activeUnit?.beads.length>1?'请先在右侧选择要重画的磁珠':'请选择磁珠，或按 Shift+M 补珠');
+ if(!$('reviewer').value.trim()){$('reviewer').focus();return toast('请先填写审核人代号')}
+ const initial=before?{x:before.x,y:before.y,r:diameter(before,f)/(2*f.px)}:null;
+ const view={cx,cy,scale,tool:$('tool').value};
+ drawing={bead:true,before,initial,view,ring:initial,tool:before?'move':'new',error:''};
+ $('tool').value='view';
+ if(before&&mode===0){
+  cx=before.x;cy=before.y;
+  scale=Math.max(scale,Math.min(32,Math.min(W,H)*f.px/20));
+ }
+ for(const el of document.querySelectorAll('header,#left,#right,#modes'))el.inert=true;
+ $('editTools').hidden=true;$('drawTools').hidden=false;
+ document.activeElement?.blur();render();
+}
+function beadProblem(a){
+ if(!a)return '';
+ if(![a.x,a.y,a.r].every(Number.isFinite)||a.r<.5)return '珠界太小，请拖大';
+ if(!valid({...a,poly:beadOutline(a)},f))return '珠界超出图像或无效';
+ if(f.points.some(p=>p!==drawing.before&&p.state!=='误检'&&dist(a,p)<.5))return '此处已有珠心';
+ return '';
+}
+function setBeadRing(a){
+ drawing.ring=a;drawing.error=beadProblem(a);render();
+}
+function beadControls(s){
+ const a=s.ring;
+ txt('drawTitle',s.before?'重画磁珠':'补画磁珠');
+ txt('acceptDrop',s.before?'确认珠界 ↵':'确认补珠 ↵');
+ $('acceptDrop').disabled=!a||!!s.error||!!drag;
+ $('moveBead').disabled=$('fitBead').disabled=!a;
+ $('moveBead').classList.toggle('on',s.tool==='move');
+ $('newBeadCircle').classList.toggle('on',s.tool==='new');
+ txt('ringSize',a?'珠径 '+(2*a.r*f.px).toFixed(2)+' μm':'');
+ let hint=s.tool==='new'?'从新珠心拖到珠缘画圆 · 单击放置':'单击定位 · 拖内部移动 · 拖珠缘缩放 · 方向键微调';
+ if(a&&!s.error){
+  const m=measure(f,a,raw);
+  const hits=f.drops.filter(d=>liveDrop(d)&&inside(a,d.poly));
+  const owner=hits.length===1?hits[0].id:hits.length?'多滴相交':'未关联';
+  hint+=' · '+owner+' · '+(m.truncated?'测量圆截断':'6 μm 均值 '+meanPair(m.mean));
+ }
+ txt('hint',s.error||hint);$('hint').classList.toggle('risk',!!s.error);
+}
+function showBeadRing(dx,dy,z){
+ const a=drawing.ring;
+ if(!a)return;
+ const poly=beadOutline(a),x=dx+a.x*z,y=dy+a.y*z;
+ ctx.save();ctx.translate(x,y);
+ ctx.strokeStyle=drawing.error?'#ff7855':'#43f3d9';ctx.lineWidth=2;
+ ctx.beginPath();
+ for(const [u,v] of poly)ctx.lineTo((u-a.x)*z,(v-a.y)*z);
+ ctx.closePath();ctx.stroke();
+ ctx.strokeStyle='#fff190';ctx.setLineDash([4,3]);ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.arc(0,0,3*z/f.px,0,tau);ctx.stroke();ctx.setLineDash([]);
+ ctx.strokeStyle='#0c2434';ctx.fillStyle='#fff';
+ for(const [u,v] of [[a.x,a.y],...Array.from({length:4},(_,i)=>poly[Math.floor(i*poly.length/4)])]){
+  ctx.beginPath();ctx.arc((u-a.x)*z,(v-a.y)*z,3.8,0,tau);ctx.fill();ctx.stroke();
+ }
+ ctx.restore();
+}
+function beadDown(e,t,p,start){
+ const a=drawing.ring;
+ let handle='new';
+ if(a&&drawing.tool==='move'){
+  const poly=beadOutline(a);
+  handle=dist(a,p)*t.z>6&&edgeDist(p,poly)*t.z<9?'resize':inside(p,poly)?'move':'new';
+ }
+ drag={t,p,start,handle,original:a,pointer:e.pointerId};
+ screenEl.setPointerCapture(e.pointerId);
+}
+function beadMove(e,end){
+ const {t,p,start,handle,original:a}=drag,q=position(e),v=world(q,t);
+ if(dist(start,q)>=3)drag.moved=true;
+ let next;
+ if(!drag.moved){
+  if(!end)return;
+  next=handle==='resize'?a:{...a,x:p.x,y:p.y,r:a?.r||3/f.px,score:null};
+ }else if(handle==='move')next={...a,score:null,x:a.x+v.x-p.x,y:a.y+v.y-p.y};
+ else if(handle==='resize')next={...a,score:null,r:a.r*dist(a,v)/dist(a,p)};
+ else next={...p,r:dist(p,v),circle:true};
+ if(end){drag=null;drawing.tool='move'}
+ setBeadRing(next);
+}
+// Local dark-rim fit, using only brightfield. Never commit a fit automatically.
+function fitBead(){
+ const s=drawing,a=s.ring;
+ if(!a||drag)return;
+ document.activeElement?.blur();
+ const {w,h,px}=f,off=w*h*3,dirs=circle(0,0,1,32);
+ const gap=clamp(1.25/px,1.3,5),lo=Math.max(2,1.55/px),hi=Math.min(35,4.7/px);
+ const reach=clamp(1.8/px,2,7);
+ function pixel(x,y){
+  const i=Math.floor(x),j=Math.floor(y),k=off+j*w+i,u=x-i,v=y-j;
+  return (1-v)*((1-u)*raw[k]+u*raw[k+1])+v*((1-u)*raw[k+w]+u*raw[k+w+1]);
+ }
+ let best=null;
+ function test(x,y,r){
+  const d=Math.hypot(x-a.x,y-a.y);
+  if(r<lo||r>hi||d>reach||Math.min(x,y,w-1-x,h-1-y)<=r+gap+1)return;
+  let score=0,hits=0;
+  for(const [u,v] of dirs){
+   const b=x+r*u,c=y+r*v,dark=pixel(b,c);
+   const inner=pixel(b-gap*u,c-gap*v)-dark,outer=pixel(b+gap*u,c+gap*v)-dark;
+   const contrast=(inner+outer)/2;
+   if(contrast>10&&inner>4&&outer>4)hits++;
+   score+=clamp(contrast,-20,55);
+  }
+  score=score/dirs.length+hits*.7-d*1.5;
+  if(hits>=20&&score>=27&&(!best||best.score<score))best={x,y,r,circle:true,score};
+ }
+ for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++)for(let r=lo;r<=hi;r+=Math.max(.4,lo/6))test(a.x+i*reach/4,a.y+j*reach/4,r);
+ for(let step=reach/8;best&&step>.045;step/=2){
+  const b=best;
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++)test(b.x+i*step,b.y+j*step,b.r+k*step);
+ }
+ if(!best)return toast('未找到清晰明场珠缘，请从珠心拖到珠缘画圆');
+ s.tool='move';setBeadRing(best);
+}
+function acceptBead(){
+ const s=drawing,a=s.ring,p=s.before,by=$('reviewer').value.trim();
+ if(!a||drag||beadProblem(a)||!by)return;
+ if(a===s.initial){stopDrawing();return}
+ const moved=!p||dist(p,a)>1e-6;
+ const poly=beadOutline(a);
+ const next={...(p||{id:'B-'+crypto.randomUUID().slice(0,12),source:'manual'}),
+  x:a.x,y:a.y,poly,reshaped:true,drawMethod:a.score?'brightfield':a.circle?'circle':'adjusted',geometryBy:by,geometryAt:new Date().toISOString()};
+ const hits=f.drops.filter(d=>liveDrop(d)&&inside(a,d.poly));
+ const newDrop=hits.length===1?hits[0]:null;
+ const sameGroup=newDrop===activeUnit?.drop&&(!!newDrop||p===sel);
+ if(dirty&&!sameGroup)return toast('归属将改变，请先取消重画并保存当前组');
+ if(moved){
+  next.moved=true;delete next.linkException;delete next.shapeSource;
+  Object.assign(next,{state:'',code:'',by:'',at:''});
+ }
+ if(dirty)stash();
+ const prior=p&&pending.get(p);
+ const reuse=moved&&p&&reviewed(p)&&p.state!=='误检'&&!legacy(p);
+ const oldSignal=signalDraft;
+ const changes=dirty&&sameGroup;
+ next.currentMean=measure(f,next,raw).mean;
+ stopDrawing();
+ const e={field:idx,kind:'points',id:next.id,before:p,after:next,action:p?'重画珠界':'补画磁珠',by,at:next.geometryAt};
+ saveEvents([e]);
+ $('bshow').checked=true;$('marks').setAttribute('aria-pressed','false');txt('marks','隐藏标注');
+ if(!visibleUnits.includes(unitOf.get(next))){pickFilter('全部任务');$('query').value='';filterList()}
+ if(!changes){pending.clear();signalDraft=null;falseDraft=null}
+ pending.delete(p);
+ if(prior)pending.set(next,prior);
+ else if(reuse)pending.set(next,{state:reviewName(p),code:humanCode(p),note:p.note||''});
+ if(moved&&changes&&oldSignal&&oldSignal.key!==signalMap.get(newDrop?.id)?.key)signalDraft=null;
+ if(falseDraft?.has(p)){falseDraft.set(next,falseDraft.get(p));falseDraft.delete(p)}
+ dirty=!!(pending.size||signalDraft);
+ choose(next,false,true);
+ toast((p?'已重画珠界':'已补珠')+(moved?' · 已重测，请核对分群'+(newDrop?signalOn?'及液滴信号':'':'和液滴归属'):' · 珠心未变，保留原判断'));
+}
+function beadKey(e,k){
+ if(k==='ESCAPE'||((e.metaKey||e.ctrlKey)&&k==='Z')){stopDrawing();return}
+ if(drag||e.metaKey||e.ctrlKey||e.altKey)return;
+ const a=drawing.ring;
+ if(k==='ENTER'&&!e.repeat)return acceptBead();
+ if(k==='M'&&!e.repeat)return fitBead();
+ if(k==='O'){drawing.tool='new';render();return}
+ if(!a)return;
+ const step=e.shiftKey?1:.1;
+ if(k.startsWith('ARROW'))setBeadRing({...a,score:null,x:a.x+(k==='ARROWRIGHT'?step:k==='ARROWLEFT'?-step:0),y:a.y+(k==='ARROWDOWN'?step:k==='ARROWUP'?-step:0)});
+ else if(k==='['||k===']')setBeadRing({...a,score:null,r:Math.max(.5,a.r+(k===']'?step:-step))});
+}
+$('redrawBead').onclick=()=>startBead();
+$('addBead').onclick=()=>startBead(true);
+$('fitBead').onclick=fitBead;
+$('newBeadCircle').onclick=()=>{drawing.tool='new';render()};
+$('moveBead').onclick=()=>{drawing.tool='move';render()};
+$('resetBead').onclick=()=>{drawing.tool=drawing.initial?'move':'new';setBeadRing(drawing.initial)};
 
 function promptReference(){
  if(project.studio&&!signalOn&&!activeReference&&!$('referenceChoice').open)$('referenceChoice').showModal();
@@ -2701,7 +2905,7 @@ screenEl.onpointermove=e=>{
  render();
 };
 screenEl.onpointercancel=()=>{
- if(drawing&&drag){drawing.ring=drag.original;drawing.error=ringProblem(drawing.ring)}
+ if(drawing&&drag){drawing.ring=drag.original;drawing.error=drawing.bead?beadProblem(drawing.ring):ringProblem(drawing.ring)}
  drag=null;boxDrag=null;render()};
 screenEl.onpointerup=e=>{
  if(drawing){ringMove(e,true);return}
