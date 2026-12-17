@@ -191,6 +191,8 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 #left #passOrdinary,#left #passedOrdinary{width:100%;font-size:12px}
 #left #passOrdinary{background:#e5f6ef;color:#00645b;border-color:#76b9ad;font-weight:600}
 #left #passedOrdinary{color:#00645b;padding:1px;border:none}
+#signalButtons.noBeads{grid-template-columns:1fr 1fr 1fr 1.4fr}
+#signalButtons.noBeads #unreadable{grid-column:auto}
 #signalButtons #unreadable{grid-column:1/-1;padding:3px 4px}
 #signalHint{display:block;color:#80500d;margin:3px 0}
 #signalStats{width:min(640px,95vw)}
@@ -200,7 +202,7 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 #thresholdInput input{display:block;width:100%;margin-top:5px;font-size:18px}
 #thresholdPreview{padding:10px 12px;border-radius:8px;background:#edf7f5;white-space:pre-line;line-height:1.75}
 </style>
-<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 4.5 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
+<div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 4.6 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
 <button id="help">操作指南</button><button id="resume">恢复备份</button><button id="export">导出</button><button class="primary" id="open">打开预标注包</button>
 <input type="file" hidden id="file" accept=".beads"><input type="file" hidden id="restore" accept=".json"></header>
 <main><aside id="left"><section><div class="row spread"><h2>视野</h2><small id="num"></small></div><select id="fields" aria-label="选择视野"></select><div class="row spread"><button id="prevF">上一个</button><button id="nextF">下一个</button></div>
@@ -261,9 +263,9 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 </dialog>
 <dialog id="signalStats"><div class="row spread"><h2>ch02 · 液滴信号</h2><button id="closeSignals">关闭</button></div>
 <p id="signalTotal"></p><table id="signalTable"></table>
-<p class="muted">单珠阳性率只计完整滴内一颗已确认分群的独立珠，剔除重叠副本、假阳性、待定和无法判断。多珠滴和空滴单列。液滴类型按当前关联统计，未审滴仍是候选。</p></dialog>
+<p class="muted">单珠阳性率只计完整滴内一颗已确认分群的独立珠，剔除重叠副本、假阳性、待定和无法判断。多珠滴和空滴单列。旧版空滴假阳性合并计入空滴阳性。液滴类型按当前关联统计，未审滴仍是候选。</p></dialog>
 <dialog id="guide"><h2>从核对珠心开始</h2>
-<p><b>ch02 液滴信号</b>　有产物信号的项目请勾选左侧 ch02。左侧「ch02 阈值」可调整本项目的稳健 Z 初筛范围。P 阳性、N 阴性、X 假阳性、T 待定留待复核，U 无法判断可结束该滴审核并单列统计。测区不足时可以看原图人工判断，此时不计算 ΔI 和 Z。S 可同时采纳明确的单珠与滴内信号建议。点击信号图可定位原图。背景按本视野估计，初筛未经对照标定，假阳性需人工判断。混合编码无法归给单珠。无珠高信号及临界滴请逐个核对。</p><p>珠镜 4.5 自动读取包内固定参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。明确独立珠和阳性信号会预选，保存前可改。上一组按本视野实际审核顺序回看，下一组可返回原目标。普通滴和补检小滴默认完整。初筛明确阴性时，按回车确认滴界与阴性信号并进入下一组。切换对象不会自动保存。需要修正时可重画当前滴或改选信号。按 S 采纳当前珠建议，按 A–F 指定群，正常珠同时确认独立珠。多珠时逐颗选择，组内齐全即保存并前进。磁珠审完时会提示本图剩余任务。未关联的有效磁珠可先保存分类，再补画液滴或确认滴外、边缘截断。多个滴界交叠时请修正轮廓。全部候选审完后，检查整张图并点击「确认查漏并完成」。旧备份也需要确认。鼠标选群后可手动保存。散点图拖框放大，选择全部视野后点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
+<p><b>ch02 液滴信号</b>　有产物信号的项目请勾选左侧 ch02。左侧「ch02 阈值」可调整本项目的稳健 Z 初筛范围。P 阳性、N 阴性、X 假阳性（仅有珠滴）、T 待定留待复核，U 无法判断可结束该滴审核并单列统计。测区不足时可以看原图人工判断，此时不计算 ΔI 和 Z。S 可同时采纳明确的单珠与滴内信号建议。点击信号图可定位原图。背景按本视野估计，初筛未经对照标定，有珠滴的假阳性需人工判断。空滴有信号选阳性，旧版空滴假阳性按阳性显示和统计，保留原始修订。混合编码无法归给单珠。无珠高信号及临界滴请逐个核对。</p><p>珠镜 4.6 自动读取包内固定参考。先打开原包，再选择匹配的参考 JSON。旧人工编号需要重新确认时，点击左侧「核对旧编号」。明确独立珠和阳性信号会预选，保存前可改。上一组按本视野实际审核顺序回看，下一组可返回原目标。普通滴和补检小滴默认完整。初筛明确阴性时，按回车确认滴界与阴性信号并进入下一组。切换对象不会自动保存。需要修正时可重画当前滴或改选信号。按 S 采纳当前珠建议，按 A–F 指定群，正常珠同时确认独立珠。多珠时逐颗选择，组内齐全即保存并前进。磁珠审完时会提示本图剩余任务。未关联的有效磁珠可先保存分类，再补画液滴或确认滴外、边缘截断。多个滴界交叠时请修正轮廓。全部候选审完后，检查整张图并点击「确认查漏并完成」。旧备份也需要确认。鼠标选群后可手动保存。散点图拖框放大，选择全部视野后点击外视野点可跳转。95% 轮廓按当前分组的经验马氏距离分位数绘制，至少 20 点，仅作分布参考。叠加时轮廓来自全批，图例数量来自当前筛选。</p><p>首页为合成练习。使用 v2 数据包查看新版轮廓。点击「打开预标注包」选择本地 .beads 文件。图像按视野解压，自动核对像素指纹。</p>
 <p><b>① 整图查漏</b>　滚轮缩放，拖动平移，双击定位。按 H 隐藏或恢复标注。绿色实线标珠界，蓝线标滴界，黄色虚线为 6 μm 测量圆。选「智能补滴 G」后点在滴内，或用「拖拽画圆 O」从滴心拖到滴壁。拖圆心移动，拖圆周调整大小。预览时按 Esc 取消，按回车确认完整滴界，再核对信号。点击「重画当前滴」可保留原编号，确认后需重新审核信号。⌘Z 或 Ctrl+Z 撤销。需要不规则轮廓时用「精细调整」拖动顶点，方向键微调 0.1 px。</p>
 <p><b>重画磁珠 M</b>　单珠滴可直接按 M，多珠滴先在右侧选珠。单击定位珠心，拖动内部平移，拖珠缘缩放。方向键微调珠心，[ 和 ] 微调半径，按住 Shift 加大步进。再按 M 尝试贴合明场珠缘，或按 O 从珠心拖到珠缘画圆。Shift+M 补珠。回车确认，Esc 取消。只改珠界保留原判断，移动珠心会带动固定直径 6 μm 的测量圆，需核对分群及受影响的液滴信号。</p>
 <p><b>② 逐项审核</b>　每个液滴和滴内磁珠共用一个任务。需要修改默认值或滴界需要修正时，可重画当前滴或手选滴界。空滴请先查漏再按回车。切换同组标签会保留草稿，整组填完后一次保存。未关联的磁珠单独列在同一队列内。逐珠同步显示明场、ch00、ch01 与合并图。图册和散点可双击返回原图。磁珠按 1–4，液滴按 1–3。A–F 选群，R 拒判，回车保存。原图截断的液滴不纳入，保留其内完整磁珠。空滴也要检查。确认是杂质、背景或阴影时选误检（3），存疑选待定（4）。误检保留记录，可重新判定。</p>
@@ -1210,7 +1212,7 @@ function commit(){
  const signalToSave=signalDraft||signalOffer(u);
  if(need&&!signalToSave&&!readDecision(u.drop)){
   signalPanel();$('signalBox').scrollIntoView({block:'nearest'});
-  return toast('请选择液滴信号 · P 阳性 / N 阴性 / X 假阳性 / T 待定 / U 无法判断');
+  return toast('请选择液滴信号 · '+signalOptions(u).map(([k,v])=>k+' '+v).join(' / '));
  }
  for(const o of u.items){
   const v=pending.get(o)||{state:reviewName(o),code:humanCode(o),note:o.note||''},bead=o!==u.drop;
@@ -1245,7 +1247,7 @@ function commit(){
    const rawM=insideSignal(f,raw,u.drop,remaining);
    const prior=change.after.signal;
    const {delta,z,suggestion}=signalMetrics(rawM,prior.background,prior.scale,validLimits(prior.limits)?prior.limits:defaultLimits);
-   change.after.signal={...prior,measurementValid:rawM.valid,key:rawM.key,median:rawM.med,delta,z,suggestion};
+   change.after.signal={...prior,value:signalLabel(prior.value,!remaining.length),measurementValid:rawM.valid,key:rawM.key,median:rawM.med,delta,z,suggestion};
   }
  }
  const before=fieldMilestone();
@@ -1880,7 +1882,12 @@ function middle(values){
  values.sort((a,b)=>a-b);return (values[Math.floor(values.length/2)]+values[(values.length-1)>>1])/2;
 }
 const signalKey=beads=>beads.map(p=>[p.id,p.x,p.y].join(':')).join('|');
-const savedSignal=(d,ps)=>d.signal&&d.signal.key===signalKey(ps)?d.signal.value:'';
+// Keep historical events intact. An empty membership key means no linked beads.
+const signalLabel=(value,empty)=>empty&&value==='假阳性'?'阳性':value;
+const storedLabel=d=>signalLabel(d.signal.value,d.signal.key==='');
+const noSignalBeads=u=>u.beads.every(p=>shownShape(p)==='误检');
+const signalOptions=u=>Object.entries(signalKeys).filter(([k])=>k!=='X'||!noSignalBeads(u));
+const savedSignal=(d,ps)=>d.signal&&d.signal.key===signalKey(ps)?storedLabel(d):'';
 const finalSignal=value=>['阳性','阴性','假阳性','无法判断'].includes(value);
 function insideSignal(g,pixels,d,beads){
  const key=signalKey(beads);
@@ -1932,7 +1939,7 @@ function signalField(g,pixels,a){
  }
  return data;
 }
-const signalValue=(d,map=signalMap)=>signalOn&&d?.signal&&d.signal.key===map.get(d.id)?.key?d.signal.value:'';
+const signalValue=(d,map=signalMap)=>signalOn&&d?.signal&&d.signal.key===map.get(d.id)?.key?storedLabel(d):'';
 const needsSignal=u=>signalOn&&u?.drop&&liveDrop(u.drop)&&!finalSignal(signalValue(u.drop));
 const readDecision=d=>signalDraft?.value||signalValue(d);
 function decision(value,source,m){
@@ -1941,6 +1948,7 @@ function decision(value,source,m){
 function draftSignal(value,source='manual'){
  const d=activeUnit?.drop,m=signalMap.get(d?.id);
  if(!signalOn||!d||!m||!liveDrop(d)||!liveDrop(boundaryChoice(activeUnit)))return;
+ if(value==='假阳性'&&noSignalBeads(activeUnit))return;
  if(!m.valid&&source!=='manual')return;
  signalDraft=decision(value,source,m);dirty=true;choices();signalPanel();
 }
@@ -1975,7 +1983,7 @@ function signalPanel(){
  box.hidden=!signalOn||!d||!m||!liveDrop(boundaryChoice(u));
  $('signalBasis').hidden=box.hidden;
  if(box.hidden)return;
- const val=readDecision(d)||offer?.value,fmt=v=>v==null?'—':v.toFixed(1);
+ const empty=noSignalBeads(u),val=signalLabel(readDecision(d)||offer?.value,empty),fmt=v=>v==null?'—':v.toFixed(1);
  txt('signalAdvice',offer?(offer.value==='阳性'?'已预选阳性':'推荐阴性')+' · 回车保存':blind()?'已隐藏建议':!m.valid?'测区不足 · 可人工判读':m.bg==null?'背景样本不足':(m.spot||!u.beads.length&&m.suggestion==='阴性'&&hasLocalSpot(d,m))?'局部亮点 · 复核':m.suggestion?'初筛 '+m.suggestion:m.z>signalLimits.negative&&m.z<signalLimits.positive?'临界信号 · 请复核':'请复核');
  txt('signalRaw','滴内 '+fmt(m.med)+'　背景 '+fmt(m.bg));
  txt('signalNet','净信号 ΔI '+fmt(m.delta));
@@ -1983,7 +1991,8 @@ function signalPanel(){
  const ref=m.reference;
  txt('signalBasis','背景取本视野 '+ref.count+' 个合格液滴的中位数，至少需 20 个。净信号 ΔI = 滴内中位数 − 背景。稳健 Z = ΔI ÷ 波动尺度（'+(m.scale==null?'—':m.scale.toFixed(3))+'）。'+
   (blind()?'':'复核阴性 '+ref.negativeCount+' 滴'+(ref.negativeMedian==null?'，不足 20 滴。':'，中位数 '+fmt(ref.negativeMedian)+'，仅供核对背景。')));
- $('signalButtons').replaceChildren(...Object.entries(signalKeys).map(([key,value])=>{
+ $('signalButtons').classList.toggle('noBeads',empty);
+ $('signalButtons').replaceChildren(...signalOptions(u).map(([key,value])=>{
   const b=btn(value+' '+key,()=>draftSignal(value));
   if(offer?.value===value){b.title='保存时采纳'+value+'，可手动改选';b.dataset.suggested='true'}
   if(key==='U'){b.id='unreadable';b.title='保存为无法判断，可完成审核，不计入单珠阳性率'}
