@@ -105,7 +105,8 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 #signalMode{font-size:13px}
 #signalTools{display:flex;align-items:center;justify-content:space-between;gap:3px}
 #signalTools label{white-space:nowrap}
-#inspector:has(#signalBox:not([hidden])) #miniBox{display:none}
+#mini{display:block}
+@media(min-width:901px){#inspector:has(#signalBox:not([hidden])) #mini{height:clamp(100px,calc(40vh - 248px),172px)}}
 #inspector:has(#signalBox:not([hidden])) #chips canvas{height:42px;object-fit:contain;background:#071623}
 #patchChoice{max-width:min(430px,90vw);border:1px solid var(--line);border-radius:14px;color:#192f40}
 #patchChoice::backdrop{background:#102e4055}
@@ -129,6 +130,22 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
  #right #signalThumbs canvas{width:53%}
  #right #tip{display:none}
  #right #advice,#right #signalBox{font-size:11px}
+}
+@media(min-width:901px) and (max-height:955px){
+ #inspector:has(#signalBox:not([hidden])){padding-block:6px}
+ #inspector:has(#signalBox:not([hidden])) :is(#joint,#signalBox,#chips,#legacy,#review,#review>*+*){margin-top:3px}
+ #right #signalBox #signalButtons,#right #signalThumbs{margin-block:3px}
+ #right #legacy:not(:empty){padding:4px 6px;font-size:12px}
+ #right #signalBox #signalValues,#right #signalBox #signalOwner{margin-top:3px}
+ #right #signalBox #signalThumbs canvas{margin-bottom:0}
+ #right #saveBar{padding-block:6px}
+ #right #saveBar button{padding-block:5px}
+ #right #saveBar .row+.row{margin-top:4px}
+}
+@media(min-width:901px) and (min-height:851px) and (max-height:920px){
+ #inspector:has(#signalBox:not([hidden])) #chips canvas{height:32px}
+ #right #signalBox #signalThumbs canvas{height:36px}
+ #right #decide button,#right #codes button{padding-block:3px}
 }
 </style>
 <div id="app"><header><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#006d68"/><circle cx="17" cy="19" r="11" stroke="#88e6d9" fill="none" stroke-width="1.8"/><circle cx="15" cy="21" r="4.7" fill="white"/><circle cx="26" cy="9" r="3.5" fill="#ffd481"/></svg><h1>珠镜 4.1 <span class="muted">/</span> 磁珠标注</h1><span id="batch">合成练习</span><span class="grow"></span><span id="saved">仅本机处理</span>
@@ -161,7 +178,7 @@ summary{cursor:pointer}#pixelNote{color:#718591;font-size:11px}
 <div class="row" id="decide"></div><p id="shapeHelp" class="muted"></p>
 <div id="advice" aria-live="polite"></div>
 <div id="coding"><div class="row spread"><b>人工分群</b><small id="suggest"></small></div><div class="row" id="codes"></div></div>
-<div id="miniBox"><div class="row spread"><small>全批定位 · ch00 × ch01</small><button id="miniOpen">展开 ↗</button></div><canvas id="mini"></canvas></div>
+<div id="miniBox"><div class="row spread"><small>全批定位 · ch00 × ch01</small><button id="miniOpen">展开 ↗</button></div><canvas id="mini" aria-label="全批磁珠 ch00 × ch01 散点图，十字线和圆圈标出当前磁珠"></canvas></div>
 <div id="flags"></div><div id="related"></div>
 <details><summary>测量数据与判定依据</summary><div id="occupancy"></div><p id="pos" class="muted"></p><div id="stats"></div><p id="basis"></p><small id="pixelNote"></small><p class="muted">A–F 为暂定群</p></details>
 <input id="note" placeholder="备注或拒判依据" maxlength="240"><p id="tip" class="muted"></p></section></div>
