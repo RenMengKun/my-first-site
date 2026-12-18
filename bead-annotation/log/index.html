@@ -45,6 +45,12 @@ article{scroll-margin-top:18px}
 <circle cx="48" cy="56" r="13" fill="#0d7167"/><circle cx="48" cy="56" r="21" stroke-dasharray="3 4"/><circle cx="135" cy="69" r="7" fill="#de9e42" stroke="none"/>
 </svg>
 </header>
+<article id="worklog-20261218-integration" style="margin-bottom:28px">
+<div class="meta"><time datetime="2026-12-18">2026 年 12 月 18 日</time><span>第 06 篇 · 方案讨论</span></div>
+<h2>珠镜 · 如何把液滴信号归到磁珠编码</h2>
+<p>今天讨论了珠镜四个模块的衔接方式。液滴分割和磁珠检测已完成首轮训练。磁珠编码和液滴信号尚未单独训练分类模型，先用 ch00、ch01 荧光强度暂分 A–F 群，用背景校正后的 ch02 信号判定液滴阴阳性。</p>
+<p>下一步按珠心与滴界确定每颗磁珠所在的液滴，测量信号时排除磁珠附近的像素。只将归属明确、编码和信号均已确认的完整单珠滴纳入各群阳性率统计，再用新视野盲测。</p>
+</article>
 <article id="worklog-20261218" style="margin-bottom:28px">
 <div class="meta"><time datetime="2026-12-18">2026 年 12 月 18 日</time><span>第 05 篇 · 工作记录</span></div>
 <h2>磁珠检测与液滴分割模型的首次训练</h2>
@@ -79,6 +85,6 @@ article{scroll-margin-top:18px}
 <p>人工修订保存在当前浏览器中，原包不会随审核更新。每完成一个视野，导出完整 JSON 备份。换电脑时先打开同一版预标注包，再恢复备份。CSV 用于统计，无法恢复完整进度。</p>
 </article>
 </main>
-<footer><span>科研工作日志</span><a href="#worklog-20261218">回到最新一篇 ↑</a></footer>
+<footer><span>科研工作日志</span><a href="#worklog-20261218-integration">回到最新一篇 ↑</a></footer>
 </body>
 </html>
